@@ -4,7 +4,7 @@
 charts, guitar TAB and drums, written as plain text and turned into notation and sound by the
 [TonalScript editor](https://app.tonalscript.com).
 
-This repository is part of [Tonal Hub](https://tonalhub.github.io), where the TonalScript project publishes
+This repository is part of [TonalHub](https://tonalhub.github.io), where the TonalScript project publishes
 its open materials.
 
 | | What it is | License |
