@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.16 (December 2026). Every complete example
+This guide describes **Grammar 1.0** as implemented in TonalScript 0.17 (December 2026). Every complete example
 in a `tonalscript` block was checked with the TonalScript engine.
 
 ```tonalscript
@@ -33,10 +33,10 @@ A document is a sequence of lines. Tags are written in angle brackets: `<tempo=8
 | `<tempo=84> <4/4> <1=C>` | Settings: quarter-note tempo, meter and key. |
 | `<m1>` | Starts measure 1 and a new score system. `<m2>`, `<m3>` … start later measures. |
 | `<s> 1 2 3 5 \|` | A music line: a staff tag, then notes. |
-| any other line | Plain text. It never plays and does not appear in the score. |
+| any other line of words | Plain text. It never plays and does not appear in the score. |
 
-A plain-text line directly under a music line, with no blank line between, continues that music line.
-Leave a blank line before a paragraph of notes.
+A line of notes without a tag continues the staff written above it (staff 1 if there is none), even after a
+blank line. Start every music line with its staff tag, and keep notes out of prose paragraphs.
 
 ### Settings
 
@@ -90,7 +90,9 @@ in A major, `a h c d e f g` is A B C♯ D E F♯ G♯. Write `♮` for a natural
 flat. Octave marks `9`/`8` and every rhythm mark work as with numbers.
 
 Numbers are the stored form of a TonalScript file; the editor translates between the two views and switching
-never changes the music. Choose whichever you read more easily.
+never changes the music. Choose whichever you read more easily on screen, but write files, and AI answers, in
+numbers: a plain text file written in letters does not play (a bare `d` would even read as the chord d). TAB
+letter frets such as `{-dcaba}` are the exception and read the same in a file.
 
 ## 3. Rhythm
 
@@ -124,7 +126,9 @@ The bracket takes rhythm marks after it: `[531]-` is a half note.
 ### Chord symbols in a staff
 
 An uppercase letter after `[` is a sounding chord symbol: `[C] [Dm7] [G7] [Cmaj7] [F#m] [Bbmaj7] [C/E]`.
-Use international roots (B is B natural, Bb is B♭). Lowercase letters in brackets are literal notes (`[gec]`).
+Use international roots (B is B natural, Bb is B♭). Lowercase letters in brackets are literal notes only in the editor's cde view; in a file write them as numbers
+(`[531]`). A major chord with an added sixth is written as its minor seventh over the same bass, `[Am7/C]`, not
+`[C6]`. Common spellings such as `CM7`, `C^7`, `Cmin7`, `Cø7` and `C°7` are accepted.
 
 ```tonalscript
 <4/4> <1=C>
@@ -168,7 +172,7 @@ A capital relation letter gives a major chord, a small one a minor chord. Rules:
 
 | Write | Chord on C |
 | --- | --- |
-| `T'` / `T"` | Minor seventh C E G B♭ / major seventh C E G B |
+| `T'` / `T"` | Seventh chord C E G B♭ (C7) / major seventh C E G B (Cmaj7) |
 | `T~` | Suspended fourth C F G |
 | `T9` | Suspended second C D G |
 | `T99` | Augmented C E G♯ |
@@ -219,7 +223,7 @@ rhythm (a quarter by default).
 
 A number after the letter names another staff of that kind (`<s2>`, `<rh2>`). A dot adds an independent layer
 (voice) on the same staff: `<s.2>`, `<rh.2>`. Instrument tags on their own line choose the sound:
-`<piano>`, `<guitar>`, `<drum>`, `<vocal>`.
+`<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` and others.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -247,10 +251,13 @@ layer plays three upper voices in close position from F3 upward; the bass layer 
 
 Here the second `T` sits over E3 and becomes `T,`. A `D` over the seventh (F under G) reads V⁴₂. Functions with
 written numbers or a figure keep them exactly. Write `bass=` once; later lines may use the plain `<rh.2>`. Smart
-voicing (`<voicing=full>`, `<voicing=shell>`) still chooses among the voicings over that bass.
+voicing (`<voicing=full>`) still chooses among the voicings over that bass. With Smart voicing and
+`<doubling=omit>` the upper voices do not repeat the bass note's pitch class, so they never move in octaves with
+the bass: a triad keeps its two other tones (over a root bass, third and fifth). `<fifth=omit>` then drops the
+fifth only where two upper tones remain, as in a seventh chord (third and seventh).
 
 Chord labels follow the same rule everywhere: when another staff's bass is the seventh of a written chord, the
-analysis reads the seventh chord.
+analysis reads the seventh chord. This also holds when Smart voicing leaves out the chord's fifth.
 
 Each staff keeps its own timeline. Measure tags line staves up: write `<m2>` before the second measure of each
 staff, or put a standalone `<m2>` line before the staves of that system.
@@ -263,7 +270,7 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 | --- | --- |
 | `<ly> …` | Lyrics, one syllable per note. `<ly:s>` targets the soprano, `<ly2:s>` is verse 2. |
 | `<ch> …` | Chord symbols shown above the staff. Silent. |
-| `<fn> …` | Functions shown as Roman numerals below the staff. Silent. |
+| `<fn> …` | Functions shown as Roman numerals below the bottom staff. Silent. |
 | `<tx> … </tx>` | Text on the score, on one line. |
 | `<pd> …` | Sustain pedal (piano) or let ring (guitar), one mark per note. Silent data. |
 | `<tb:g1> …` | Guitar TAB for staff `g1` (section 11). |
@@ -285,7 +292,8 @@ in a `<ch>` row `D` is the D major chord.
 **Pedal.** A `<pd>` row holds one mark per note attack: `P` presses the sustain pedal at that note (written
 again while it is down, it changes the pedal), `*` releases it after that note and `-` leaves it as it is.
 `|` may separate bars. On a piano both hands share the pedal and it prints as Ped. brackets; on a guitar staff the
-same row lets the notes ring. Playback, MIDI export and MIDI out follow it (CC64). It never changes the notes.
+same row lets the notes ring. Playback, MIDI export and MIDI out follow it (CC64). It never changes the notes. On organ,
+harpsichord and other keyboards without a sustain pedal the row is kept but hidden and silent.
 
 ```tonalscript
 <tempo=84> <4/4> <1=C>
@@ -296,8 +304,9 @@ same row lets the notes ring. Playback, MIDI export and MIDI out follow it (CC64
 <lh> 1̣ - - - | 5̣ - - - |
 ```
 
-**Multi-line rows.** A lyric or chord row closed with its own tag and a slash may wrap over several lines and
-reads as one row: `<ly:1> …` … `</ly:1>`, `<ch> …` … `</ch>`. Staff tags never close.
+**Multi-line rows.** A lyric, chord or pedal row closed with its own tag and a slash may wrap over several
+lines and reads as one row: `<ly:1> …` … `</ly:1>`, `<ch> …` … `</ch>`, `<pd:rh> …` … `</pd:rh>`. Staff tags
+never close, and TAB rows never wrap: start each TAB line with its own `<tb:g1>`.
 
 ```tonalscript
 <tempo=100> <4/4> <1=C>
@@ -314,7 +323,7 @@ shine on | ev- er bright and | </ly:1>
 | --- | --- |
 | `\|: … :\|` | Repeat once (two passes) |
 | `:\|*3` | Three passes in all (2–16) |
-| `\|>` … `:\|` | First ending. The second ending follows the repeat sign; `>\|` closes a longer second ending. |
+| `\|>` … `:\|` | First ending. The second ending follows the repeat sign; `>\|` closes a longer second ending, `>\|\|` with a closed bracket. |
 | `%` | Repeat the previous measure, alone in its bar |
 | `\|\|` | Double bar |
 | `<m8><d.c. al fine>` | Jumps at a measure: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
@@ -370,7 +379,7 @@ letters.
 | Sound | kick | snare | closed hi-hat | low tom | mid tom | high tom | crash | ride | open hi-hat |
 
 Uppercase adds an accent (`S`). `[kx]` hits together, `(k_s_x_)` is a triplet, `{s}s` a grace hit,
-`{tm}s` a roll and `0` a rest. On `<r>`, `t` is a tambourine. `<ly:d>` writes sticking such as `R L R L`.
+`{tm}s` a roll and `0` a rest. `·` keeps a beat silent without drawing a rest. On `<r>`, `t` is a tambourine. `<ly:d>` writes sticking such as `R L R L`.
 Other strikes: `sb` ghost snare, `s#` cross-stick, `k̶` acoustic bass drum, `x̶` pedal hi-hat and `r̸`
 ride bell.
 
@@ -396,15 +405,23 @@ adds 12. The duration follows the braces.
 are written with letters (`{-dcaba}`). The complete TAB grammar, including lutes and paired courses, is in the
 editor's TAB reference.
 
+Each TAB line starts with its own `<tb:g1>`. Two dots above add 24. A number before a shape pins that note to
+those strings: `<tb:g1> 1{----1-} 3{----5-} |`.
+
 ## 12. Document options
 
 | Tag | Effect |
 | --- | --- |
 | `<voicing=full>` | Smart voicing: functions choose smooth voice leading across a phrase. Written top and bass notes stay fixed. |
 | `<voicing=off>` | Default: every function uses its close voicing under its top note. |
-| `<fifth=omit>` `<doubling=allow>` | Smart voicing preferences |
+| `<fifth=omit>` / `<fifth=keep>` | Smart voicing may drop the perfect fifth / keeps it |
+| `<doubling=omit>` / `<doubling=allow>` | No repeated pitch classes in the inner voices / doubles allowed |
+| `<third=omit>` | Power-chord voicing |
 | `<temperament=just>` | Playback tuning: `equal` (default), `just`, `pythagorean`, `meantone`, `meantone8`, `vallotti` |
 | `<concert-pitch=415>` | A4 in Hz, 380–480 (default 440) |
+
+Without these tone tags, Full voicing keeps complete chords. Once you write one of them, write both `fifth` and
+`doubling` so the result is explicit.
 
 ## 13. Typed and displayed forms
 
@@ -419,6 +436,8 @@ The editor shows some marks as combining symbols. Both spellings mean the same t
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |
 | `T~` | `T̃` |
+| `Dvv` / `DV` | `D̸v` |
+| `T'` / `T"` | `T’` / `T”` |
 
 An accidental is stored as one combining stroke in the accidental position, whatever order it was typed in:
 `4#9`, `49#` and `4̇#` all become `4̸̇`; `3b9` becomes `3̶̇`. To search a saved file for sharps or flats, search
@@ -426,7 +445,7 @@ for the stroke (U+0338 sharp, U+0336 flat).
 
 ## 14. Retired spellings
 
-These older forms are not grammar. The editor converts them once when an old file opens; do not write them.
+These older forms are not grammar; do not write them. The editor converts them once when an old file opens.
 
 | Old | Current |
 | --- | --- |
@@ -434,8 +453,8 @@ These older forms are not grammar. The editor converts them once when an old fil
 | `<tab> … </tab>` | `<tb:g1> …` |
 | `<C:s1>`, `<L>`, `<s1-ly>` | `<ch:s1>`, `<ly>`, `<ly:s1>` |
 | `</+8>`, `</-8>` | `<+0>` |
-| `**…**`, `***…***` | `{ac}`, `{st}` |
-| `:\|x3` | `:\|*3` |
+| `**…**`, `***…***` | `{ac}`, `{st}` before each note (old star runs are removed with a notice) |
+| `:\|x3`, `:\|×3` | `:\|*3` (the old form still plays but is not rewritten) |
 | `#` comment lines | plain text lines |
 
 ---

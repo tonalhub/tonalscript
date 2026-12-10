@@ -6,7 +6,7 @@ Copy the text in the box into ChatGPT, Claude, Gemini or any other assistant, th
 [TonalScript editor](https://app.tonalscript.com) to see the score and hear it.
 
 Assistants make mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
-This prompt follows the grammar of TonalScript 0.17.1.
+This prompt targets TonalScript 0.17.8.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Answer with one code block containing only
@@ -19,14 +19,20 @@ DOCUMENT
 - Settings line: <tempo=84> <4/4> <1=C>. Minor keys: <1=Am>, <1=F#m>. Tempo 30–240.
 - <m1> starts measure 1; <m0> before it is a pickup bar with its real length. Put <m1>, <m5>, <m9> … at the
   start of each line of music (one tag before the staves of that line).
-- A line without a tag is a plain-text note that does not play. Leave a blank line before such a note.
+- A line of words without a tag is a silent plain-text note. A line of notes without a tag would join the staff
+  above, so start every music line with its staff tag. Write notes as numbers, never as letters.
 
 STAVES (each line starts with a staff tag; each staff keeps its own timeline)
 - <1> <2> general treble staves; <s> <a> <t> <b> soprano, alto, tenor, bass.
 - Piano: a line <p>, then <rh> … and <lh> … . Guitar: <guitar> on its own line, then <g>. Drums: <drum>, then <d>.
+- Sound: an instrument tag after the staff tag, on each staff that should use it: <rh> <organ> … and
+  <lh> <organ> … (piano is the default for <rh>/<lh>; also <harpsichord>). <s> <vocal> 1 2 3 | makes the
+  Chimera voice sing that staff's <ly:s> lyrics.
 - A second voice on the same staff: <s.2>, <rh.2>.
 - Continuo: <rh.2 bass=lh> T-- T | S D T- | builds each plain function over the note sounding in <lh> at that
-  moment (that note picks the inversion); <lh> alone plays the bass. Write bass= once per layer.
+  moment (that note picks the inversion); <lh> alone plays the bass. Write bass= once per layer. For a lighter
+  right hand add <voicing=full> <fifth=omit> <doubling=omit> to the settings line: the chords then leave the bass
+  note to <lh> (a triad keeps its third and fifth, a seventh chord its third and seventh).
 - Every staff in a measure line must contain exactly one full measure per barline. End every measure with |.
 
 PITCH (numbers are scale degrees of the key; 1 = the key's root, from middle C upward: in C 1=C4, in G 1=G4)
@@ -45,12 +51,14 @@ RHYTHM (marks follow the pitch and its octave marks)
 
 CHORDS THAT SOUND (inside a staff)
 - Notes together: [531] (any order; rhythm after the bracket: [531]-).
-- Chord symbols: [C] [Dm7] [G7] [Cmaj7] [F#m] [Bb] [C/E]. B is B natural; Bb is B flat.
+- Chord symbols: [C] [Dm7] [G7] [Cmaj7] [F#m] [Bb] [C/E]. B is B natural; Bb is B flat. Write [Am7/C], not [C6].
 - Harmonic functions (optional, for functional harmony): T S D = major tonic, subdominant, dominant; t s d = minor.
   Tp Sp Dp = relative minors (C: Am Dm Em). DD = dominant of the dominant. D' = dominant seventh. Dvv =
   diminished seventh. T" = major seventh. T~ = sus4. A number before the function is the top note (5T = C chord with
   G on top); a number after it plus . is the bass (5T18. = bass C3). Figures choose the bass: T, (third) T: (fifth).
   Only DD and SS repeat a letter; TSD means three chords. Rhythm goes after the function: T_ is an eighth.
+- Smart voicing (optional, settings line): <voicing=full> lets the editor choose smooth voice leading for the
+  functions; <fifth=omit> and <doubling=omit> thin the chords. Written top notes and basses never move.
 
 LYRICS, CHORD LABELS, TEXT (rows after their staff; they never sound)
 - Lyrics: <ly:s> Twin- kle twin- kle | lit- tle star | — one syllable per note, - joins a word, * skips a note,
@@ -79,7 +87,8 @@ DRUMS (<drum> line, then <d>)
 
 GUITAR TAB (<guitar> line, then a TAB row for staff g1)
 - <tb:g1> {-32010}--- | : frets from the lowest string (6) to the highest (1), - = string not played,
-  x = muted, duration after the braces. Frets 10 and 11 are A and B: {--AB00}.
+  x = muted, duration after the braces. Frets 10 and 11 are A and B: {--AB00}. TAB rows never wrap: start each
+  TAB line with its own <tb:g1>.
 
 NEVER WRITE these old forms: <title="…">, <composer="…">, <tab>, </+8>, **…**, :|x3, # comments, <C:s1>, <L>.
 Staff tags never close: do not write </s>, </1> or </d>. Only lyric, chord and TAB rows close (</ly:s>, </ch>, </tb>).
@@ -105,7 +114,8 @@ EXAMPLE
 - Ask for **one thing at a time** for longer pieces: melody first, then chords, then accompaniment.
 - Name the key, meter and length: *"8 bars in 3/4, D major"*.
 - Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in <b>"*.
-- In the editor, the **cde** view shows and edits the same music with note names (`c d e f g a h`).
+- The prompt writes numbers (scale degrees). To read or edit the result with note names, switch the editor to
+  **cde** (`c d e f g a h`, with `h` for B); the music stays the same.
 - The full reference is the [TonalScript grammar](../grammar/GRAMMAR.md).
 
 ---
