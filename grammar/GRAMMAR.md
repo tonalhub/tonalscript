@@ -461,5 +461,5 @@ These older forms are not grammar; do not write them. The editor converts them o
 
 TonalScript grammar © 2026 the TonalScript project. This document is licensed under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-You may share and adapt it, also commercially, with attribution. The names "TonalScript" and "Tonal Pad" are not
+You may share and adapt it, also commercially, with attribution. The names "TonalScript" and "TonalPad" are not
 licensed by it.

@@ -12,8 +12,8 @@ Suggested credit: *"TonalScript grammar, CC BY 4.0, https://tonalscript.com"*.
 
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-The license covers the grammar only. It does not grant rights to the names "TonalScript" or "Tonal Pad",
+The license covers the grammar only. It does not grant rights to the names "TonalScript" or "TonalPad",
 to any logo, or to the TonalScript editor and its engine.
 
-The AI prompt (`ai/`) is released under the [MIT License](LICENSE), like [Tonal Pad](https://github.com/tonalhub/tonal-pad). Earlier versions of the
+The AI prompt (`ai/`) is released under the [MIT License](LICENSE), like [TonalPad](https://github.com/tonalhub/tonal-pad). Earlier versions of the
 prompt published under CC BY 4.0 remain available under that license.

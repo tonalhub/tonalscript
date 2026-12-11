@@ -23,14 +23,14 @@ its open materials.
 Numbers are degrees of the key, so the same text plays in any key; `_` halves a note, `-` adds a beat,
 `[C]` is a chord, and `5T` is a C major chord with G on top. The [grammar](grammar/GRAMMAR.md) explains the rest.
 
-To play TonalScript chords live, try [Tonal Pad](https://github.com/tonalhub/tonal-pad)
+To play TonalScript chords live, try [TonalPad](https://github.com/tonalhub/tonal-pad)
 ([open it](https://tonalhub.github.io/tonal-pad/)).
 
 ## Licenses
 
 - **Grammar** (`grammar/`): [Creative Commons Attribution 4.0 International](LICENSE-docs.md).
 - **AI prompt** (`ai/`): [MIT License](LICENSE).
-- **Names**: "TonalScript" and "Tonal Pad" name the TonalScript project. Neither license grants the right to
+- **Names**: "TonalScript" and "TonalPad" name the TonalScript project. Neither license grants the right to
   use these names or logos for another product. You are welcome to say that your work is *compatible with
   TonalScript*.
 
