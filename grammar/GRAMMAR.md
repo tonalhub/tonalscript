@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.17 (December 2026). Every complete example
+This guide describes **Grammar 1.0** as implemented in TonalScript 0.18 (December 2026). Every complete example
 in a `tonalscript` block was checked with the TonalScript engine.
 
 ```tonalscript
@@ -29,7 +29,7 @@ A document is a sequence of lines. Tags are written in angle brackets: `<tempo=8
 
 | Line | Meaning |
 | --- | --- |
-| `# Title` | Title. `## Subtitle` and `### Composer` work the same way. The first line of each level counts. |
+| `# Title` | Title. `## Subtitle`, `### Composer`, `#### Lyricist`, `##### Arranger` and `###### Copyright` work the same way: write the name alone, one level per line. The first line of each level counts. |
 | `<tempo=84> <4/4> <1=C>` | Settings: quarter-note tempo, meter and key. |
 | `<m1>` | Starts measure 1 and a new score system. `<m2>`, `<m3>` … start later measures. |
 | `<s> 1 2 3 5 \|` | A music line: a staff tag, then notes. |
@@ -306,7 +306,8 @@ harpsichord and other keyboards without a sustain pedal the row is kept but hidd
 
 **Multi-line rows.** A lyric, chord or pedal row closed with its own tag and a slash may wrap over several
 lines and reads as one row: `<ly:1> …` … `</ly:1>`, `<ch> …` … `</ch>`, `<pd:rh> …` … `</pd:rh>`. Staff tags
-never close, and TAB rows never wrap: start each TAB line with its own `<tb:g1>`.
+never close. A TAB row wraps without a closing tag: an untagged line directly below it that starts with a TAB
+shape continues the same row (section 11).
 
 ```tonalscript
 <tempo=100> <4/4> <1=C>
@@ -361,7 +362,8 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
 
 Accents play louder and staccato notes half as long. `<groove=swing>` or `<groove=inegal>` changes the
-performance of eighth notes, not the notation.
+performance, not the notation. Swing delays every note that starts on an off-beat eighth, also after a dotted
+note, a tie or a rest.
 
 ```tonalscript
 <4/4> <1=C>
@@ -405,7 +407,17 @@ adds 12. The duration follows the braces.
 are written with letters (`{-dcaba}`). The complete TAB grammar, including lutes and paired courses, is in the
 editor's TAB reference.
 
-Each TAB line starts with its own `<tb:g1>`. Two dots above add 24. A number before a shape pins that note to
+A TAB row may wrap: a line directly below it that starts with a shape continues the row without a new tag. A
+short brace such as `{ff}` or `{2}` at the start of a line is an expression or grace prefix, not a shape.
+
+```tonalscript
+<tempo=80> <4/4> <1=C>
+<guitar>
+<tb:g1> {-32010}--- | {3x0003}--- |
+{-x0232}--- | {-32010}--- |
+```
+
+Two dots above add 24. A number before a shape pins that note to
 those strings: `<tb:g1> 1{----1-} 3{----5-} |`.
 
 ## 12. Document options
@@ -441,7 +453,8 @@ The editor shows some marks as combining symbols. Both spellings mean the same t
 
 An accidental is stored as one combining stroke in the accidental position, whatever order it was typed in:
 `4#9`, `49#` and `4̇#` all become `4̸̇`; `3b9` becomes `3̶̇`. To search a saved file for sharps or flats, search
-for the stroke (U+0338 sharp, U+0336 flat).
+for the stroke (U+0338 sharp, U+0336 flat). Text pasted in composed Unicode form, such as `ḃ` or `ḅ`, reads as
+`b` with the combining octave dot.
 
 ## 14. Retired spellings
 

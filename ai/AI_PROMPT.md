@@ -6,7 +6,7 @@ Copy the text in the box into ChatGPT, Claude, Gemini or any other assistant, th
 [TonalScript editor](https://app.tonalscript.com) to see the score and hear it.
 
 Assistants make mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
-This prompt targets TonalScript 0.17.10.
+This prompt targets TonalScript 0.18.3.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Answer with one code block containing only
@@ -15,7 +15,8 @@ ask and keep every other note, rhythm, lyric, chord and tag exactly as written. 
 TonalScript, say so outside the block instead of inventing syntax.
 
 DOCUMENT
-- Optional names, each on its own line: "# Title", "## Subtitle", "### Composer".
+- Optional names, each on its own line: "# Title", "## Subtitle", "### Composer", "#### Lyricist",
+  "##### Arranger", "###### Copyright". Write the name alone: "#### Mina Kim", not "#### Lyrics: Mina Kim".
 - Settings line: <tempo=84> <4/4> <1=C>. Minor keys: <1=Am>, <1=F#m>. Tempo 30–240.
 - <m1> starts measure 1; <m0> before it is a pickup bar with its real length. Put <m1>, <m5>, <m9> … at the
   start of each line of music (one tag before the staves of that line).
@@ -87,8 +88,9 @@ DRUMS (<drum> line, then <d>)
 
 GUITAR TAB (<guitar> line, then a TAB row for staff g1)
 - <tb:g1> {-32010}--- | : frets from the lowest string (6) to the highest (1), - = string not played,
-  x = muted, duration after the braces. Frets 10 and 11 are A and B: {--AB00}. TAB rows never wrap: start each
-  TAB line with its own <tb:g1>.
+  x = muted, duration after the braces. Frets 10 and 11 are A and B: {--AB00}. A long TAB row may continue on the
+  next line when that line starts with a shape: <tb:g1> {-32010}--- |
+  {3x0003}--- |
 
 NEVER WRITE these old forms: <title="…">, <composer="…">, <tab>, </+8>, **…**, :|x3, # comments, <C:s1>, <L>.
 Staff tags never close: do not write </s>, </1> or </d>. Only lyric, chord and TAB rows close (</ly:s>, </ch>, </tb>).
