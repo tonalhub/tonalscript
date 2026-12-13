@@ -6,7 +6,7 @@ Copy the text in the box into ChatGPT, Claude, Gemini or any other assistant, th
 [TonalScript editor](https://app.tonalscript.com) to see the score and hear it.
 
 Assistants make mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
-This prompt targets TonalScript 0.18.5.
+This prompt targets TonalScript 0.19.0.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Answer with one code block containing only

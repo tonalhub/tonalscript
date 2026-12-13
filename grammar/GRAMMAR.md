@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.18 (December 2026). Every complete example
+This guide describes **Grammar 1.0** as implemented in TonalScript 0.19 (December 2026). Every complete example
 in a `tonalscript` block was checked with the TonalScript engine.
 
 ```tonalscript
@@ -290,7 +290,9 @@ holds it a quarter longer and `0` is a quarter rest, so `[C] - - [G]` puts G on 
 beat. A `<ch>` row is a label only; to hear chords, write them in a staff.
 
 **Functions in a chart.** `<fn> T | D' T |` labels I, V⁷, I in C. In a `<fn>` row `D` means the dominant;
-in a `<ch>` row `D` is the D major chord.
+in a `<ch>` row `D` is the D major chord. A `<fn>` row keeps the same rhythm as a chord row: `<fn> T - - D |` puts I on
+beat 1 and V on beat 4, and `T_` or `D__` shortens a function as on a staff. Brackets in a `<fn>` row are
+literal chord symbols; write functions bare.
 
 **Score text.** `<tx> rit. </tx>` on its own line goes on the first measure of the music line above;
 `<tx> <m5> a tempo </tx>` names the measure. Inside a music line it marks that beat. Ensemble entries such as
