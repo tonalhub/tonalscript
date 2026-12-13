@@ -2,7 +2,7 @@
 
 117 TonalScript files for learning and teaching harmony and accompaniment: four-part harmony models, chord progressions, accompaniment patterns for keyboard and guitar, drum grooves and public-domain songs with a written accompaniment. Every file is plain text in Markdown. Copy a whole file into the [TonalScript editor](https://app.tonalscript.com) to see the notation and hear it.
 
-This open library is separate from TonalLibrary in the editor, which is not open-licensed.
+Browse, copy and play the files at [TonalLibrary](https://tonalhub.github.io/library/). The score library inside the TonalScript editor is separate and not open-licensed.
 
 ## How the files were made
 
