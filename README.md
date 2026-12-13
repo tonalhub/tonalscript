@@ -1,4 +1,4 @@
-# TonalScript — grammar and AI prompt
+# TonalScript — grammar, AI prompt and open library
 
 [TonalScript](https://tonalscript.com) is a text language for music: melody, rhythm, harmony, lyrics, chord
 charts, guitar TAB and drums, written as plain text and turned into notation and sound by the
@@ -11,6 +11,7 @@ its open materials.
 | --- | --- | --- |
 | [**Grammar**](grammar/GRAMMAR.md) | The TonalScript language: notes, rhythm, chords and functions, staves, lyrics, form, drums and TAB. | CC BY 4.0 |
 | [**AI prompt**](ai/AI_PROMPT.md) | A prompt that teaches ChatGPT, Claude, Gemini and other assistants to write TonalScript. | MIT |
+| [**Open library**](library/README.md) | 117 files for harmony and accompaniment: four-part models, chord progressions for TonalPad, keyboard and guitar patterns, drum grooves and public-domain songs with accompaniment. | CC BY 4.0 |
 
 ```tonalscript
 # Morning Light
@@ -30,7 +31,7 @@ To play TonalScript chords live, try [TonalPad](https://github.com/tonalhub/tona
 
 ## Licenses
 
-- **Grammar** (`grammar/`): [Creative Commons Attribution 4.0 International](LICENSE-docs.md).
+- **Grammar** (`grammar/`) and **open library** (`library/`): [Creative Commons Attribution 4.0 International](LICENSE-docs.md).
 - **AI prompt** (`ai/`): [MIT License](LICENSE).
 - **Names**: "TonalScript" and "TonalPad" name the TonalScript project. Neither license grants the right to
   use these names or logos for another product. You are welcome to say that your work is *compatible with

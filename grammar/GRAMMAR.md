@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.17 (December 2026). Every complete example
+This guide describes **Grammar 1.0** as implemented in TonalScript 0.19 (December 2026). Every complete example
 in a `tonalscript` block was checked with the TonalScript engine.
 
 ```tonalscript
@@ -29,7 +29,7 @@ A document is a sequence of lines. Tags are written in angle brackets: `<tempo=8
 
 | Line | Meaning |
 | --- | --- |
-| `# Title` | Title. `## Subtitle` and `### Composer` work the same way. The first line of each level counts. |
+| `# Title` | Title. `## Subtitle`, `### Composer`, `#### Lyricist`, `##### Arranger` and `###### Copyright` work the same way: write the name alone, one level per line. The first line of each level counts. |
 | `<tempo=84> <4/4> <1=C>` | Settings: quarter-note tempo, meter and key. |
 | `<m1>` | Starts measure 1 and a new score system. `<m2>`, `<m3>` … start later measures. |
 | `<s> 1 2 3 5 \|` | A music line: a staff tag, then notes. |
@@ -40,12 +40,17 @@ blank line. Start every music line with its staff tag, and keep notes out of pro
 
 ### Settings
 
-- **Tempo** `<tempo=84>`: quarter notes per minute, 30–240.
+- **Tempo** `<tempo=84>`: quarter notes per minute, 30–240. Tempo words may stand before the number or alone:
+  `<tempo=Allegro 120>` prints bold *Allegro* with ♩ = 120, and `<tempo=Andante mosso>` prints the words and
+  keeps the tempo already running (60 when it opens the piece). Words start with a letter; a final number is
+  always the tempo, so write "Tempo I", not "Tempo 1".
 - **Meter** `<3/4>`, `<6/8>`: numerator 1–16, denominator 2, 4, 8 or 16.
 - **Key** `<1=C>`, `<1=F#>`, `<1=Bb>`; minor keys end in `m`: `<1=Am>`, `<1=C#m>`.
 
 A setting placed after a measure tag changes from that measure on, for all staves:
-`<m5><tempo=90><3/4><1=G>`.
+`<m5><tempo=90><3/4><1=G>`. After a blank line and with a staff row right below it, such a line also starts
+the passage at that measure, like a bare `<m5>` line: a voice or lyric row first written there, such as `<s.2>`,
+begins at measure 5. Between the rows of one passage it only changes the setting.
 
 ### Pickup
 
@@ -268,7 +273,7 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 
 | Row | Meaning |
 | --- | --- |
-| `<ly> …` | Lyrics, one syllable per note. `<ly:s>` targets the soprano, `<ly2:s>` is verse 2. |
+| `<ly> …` | Lyrics, one syllable per note. `<ly:s>` targets the soprano, `<ly2:s>` is verse 2. `<ly^:s>` prints the row above the staff. |
 | `<ch> …` | Chord symbols shown above the staff. Silent. |
 | `<fn> …` | Functions shown as Roman numerals below the bottom staff. Silent. |
 | `<tx> … </tx>` | Text on the score, on one line. |
@@ -276,7 +281,8 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 | `<tb:g1> …` | Guitar TAB for staff `g1` (section 11). |
 
 **Lyrics.** Separate syllables with spaces and keep the barlines of the music. A trailing hyphen joins a word
-(`Morn- ing`), `_` extends the previous syllable over the next note and `*` skips a note.
+(`Morn- ing`), `_` extends the previous syllable over the next note and `*` skips a note. A `^` after the
+verse (`<ly^:s>`, `<ly2^:s.2>`) prints that row above the staff, as for a solo that shares a staff with the choir.
 
 **Chord charts.** In a bar of chords only, the chords divide the bar evenly: in 4/4, `[C] [G]` puts G on beat 3.
 With a hold, rest or rhythm mark in the bar, chords use note rhythm: an unmarked chord is a quarter, each `-`
@@ -284,10 +290,14 @@ holds it a quarter longer and `0` is a quarter rest, so `[C] - - [G]` puts G on 
 beat. A `<ch>` row is a label only; to hear chords, write them in a staff.
 
 **Functions in a chart.** `<fn> T | D' T |` labels I, V⁷, I in C. In a `<fn>` row `D` means the dominant;
-in a `<ch>` row `D` is the D major chord.
+in a `<ch>` row `D` is the D major chord. A `<fn>` row keeps the same rhythm as a chord row: `<fn> T - - D |` puts I on
+beat 1 and V on beat 4, and `T_` or `D__` shortens a function as on a staff. Brackets in a `<fn>` row are
+literal chord symbols; write functions bare.
 
 **Score text.** `<tx> rit. </tx>` on its own line goes on the first measure of the music line above;
-`<tx> <m5> a tempo </tx>` names the measure. Inside a music line it marks that beat.
+`<tx> <m5> a tempo </tx>` names the measure. Inside a music line it marks that beat. Ensemble entries such as
+"Tutti", "Solo", "S solo" or "Chor" print in bold, and performance directions such as "cresc.", "dim.", "rit.",
+"poco a poco cresc." or "(cresc.)" in italic.
 
 **Pedal.** A `<pd>` row holds one mark per note attack: `P` presses the sustain pedal at that note (written
 again while it is down, it changes the pedal), `*` releases it after that note and `-` leaves it as it is.
@@ -306,7 +316,8 @@ harpsichord and other keyboards without a sustain pedal the row is kept but hidd
 
 **Multi-line rows.** A lyric, chord or pedal row closed with its own tag and a slash may wrap over several
 lines and reads as one row: `<ly:1> …` … `</ly:1>`, `<ch> …` … `</ch>`, `<pd:rh> …` … `</pd:rh>`. Staff tags
-never close, and TAB rows never wrap: start each TAB line with its own `<tb:g1>`.
+never close. A TAB row wraps without a closing tag: an untagged line directly below it that starts with a TAB
+shape continues the same row (section 11).
 
 ```tonalscript
 <tempo=100> <4/4> <1=C>
@@ -354,6 +365,9 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `*1_2_ 3*` | Slur |
 | `{st}` `{te}` `{ac}` `{ma}` `{fe}` | Staccato, tenuto, accent, marcato, fermata |
 | `{ppp}` … `{fff}` | Dynamics: `{ppp}` `{pp}` `{p}` `{mp}` `{mf}` `{f}` `{ff}` `{fff}` |
+| `{(p)}` … `{(f)}` | Editorial dynamic: plays like the plain one and prints in parentheses |
+| `3 {br}4` | Breath mark after 3: write it before the note that follows the breath |
+| `3 {cs}4` | Caesura after 3, written the same way |
 | `{ap}[531]` | Arpeggiated chord |
 | `{2}1` `{32}1` | Grace notes before the note |
 | `{tr}3` | Trill with the scale's upper neighbour; `{tr#}` / `{trb}` alter it |
@@ -361,11 +375,29 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
 
 Accents play louder and staccato notes half as long. `<groove=swing>` or `<groove=inegal>` changes the
-performance of eighth notes, not the notation.
+performance, not the notation. Swing delays every note that starts on an off-beat eighth, also after a dotted
+note, a tie or a rest.
 
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
+```
+
+`{br}` and `{cs}` belong to the previous note of the staff and need a note after them; they do not change the
+timing. A choir passage with tempo words, an editorial dynamic, a breath, a caesura and lyrics above the staff:
+
+```tonalscript
+# Evening Song
+<tempo=Andante 72> <4/4> <1=C>
+<m1>
+<s> <vocal> {(p)}3 3 4 5 | 5 4 3 {br}2 | 1 1 2 3 | {fe}2- {cs}1- |
+<ly:s> Day is end- ing, | night is com- ing, | rest now, lit- tle | one, sleep. |
+<tx> Tutti </tx>
+
+<m5><tempo=Più mosso 96>
+<s> {mf}3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 2' 1_ 1- |
+<s.2> 1 1 2 3 | 3 2 1 78 | 1 1 78 1 | 78' 1_ 1- |
+<ly^:s> La la la la | la la la la | la la la la | la la la. |
 ```
 
 ## 10. Drums and percussion
@@ -405,7 +437,17 @@ adds 12. The duration follows the braces.
 are written with letters (`{-dcaba}`). The complete TAB grammar, including lutes and paired courses, is in the
 editor's TAB reference.
 
-Each TAB line starts with its own `<tb:g1>`. Two dots above add 24. A number before a shape pins that note to
+A TAB row may wrap: a line directly below it that starts with a shape continues the row without a new tag. A
+short brace such as `{ff}` or `{2}` at the start of a line is an expression or grace prefix, not a shape.
+
+```tonalscript
+<tempo=80> <4/4> <1=C>
+<guitar>
+<tb:g1> {-32010}--- | {3x0003}--- |
+{-x0232}--- | {-32010}--- |
+```
+
+Two dots above add 24. A number before a shape pins that note to
 those strings: `<tb:g1> 1{----1-} 3{----5-} |`.
 
 ## 12. Document options
@@ -441,7 +483,8 @@ The editor shows some marks as combining symbols. Both spellings mean the same t
 
 An accidental is stored as one combining stroke in the accidental position, whatever order it was typed in:
 `4#9`, `49#` and `4̇#` all become `4̸̇`; `3b9` becomes `3̶̇`. To search a saved file for sharps or flats, search
-for the stroke (U+0338 sharp, U+0336 flat).
+for the stroke (U+0338 sharp, U+0336 flat). Text pasted in composed Unicode form, such as `ḃ` or `ḅ`, reads as
+`b` with the combining octave dot.
 
 ## 14. Retired spellings
 
