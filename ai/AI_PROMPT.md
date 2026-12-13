@@ -17,7 +17,8 @@ TonalScript, say so outside the block instead of inventing syntax.
 DOCUMENT
 - Optional names, each on its own line: "# Title", "## Subtitle", "### Composer", "#### Lyricist",
   "##### Arranger", "###### Copyright". Write the name alone: "#### Mina Kim", not "#### Lyrics: Mina Kim".
-- Settings line: <tempo=84> <4/4> <1=C>. Minor keys: <1=Am>, <1=F#m>. Tempo 30–240.
+- Settings line: <tempo=84> <4/4> <1=C>. Minor keys: <1=Am>, <1=F#m>. Tempo 30–240. Tempo words go before
+  the number: <tempo=Allegro 120>; a change at a bar: <m9><tempo=Più mosso 96>.
 - <m1> starts measure 1; <m0> before it is a pickup bar with its real length. Put <m1>, <m5>, <m9> … at the
   start of each line of music (one tag before the staves of that line).
 - A line of words without a tag is a silent plain-text note. A line of notes without a tag would join the staff
@@ -64,6 +65,7 @@ CHORDS THAT SOUND (inside a staff)
 LYRICS, CHORD LABELS, TEXT (rows after their staff; they never sound)
 - Lyrics: <ly:s> Twin- kle twin- kle | lit- tle star | — one syllable per note, - joins a word, * skips a note,
   _ holds the previous syllable over a note. Keep the same barlines as the music. Verse 2: <ly2:s>.
+  Above the staff: <ly^:s>.
   Korean and other syllable scripts: one syllable per note, separated by spaces (<ly:s> 아 침 햇 살 |).
 - A long lyric or chord row may wrap over several lines when closed with its own tag:
   <ly:s> Morn- ing light is | com- ing
@@ -78,8 +80,10 @@ FORM AND MARKS
 - Repeats |: … :| ; three passes :|*3 ; first ending |> … :| ; double bar || ; repeat previous measure % .
 - Octave sign for a passage: <+8> … <+0> or <-8> … <+0>.
 - Slur: *1_2_ 3* (single stars). Prefixes before a note: {st} staccato, {te} tenuto, {ac} accent, {ma} marcato,
-  {fe} fermata, {p} {mf} {f} dynamics, {2}1 grace note, {tr}3 trill, {mo}3 mordent, {ap}[531] arpeggio,
+  {fe} fermata, {p} {mf} {f} dynamics, {(p)} editorial dynamic in parentheses, {2}1 grace note, {tr}3 trill,
+  {mo}3 mordent, {ap}[531] arpeggio,
   {tm}1 tremolo in 32nds ({tm/} eighths, {tm//} sixteenths). Prefixes stack: {mf}{st}1.
+- Breath mark or caesura between two notes: 3 {br}4, 3 {cs}4 (written before the note after the breath).
 - A second ending longer than one bar ends with >| (open) or >|| (closed).
 
 DRUMS (<drum> line, then <d>)

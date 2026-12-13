@@ -40,12 +40,17 @@ blank line. Start every music line with its staff tag, and keep notes out of pro
 
 ### Settings
 
-- **Tempo** `<tempo=84>`: quarter notes per minute, 30–240.
+- **Tempo** `<tempo=84>`: quarter notes per minute, 30–240. Tempo words may stand before the number or alone:
+  `<tempo=Allegro 120>` prints bold *Allegro* with ♩ = 120, and `<tempo=Andante mosso>` prints the words and
+  keeps the tempo already running (60 when it opens the piece). Words start with a letter; a final number is
+  always the tempo, so write "Tempo I", not "Tempo 1".
 - **Meter** `<3/4>`, `<6/8>`: numerator 1–16, denominator 2, 4, 8 or 16.
 - **Key** `<1=C>`, `<1=F#>`, `<1=Bb>`; minor keys end in `m`: `<1=Am>`, `<1=C#m>`.
 
 A setting placed after a measure tag changes from that measure on, for all staves:
-`<m5><tempo=90><3/4><1=G>`.
+`<m5><tempo=90><3/4><1=G>`. After a blank line and with a staff row right below it, such a line also starts
+the passage at that measure, like a bare `<m5>` line: a voice or lyric row first written there, such as `<s.2>`,
+begins at measure 5. Between the rows of one passage it only changes the setting.
 
 ### Pickup
 
@@ -268,7 +273,7 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 
 | Row | Meaning |
 | --- | --- |
-| `<ly> …` | Lyrics, one syllable per note. `<ly:s>` targets the soprano, `<ly2:s>` is verse 2. |
+| `<ly> …` | Lyrics, one syllable per note. `<ly:s>` targets the soprano, `<ly2:s>` is verse 2. `<ly^:s>` prints the row above the staff. |
 | `<ch> …` | Chord symbols shown above the staff. Silent. |
 | `<fn> …` | Functions shown as Roman numerals below the bottom staff. Silent. |
 | `<tx> … </tx>` | Text on the score, on one line. |
@@ -276,7 +281,8 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 | `<tb:g1> …` | Guitar TAB for staff `g1` (section 11). |
 
 **Lyrics.** Separate syllables with spaces and keep the barlines of the music. A trailing hyphen joins a word
-(`Morn- ing`), `_` extends the previous syllable over the next note and `*` skips a note.
+(`Morn- ing`), `_` extends the previous syllable over the next note and `*` skips a note. A `^` after the
+verse (`<ly^:s>`, `<ly2^:s.2>`) prints that row above the staff, as for a solo that shares a staff with the choir.
 
 **Chord charts.** In a bar of chords only, the chords divide the bar evenly: in 4/4, `[C] [G]` puts G on beat 3.
 With a hold, rest or rhythm mark in the bar, chords use note rhythm: an unmarked chord is a quarter, each `-`
@@ -287,7 +293,9 @@ beat. A `<ch>` row is a label only; to hear chords, write them in a staff.
 in a `<ch>` row `D` is the D major chord.
 
 **Score text.** `<tx> rit. </tx>` on its own line goes on the first measure of the music line above;
-`<tx> <m5> a tempo </tx>` names the measure. Inside a music line it marks that beat.
+`<tx> <m5> a tempo </tx>` names the measure. Inside a music line it marks that beat. Ensemble entries such as
+"Tutti", "Solo", "S solo" or "Chor" print in bold, and performance directions such as "cresc.", "dim.", "rit.",
+"poco a poco cresc." or "(cresc.)" in italic.
 
 **Pedal.** A `<pd>` row holds one mark per note attack: `P` presses the sustain pedal at that note (written
 again while it is down, it changes the pedal), `*` releases it after that note and `-` leaves it as it is.
@@ -355,6 +363,9 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `*1_2_ 3*` | Slur |
 | `{st}` `{te}` `{ac}` `{ma}` `{fe}` | Staccato, tenuto, accent, marcato, fermata |
 | `{ppp}` … `{fff}` | Dynamics: `{ppp}` `{pp}` `{p}` `{mp}` `{mf}` `{f}` `{ff}` `{fff}` |
+| `{(p)}` … `{(f)}` | Editorial dynamic: plays like the plain one and prints in parentheses |
+| `3 {br}4` | Breath mark after 3: write it before the note that follows the breath |
+| `3 {cs}4` | Caesura after 3, written the same way |
 | `{ap}[531]` | Arpeggiated chord |
 | `{2}1` `{32}1` | Grace notes before the note |
 | `{tr}3` | Trill with the scale's upper neighbour; `{tr#}` / `{trb}` alter it |
@@ -368,6 +379,23 @@ note, a tie or a rest.
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
+```
+
+`{br}` and `{cs}` belong to the previous note of the staff and need a note after them; they do not change the
+timing. A choir passage with tempo words, an editorial dynamic, a breath, a caesura and lyrics above the staff:
+
+```tonalscript
+# Evening Song
+<tempo=Andante 72> <4/4> <1=C>
+<m1>
+<s> <vocal> {(p)}3 3 4 5 | 5 4 3 {br}2 | 1 1 2 3 | {fe}2- {cs}1- |
+<ly:s> Day is end- ing, | night is com- ing, | rest now, lit- tle | one, sleep. |
+<tx> Tutti </tx>
+
+<m5><tempo=Più mosso 96>
+<s> {mf}3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 2' 1_ 1- |
+<s.2> 1 1 2 3 | 3 2 1 78 | 1 1 78 1 | 78' 1_ 1- |
+<ly^:s> La la la la | la la la la | la la la la | la la la. |
 ```
 
 ## 10. Drums and percussion
