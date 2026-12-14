@@ -100,7 +100,7 @@ BEISPIEL
 - Nenne Tonart, Taktart und Länge, etwa *„8 Takte im 3/4-Takt, D-Dur“*.
 - Füge ein vorhandenes Skript ein und sag, was bleiben soll, etwa *„Lass die Melodie stehen und ergänze eine Basslinie in <b>“*.
 - Der Prompt verwendet Zahlen für Tonstufen. Für Tonnamen schalte im Editor auf **cde** um. Du kannst dann mit `c d e f g a h` lesen und schreiben. Dabei steht `h` für den international als B bezeichneten Ton. Die Musik bleibt gleich.
-- Die vollständige Referenz steht in der [englischen TonalScript-Grammatik](../grammar/GRAMMAR.md).
+- Die vollständige Referenz steht in der [TonalScript-Grammatik](../grammar/GRAMMAR.de.md).
 
 ---
 
