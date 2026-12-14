@@ -373,6 +373,15 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{tr}3` | Trill with the scale's upper neighbour; `{tr#}` / `{trb}` alter it |
 | `{mo}` / `{mo/}` | Upper / lower mordent |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
+| `{tn}5` / `{tn/}5` | Turn / inverted turn; `{tn#}` / `{tnb}` alter the upper neighbour |
+| `{cr}1` … `{/cr}4` | Crescendo hairpin; `{/cr}` closes it before the note where it stops |
+| `{dim}1` … `{/dim}4` | Diminuendo hairpin, closed the same way |
+| `{sf}` `{sfz}` `{rf}` `{rfz}` `{fp}` | Accent dynamics on one note; `{fp}` continues piano |
+| `{fe}0` `{f}0` | A fermata or a dynamic on a rest |
+| `{ca}4` / `{(ca)}4` | Courtesy accidental, plain or in parentheses; the sound is unchanged |
+| `{f0}` … `{f5}` | Finger number (0 = open string); on a chord one digit per note from the bottom: `{f1-4}[135]` |
+| `{s1}` … `{s6}` | Circled string number; `{f2}{s3}5` combines both |
+| `·` `·_` `·'` | Invisible rest: keeps a layer's time and prints nothing |
 
 Accents play louder and staccato notes half as long. `<groove=swing>` or `<groove=inegal>` changes the
 performance, not the notation. Swing delays every note that starts on an off-beat eighth, also after a dotted
@@ -381,6 +390,16 @@ note, a tie or a rest.
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
+```
+
+A hairpin also ends before the next dynamic or hairpin of its part. On a guitar staff, finger and string numbers
+also guide the automatic TAB: `{f0}` asks for an open string, `{f1}`–`{f4}` for a fretted note and `{sN}` for
+string N; written TAB positions are not moved. A finger count that does not match a chord is reported.
+
+```tonalscript
+<3/4> <1=G>
+<1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
+<1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
 ```
 
 `{br}` and `{cs}` belong to the previous note of the staff and need a note after them; they do not change the

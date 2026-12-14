@@ -6,7 +6,7 @@ Copy the text in the box into ChatGPT, Claude, Gemini or any other assistant, th
 [TonalScript editor](https://app.tonalscript.com) to see the score and hear it.
 
 Assistants make mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
-This prompt targets TonalScript 0.19.0.
+This prompt targets TonalScript 0.19.6.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Answer with one code block containing only
@@ -82,6 +82,9 @@ FORM AND MARKS
 - Slur: *1_2_ 3* (single stars). Prefixes before a note: {st} staccato, {te} tenuto, {ac} accent, {ma} marcato,
   {fe} fermata, {p} {mf} {f} dynamics, {(p)} editorial dynamic in parentheses, {2}1 grace note, {tr}3 trill,
   {mo}3 mordent, {ap}[531] arpeggio,
+  {tn}5 turn ({tn/} inverted), {sfz}5 {fp}5 accent dynamics, {ca}4 courtesy accidental, {f2}5 finger,
+  {s3}5 string number, {fe}0 fermata on a rest,
+  hairpins {cr}1 2 3 {/cr}4 and {dim}1 2 3 {/dim}4 (the closing code goes before the note where it stops),
   {tm}1 tremolo in 32nds ({tm/} eighths, {tm//} sixteenths). Prefixes stack: {mf}{st}1.
 - Breath mark or caesura between two notes: 3 {br}4, 3 {cs}4 (written before the note after the breath).
 - A second ending longer than one bar ends with >| (open) or >|| (closed).
