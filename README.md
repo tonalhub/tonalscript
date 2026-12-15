@@ -27,6 +27,10 @@ Numbers are degrees of the key, so the same text plays in any key; `_` halves a 
 To play TonalScript chords live, try [TonalPad](https://github.com/tonalhub/tonal-pad)
 ([open it](https://tonalhub.github.io/tonal-pad/)).
 
+Auf Deutsch · [Vollständige Grammatik](grammar/GRAMMAR.de.md) · [Vollständiger KI-Prompt](ai/AI_PROMPT.de.md)
+
+한국어로 읽기 · [문법 전문](grammar/GRAMMAR.ko.md) · [AI 프롬포트 전문](ai/AI_PROMPT.ko.md)
+
 ## Licenses
 
 - **Grammar** (`grammar/`) and **open library** (`library/`): [Creative Commons Attribution 4.0 International](LICENSE-docs.md).
