@@ -1,5 +1,7 @@
 # TonalScript-Grammatik
 
+[Englisches Original](GRAMMAR.md) · Stand `c501fe5`
+
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen, von Hand schreiben oder mit einem KI-Assistenten erstellen. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) macht sie als Noten sichtbar und als Musik hörbar.
 
 Dieser Leitfaden beschreibt **Grammatik 1.0** in TonalScript 0.19 (Dezember 2026). Alle vollständigen TonalScript-Beispiele wurden mit der TonalScript-Engine geprüft. [Englisches Original](GRAMMAR.md)
@@ -14,7 +16,7 @@ Dieser Leitfaden beschreibt **Grammatik 1.0** in TonalScript 0.19 (Dezember 2026
 <ch:s> [C] | [Am] [F] |
 ```
 
-Inhalt: [Dokument](#1-dokument) · [Tonhöhe](#2-tonhöhe) · [Rhythmus](#3-rhythmus) · [Akkorde und Harmonie](#4-akkorde-und-harmonie) · [Notensysteme und Stimmen](#5-notensysteme-und-stimmen) · [Liedtext und Notentext](#6-liedtext-akkordsymbole-und-notentext) · [Form und Wiederholungen](#7-form-und-wiederholungen) · [Oktavzeichen](#8-oktavzeichen) · [Artikulation und Ausdruck](#9-artikulation-und-ausdruck) · [Schlagzeug und Perkussion](#10-schlagzeug-und-perkussion) · [Gitarrentabulatur](#11-gitarrentabulatur) · [Dokumentoptionen](#12-dokumentoptionen) · [Eingabe und Anzeige](#13-eingabe-und-anzeige) · [Alte Schreibweisen](#14-alte-schreibweisen)
+Inhalt: [Dokument](#1-dokument) · [Tonhöhe](#2-tonhöhe) · [Rhythmus](#3-rhythmus) · [Akkorde und Harmonie](#4-akkorde-und-harmonie) · [Notensysteme und Stimmen](#5-notensysteme-und-stimmen) · [Liedtext und Notentext](#6-liedtext-akkordsymbole-und-notentext) · [Form und Wiederholungen](#7-form-und-wiederholungen) · [Oktavzeichen](#8-oktavzeichen) · [Artikulation und Ausdruck](#9-artikulation-und-ausdruck) · [Schlagzeug und Perkussion](#10-schlagzeug-und-perkussion) · [Gitarrentabulatur](#11-gitarrentabulatur) · [Dokumentoptionen](#12-dokumentoptionen) · [Eingabe und Anzeige](#13-eingabe-und-anzeige) · [Alte Schreibweisen](#14-alte-schreibweisen) · [Skript prüfen](#15-skript-prüfen)
 
 ## 1. Dokument
 
@@ -315,6 +317,8 @@ Ein Bindebogen umschließt mindestens zwei Noten mit je einem Stern. Die übrige
 
 Akzente erklingen lauter, Staccato-Noten halb so lang. `<groove=swing>` oder `<groove=inegal>` verändert die Wiedergabe bei unverändertem Notenbild. Swing verzögert jede Note, die auf einer unbetonten Achtelposition beginnt, auch nach einer punktierten Note, einem Haltebogen oder einer Pause.
 
+In der veröffentlichten Version 0.19.6 gibt es noch keine Befehle für Crescendo- und Diminuendogabeln. Schreibe die Anweisung als Text auf die Partitur (`<tx> <m3> cresc. </tx>`) und setze am Ziel die neue Dynamikangabe.
+
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
@@ -421,6 +425,66 @@ Die folgenden Schreibweisen sind veraltet. Beim Öffnen einer alten Datei setzt 
 | `**…**`, `***…***` | `{ac}`, `{st}` vor jeder Note (alte Sternfolgen werden mit einem Hinweis entfernt) |
 | `:\|x3`, `:\|×3` | `:\|*3` (die alte Form spielt weiterhin und wird nicht umgeschrieben) |
 | Kommentarzeilen mit `#` | Zeilen mit Klartext |
+
+## 15. Skript prüfen
+
+Hier findest du typische Fehler beim Schreiben mit und ohne KI und die Regeln, mit denen du sie vermeidest.
+
+### In welcher Oktave liegt die Zahl?
+
+Die Zahlen `1` bis `7` liegen in einer Oktave. Sie beginnt auf dem Grundton der Tonart im Bereich von C4 (mittleres C) bis unter C5. Eine nachgestellte `8` versetzt den Ton um eine Oktave nach unten, eine `9` nach oben. Beide Zeichen sind keine Tonstufen.
+
+| Tonart | `1` | `5` | `7` | `18` | `58` | `188` |
+| --- | --- | --- | --- | --- | --- | --- |
+| C | C4 | G4 | B4 | C3 | G3 | C2 |
+| G | G4 | D5 | F♯5 | G3 | D4 | G2 |
+| F | F4 | C5 | E5 | F3 | C4 | F2 |
+| a-Moll (`<1=Am>`) | A4 | E5 | G♯5 | A3 | E4 | A2 |
+
+Die Notenzeile ändert die Lage nicht. `1` in `<b>` oder `<lh>` klingt genauso hoch wie in `<s>`. Setze im Bass und in der linken Hand selbst `8` oder `88`. Übliche Umfänge in C-Dur sind Sopran `1` bis `59` (C4–G5), Alt `58` bis `29` (G3–D5), Tenor `18` bis `5` (C3–G4), Bass `388` bis `1` (E2–C4) und für die linke Hand am Klavier etwa `188` bis `1` (C2–C4). Akkordsymbole wie `[C]` und `[Am]` erklingen in jeder Zeile um das mittlere C. Schreibe Bass und linke Hand deshalb mit Zahlen.
+
+### Taktlänge prüfen
+
+Zähle in Viertelnoten. Die Summe muss zur Taktart passen. Für 2/4 sind es 2, für 3/4 und 6/8 jeweils 3, für 4/4 und 2/2 jeweils 4, für 9/8 sind es 4½ und für 12/8 sind es 6. Nur der Auftakt `<m0>` darf kürzer sein.
+
+| Takt im 4/4-Takt | Zählung | |
+| --- | --- | --- |
+| `4_ 3_ 2 1-` | ½ + ½ + 1 + 2 = 4 | richtig |
+| `3- 2 1-` | 2 + 1 + 2 = 5 | ein Schlag zu viel |
+| `1' 2_ 3-` | 1½ + ½ + 2 = 4 | richtig |
+
+Im 6/8-Takt entspricht ein Schlag einer punktierten Viertelnote. `1' 2'`, `1_2_3_ 4_5_6_` und `1--` füllen jeweils einen Takt.
+
+```tonalscript
+<tempo=60> <6/8> <1=Bb>
+<m1>
+<p>
+<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
+<tx> <m3> cresc. </tx>
+<lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+```
+
+### Liedtext anpassen
+
+Zähle in jedem Takt die Silben sowie `_` und `*`. Ihre Summe muss der Zahl der Noten entsprechen. Pausen und die zweite Note eines Haltebogens zählen nicht mit. Übernimm die Taktstriche der Musik in die Textzeile. Schreibe bei koreanischem, japanischem und chinesischem Text ein Zeichen pro Note, jeweils mit Leerzeichen dazwischen.
+
+### Schlussklammern
+
+`|>` markiert nur den Beginn der ersten Klammer. Sie endet mit `:|`. Die zweite beginnt direkt danach ohne weiteres Zeichen, etwa in `|: 1 2 3 4 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||`. Nur wenn die zweite Klammer länger als einen Takt ist, braucht sie am Ende `>|` oder `>||`.
+
+### Gitarre
+
+Die TAB-Zeile enthält die ganze Gitarrenstimme. Sie erzeugt Noten und Tabulatur und wird abgespielt. Schreibst du dieselben Akkorde noch einmal in eine Zeile mit `<g>`, erklingen sie doppelt. Im Griffbild bedeutet `-`, dass die Saite nicht angeschlagen wird. `x` bezeichnet einen gedämpften, perkussiven Anschlag. Schreibe den offenen D-Dur-Griff als `{--0232}`. Mit `{xx0232}` wären die beiden tiefen Saiten zu hören.
+
+### Kurze Checkliste
+
+1. Enthält die Einstellungszeile Tempo, Taktart und Tonart? Enden Molltonarten auf `m`?
+2. Beginnt jede Notenzeile mit ihrem Systemkürzel? Stehen `<p>`, `<guitar>` und `<drum>` jeweils allein?
+3. Stimmen alle Taktlängen und haben alle Stimmen einer Akkolade gleich viele Takte?
+4. Verwenden Bass und linke Hand `8` oder `88`? Bleiben die Stimmen in ihrer Lage und Reihenfolge?
+5. Stehen in natürlichem Moll `3b`, `6b` und `7b` und nur beim Leitton `7`?
+6. Passt der Liedtext in jedem Takt zu den Noten?
+7. Hast du alle alten Schreibweisen aus Abschnitt 14 vermieden?
 
 ---
 

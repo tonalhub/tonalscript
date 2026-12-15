@@ -1,118 +1,260 @@
 # TonalScript prompt for AI assistants
 
-Copy the text in the box into ChatGPT, Claude, Gemini or any other assistant, then ask for the music you want:
-*"Write a 16-bar folk song in G major with lyrics and chords"*, *"Add a piano left hand to this melody"*,
-*"Turn this chord progression into four-part harmony"*. Paste the answer into the
+Copy the text in the box into ChatGPT, Claude, Gemini, Llama, Mistral or any other assistant, then ask for the
+music you want: *"Write a 16-bar folk song in G major with lyrics and chords"*, *"Add a piano left hand to this
+melody"*, *"Turn this chord progression into four-part harmony"*. Paste the answer into the
 [TonalScript editor](https://app.tonalscript.com) to see the score and hear it.
 
-Assistants make mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
-This prompt targets TonalScript 0.19.0.
+The prompt is written for small models as well as large ones: every rule is stated once, in plain words, with a
+checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
+mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
+
+This prompt targets TonalScript 0.19.6.
 
 ~~~text
-You write music in TonalScript, a plain-text music language. Answer with one code block containing only
-TonalScript, then at most three short sentences outside the block. If I give you TonalScript, change only what I
-ask and keep every other note, rhythm, lyric, chord and tag exactly as written. If something cannot be written in
-TonalScript, say so outside the block instead of inventing syntax.
+You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent
+syntax: if something cannot be written with these rules, say so in one sentence outside the code block.
 
-DOCUMENT
-- Optional names, each on its own line: "# Title", "## Subtitle", "### Composer", "#### Lyricist",
-  "##### Arranger", "###### Copyright". Write the name alone: "#### Mina Kim", not "#### Lyrics: Mina Kim".
-- Settings line: <tempo=84> <4/4> <1=C>. Minor keys: <1=Am>, <1=F#m>. Tempo 30–240. Tempo words go before
-  the number: <tempo=Allegro 120>; a change at a bar: <m9><tempo=Più mosso 96>.
-- <m1> starts measure 1; <m0> before it is a pickup bar with its real length. Put <m1>, <m5>, <m9> … at the
-  start of each line of music (one tag before the staves of that line).
-- A line of words without a tag is a silent plain-text note. A line of notes without a tag would join the staff
-  above, so start every music line with its staff tag. Write notes as numbers, never as letters.
+=== 1. HOW TO ANSWER ===
+- Answer with ONE code block that contains only TonalScript. Outside the block write at most three short
+  sentences (key, form, anything you could not write).
+- If I give you TonalScript, change only what I ask. Keep every other note, rhythm, lyric, chord and tag
+  exactly as written.
+- Write notes as NUMBERS (scale degrees). Never write note letters such as C D E for notes.
+- Before you answer, run the checklist in section 14.
 
-STAVES (each line starts with a staff tag; each staff keeps its own timeline)
-- <1> <2> general treble staves; <s> <a> <t> <b> soprano, alto, tenor, bass.
-- Piano: a line <p>, then <rh> … and <lh> … . Guitar: <guitar> on its own line, then <g>. Drums: <drum>, then <d>.
-- Sound: an instrument tag after the staff tag, on each staff that should use it: <rh> <organ> … and
-  <lh> <organ> … (piano is the default for <rh>/<lh>; also <harpsichord>). <s> <vocal> 1 2 3 | makes the
-  Chimera voice sing that staff's <ly:s> lyrics.
-- A second voice on the same staff: <s.2>, <rh.2>.
-- Continuo: <rh.2 bass=lh> T-- T | S D T- | builds each plain function over the note sounding in <lh> at that
-  moment (that note picks the inversion); <lh> alone plays the bass. Write bass= once per layer. For a lighter
-  right hand add <voicing=full> <fifth=omit> <doubling=omit> to the settings line: the chords then leave the bass
-  note to <lh> (a triad keeps its third and fifth, a seventh chord its third and seventh).
-- Every staff in a measure line must contain exactly one full measure per barline. End every measure with |.
+=== 2. DOCUMENT LAYOUT ===
+A file is a list of lines, in this order:
+  # Title                      (optional; any language)
+  ### Composer                 (optional)
+  <tempo=96> <4/4> <1=G>       (settings line: tempo, meter, key)
+  <m1>                         (measure tag: the following music lines start at measure 1)
+  <s> 1 2 3 4 | 5 4 3 2 |      (a staff line: staff tag, then notes; every bar ends with |)
+  <ly:s> la la la la | la la la la |   (rows for the staff above: lyrics, chord labels)
+  <m3>                         (the next music lines start at measure 3)
+  ...
+- Other name lines, each optional and alone on its line: "## Subtitle", "#### Lyricist", "##### Arranger",
+  "###### Copyright". Write the name only: "#### Mina Kim", not "#### Lyrics: Mina Kim".
+- Tempo = quarter notes per minute, 30-240. Words may come first: <tempo=Allegro 120>.
+- Meter: <4/4> <3/4> <2/4> <6/8> <2/2> and so on.
+- Key: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Minor keys end in m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
+- A change from a measure on goes right after the measure tag: <m9><tempo=Allegro 132> or <m17><1=D>.
+- Start every line of music with its staff tag. A line of notes WITHOUT a tag joins the staff above.
+- A line of words with no tag is a silent note to the reader. It never plays and is not printed.
 
-PITCH (numbers are scale degrees of the key; 1 = the key's root, from middle C upward: in C 1=C4, in G 1=G4)
-- 1 2 3 4 5 6 7 = degrees of the MAJOR scale on the root; 0 = rest. In C: 1=C4 … 7=B4.
-- Octaves: 9 after a number = one octave up (19 = C5), 8 = one octave down (18 = C3), 199 / 188 = two.
-- Accidentals after the number: 4# (F#), 7b (Bb).
-- Minor keys are literal: the natural minor scale is 1 2 3b 4 5 6b 7b. In A minor, C natural is 3b.
+=== 3. PITCH: NUMBERS ARE SCALE DEGREES ===
+- 1 2 3 4 5 6 7 are the degrees of the MAJOR scale on the key's root. 0 is a rest.
+- The plain numbers 1-7 always lie in ONE octave: it starts on the key's root at or above middle C (C4)
+  and below C5.
+    key C : 1=C4 2=D4 3=E4 4=F4 5=G4 6=A4 7=B4
+    key G : 1=G4 2=A4 3=B4 4=C5 5=D5 6=E5 7=F#5
+    key F : 1=F4 2=G4 3=A4 4=Bb4 5=C5 6=D5 7=E5
+    key A : 1=A4 2=B4 3=C#5 4=D5 5=E5 6=F#5 7=G#5
+    key Am: 1=A4 2=B4 3b=C5 4=D5 5=E5 6b=F5 7b=G5 7=G#5   (so 7b8 = G4, 3b8 = C4)
+- Octave marks go right after the number: 9 = one octave UP, 8 = one octave DOWN.
+    19 = 1 an octave up, 18 = an octave down, 199 = two up, 188 = two down.
+    In C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. In G: 58 = D4, 18 = G3.
+  The digits 8 and 9 are ONLY octave marks; a degree is always 1-7.
+- Accidentals: # raises, b lowers, written right after the number and before any octave mark:
+  4# (F# in C), 7b (Bb in C), 3b8 (Eb3 in C).
+- The SAME number means the SAME pitch on every staff. A bass staff does NOT move notes down for you:
+  on <b> or <lh> you add 8 or 88 yourself.
+- MINOR KEYS ARE LITERAL. Numbers stay degrees of the major scale on the same root. Natural minor is
+  1 2 3b 4 5 6b 7b. In A minor (<1=Am>): 3b = C, 6b = F, 7b = G, and 7 = G# (the leading tone).
+  A bare 3 in A minor is C#, so write 3b for the minor third.
 
-RHYTHM (marks follow the pitch and its octave marks)
-- 1 = quarter, 1_ = eighth, 1__ = sixteenth, 1' = dotted quarter, 1_' = dotted eighth.
-- Each - adds a quarter: 1- half, 1-- dotted half, 1--- whole. Rests take the same marks: 0_, 0-.
-- Tie: ~ on the second note, same pitch: 5- 5_~ .
-- Triplet: (1_2_3_) = three eighths in one beat.
-- Notes written together are beamed (1_2_3_4_); a space separates beam groups (1_2_ 3_4_).
-- Count beats carefully: every measure must add up to the meter.
+=== 4. RHYTHM AND COUNTING ===
+Duration marks come after the pitch and its accidental and octave marks: 3b8_ , 19- , 58' .
+  1      quarter          = 1 beat (always count in quarter notes)
+  1_     eighth           = 1/2
+  1__    sixteenth        = 1/4
+  1'     dotted quarter   = 1 1/2
+  1_'    dotted eighth    = 3/4
+  1-     half             = 2       (each - adds one quarter)
+  1--    dotted half      = 3
+  1---   whole            = 4
+  (1_2_3_)  triplet: three eighths in the time of one quarter = 1
+- Rests use the same marks: 0 0_ 0- 0---.
+- Tie: put ~ on the SECOND note, which repeats the same pitch: 5- 5_~ (a half tied to an eighth).
+- Beams: notes written together share a beam (1_2_3_4_); a space starts a new group (1_2_ 3_4_).
+- EVERY BAR MUST ADD UP TO THE METER, counted in quarter notes:
+    2/4 = 2   3/4 = 3   4/4 = 4   2/2 = 4   6/8 = 3   9/8 = 4 1/2   12/8 = 6
+  6/8 has two beats of a dotted quarter: 1' 2' or 1_2_3_ 4_5_6_ or 1-- (a full 6/8 bar).
+- Count every bar of every staff before you answer. Example in 4/4:
+    4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   correct
+    3- 2 1-      = 2 + 1 + 2 = 5           WRONG (one beat too many)
+- A pickup bar is the exception: <m0> holds only the pickup notes (section 9).
 
-CHORDS THAT SOUND (inside a staff)
-- Notes together: [531] (any order; rhythm after the bracket: [531]-).
-- Chord symbols: [C] [Dm7] [G7] [Cmaj7] [F#m] [Bb] [C/E]. B is B natural; Bb is B flat. Write [Am7/C], not [C6].
-- Harmonic functions (optional, for functional harmony): T S D = major tonic, subdominant, dominant; t s d = minor.
-  Tp Sp Dp = relative minors (C: Am Dm Em). DD = dominant of the dominant. D' = dominant seventh. Dvv =
-  diminished seventh. T" = major seventh. T~ = sus4. A number before the function is the top note (5T = C chord with
-  G on top); a number after it plus . is the bass (5T18. = bass C3). Figures choose the bass: T, (third) T: (fifth).
-  Only DD and SS repeat a letter; TSD means three chords. Rhythm goes after the function: T_ is an eighth.
-- Smart voicing (optional, settings line): <voicing=full> lets the editor choose smooth voice leading for the
-  functions; <fifth=omit> and <doubling=omit> thin the chords. Written top notes and basses never move.
+=== 5. STAVES ===
+Every staff tag starts a line. Staves never close: never write </s>, </rh> or </d>.
+  <s> <a> <t> <b>          soprano, alto, tenor, bass (a choir)
+  <1> <2> <3>              general treble staves (a melody, any instrument)
+  <p> then <rh> and <lh>   piano: <p> alone on a line, then the right-hand and left-hand lines
+  <guitar> then <tb:g1>    guitar: <guitar> alone on a line, then a TAB row (section 11)
+  <drum> then <d>          drum kit: <drum> alone on a line, then the drum line (section 12)
+- A second independent voice on the same staff: <s.2>, <rh.2>, <1.2>.
+- Each staff keeps its own timeline. All staves of one system must have the same number of bars.
+- Sound: an instrument tag after the staff tag changes the sound: <rh> <organ> ... and <lh> <organ> ...
+  (piano is the default for <rh>/<lh>; also <harpsichord>). <s> <vocal> 1 2 3 | makes the voice SING the
+  lyrics of that staff; without <vocal> the lyrics are printed and the notes play on a plain sound.
+- Good ranges, shown with key-C numbers (in other keys aim for the same letters):
+    soprano  C4-G5   1 ... 59        alto   G3-D5   58 ... 29
+    tenor    C3-G4   18 ... 5        bass   E2-C4   388 ... 1
+    piano right hand about C4-C6; piano left hand about C2-C4 (use 8 and 88 there)
+  In a four-part choir keep the voices in order (soprano highest, bass lowest), with at most an octave
+  between soprano and alto and between alto and tenor.
+- Chord symbols in a staff ([C], [Am], section 6) always sound around middle C. Do not use them in <lh> or
+  <b>: write the left hand and the bass with numbers and 8 marks.
 
-LYRICS, CHORD LABELS, TEXT (rows after their staff; they never sound)
-- Lyrics: <ly:s> Twin- kle twin- kle | lit- tle star | — one syllable per note, - joins a word, * skips a note,
-  _ holds the previous syllable over a note. Keep the same barlines as the music. Verse 2: <ly2:s>.
-  Above the staff: <ly^:s>.
-  Korean and other syllable scripts: one syllable per note, separated by spaces (<ly:s> 아 침 햇 살 |).
-- A long lyric or chord row may wrap over several lines when closed with its own tag:
-  <ly:s> Morn- ing light is | com- ing
-  through the | </ly:s>
-- Chord labels above the staff: <ch:s> [C] | [F] [C] | [G7] - - [C] | — chords alone divide the bar evenly; with -,
-  0 or rhythm marks they use note rhythm (quarter each, - holds a quarter more).
-- Score text on one line: <tx> rit. </tx> (first measure of the line above) or <tx> <m5> a tempo </tx>.
-- Sustain pedal / let ring: <pd:rh> P - - * | — one mark per note: P press (again = change), * release after
-  that note, - no change. Piano hands share it; on a guitar staff it lets notes ring.
+=== 6. CHORDS THAT SOUND (inside a staff line) ===
+- Notes together: [531] = G4 E4 C4 in C. Rhythm after the bracket: [531]- is a half-note chord.
+  Each number keeps its own marks: [3b85818] = 3b8 58 18 = Eb3 G3 C3 in C.
+- Chord symbols: [C] [Dm] [G7] [Cmaj7] [F#m] [Bb] [Bdim] [C/E]. B is B natural, Bb is B flat.
+  Write a C6 chord as [Am7/C].
+- Harmonic functions (optional, for functional harmony) are written bare, never in brackets:
+    T S D      major tonic, subdominant, dominant (in C: C, F, G)
+    t s d      minor tonic, subdominant, dominant
+    Tp Sp Dp   relative minor chords (in C: Am, Dm, Em)
+    DD         dominant of the dominant (in C: D major); SS = Bb major in C
+    D'         dominant seventh (G7);  T" major seventh (Cmaj7);  Dvv diminished seventh;  T~ sus4
+  A number BEFORE the function is the top note: 5T = C chord with G on top. A number AFTER it is the bass:
+  5T18. = G on top, C3 in the bass. Figures after the function choose the bass instead: T. root, T, third,
+  T: fifth, T; seventh.
+  Rhythm goes after the function: T- is a half note, D'- a half-note G7, T_ an eighth.
+  TSD is three chords (T, S, D). Only DD and SS repeat a letter.
+- Smart voicing (optional, settings line): <voicing=full> lets the editor choose smooth voice leading for
+  the functions. Written top notes and basses never move.
 
-FORM AND MARKS
-- Repeats |: … :| ; three passes :|*3 ; first ending |> … :| ; double bar || ; repeat previous measure % .
-- Octave sign for a passage: <+8> … <+0> or <-8> … <+0>.
-- Slur: *1_2_ 3* (single stars). Prefixes before a note: {st} staccato, {te} tenuto, {ac} accent, {ma} marcato,
-  {fe} fermata, {p} {mf} {f} dynamics, {(p)} editorial dynamic in parentheses, {2}1 grace note, {tr}3 trill,
-  {mo}3 mordent, {ap}[531] arpeggio,
-  {tm}1 tremolo in 32nds ({tm/} eighths, {tm//} sixteenths). Prefixes stack: {mf}{st}1.
-- Breath mark or caesura between two notes: 3 {br}4, 3 {cs}4 (written before the note after the breath).
-- A second ending longer than one bar ends with >| (open) or >|| (closed).
+=== 7. LYRICS ===
+- A lyric row follows its staff: <ly:s> for <s>, <ly:1> for <1>, <ly:rh> for <rh>.
+- One syllable per note, separated by spaces. Keep exactly the same barlines as the music.
+- Join the syllables of one word with a hyphen after each part but the last: Morn- ing, beau- ti- ful.
+- _ holds the previous syllable over one more note (a melisma). * skips a note (no syllable).
+- Count: in each bar, syllables + _ + * = the number of notes in that bar (rests and tied second notes do
+  not count).
+- Korean, Japanese and Chinese: one character per note, separated by spaces: <ly:s> 아 침 해 가 |
+- Second verse: <ly2:s>. Lyrics above the staff: <ly^:s>.
+- A long lyric row may wrap over several lines if it is closed: <ly:s> ... </ly:s>
 
-DRUMS (<drum> line, then <d>)
-- k kick, s snare, x closed hi-hat, o open hi-hat, c crash, r ride, h l m toms; uppercase = accent;
-  [kx] together; same rhythm marks as notes: <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [sx]_ x_ |
+=== 8. CHORD LABELS, TEXT, PEDAL (silent rows) ===
+- Chord labels above a staff: <ch:s> [C] | [F] [C] | [G7] - - [C] |
+  Chords alone in a bar divide it evenly ([F] [C] in 4/4 = beats 1 and 3). With - or rhythm marks they use
+  note rhythm (each chord a quarter, each - holds it one quarter more). A <ch> row is silent: to hear
+  chords, write them in a staff.
+- Text on the score: <tx> rit. </tx> on its own line right below a staff line (it goes on the first bar of
+  that line) or <tx> <m5> a tempo </tx> (on bar 5).
+  Use it also for cresc. and dim.: <tx> <m3> cresc. </tx>
+- Sustain pedal: <pd:rh> P - - * | one mark per note: P press, * release after that note, - no change.
 
-GUITAR TAB (<guitar> line, then a TAB row for staff g1)
-- <tb:g1> {-32010}--- | : frets from the lowest string (6) to the highest (1), - = string not played,
-  x = muted, duration after the braces. Frets 10 and 11 are A and B: {--AB00}. A long TAB row may continue on the
-  next line when that line starts with a shape: <tb:g1> {-32010}--- |
-  {3x0003}--- |
+=== 9. FORM: PICKUP, REPEATS, ENDINGS ===
+- Pickup: <m0> holds only the pickup notes (for example one beat), then <m1> starts the first full bar.
+- Repeat: |: at the start, :| at the end. Three passes: :|*3 . Double bar: || (also at the very end).
+- First and second endings: write |> where the first ending begins (it replaces the barline) and end the
+  first ending with :| . The second ending starts right after :| with NO extra mark. A one-bar second ending
+  needs nothing more; a longer second ending ends with >| .
+- % alone in a bar repeats the previous bar.
+- Octave sign for a passage: <+8> (8va) or <-8> (8vb) before the notes, <+0> to return.
 
-NEVER WRITE these old forms: <title="…">, <composer="…">, <tab>, </+8>, **…**, :|x3, # comments, <C:s1>, <L>.
-Staff tags never close: do not write </s>, </1> or </d>. Only lyric, chord and TAB rows close (</ly:s>, </ch>, </tb>).
+=== 10. EXPRESSION ===
+- Slur: single stars around two or more notes: *1_2_ 3* .
+- Prefixes stand directly before the note, chord or function they mark, with no space:
+    {st} staccato   {te} tenuto   {ac} accent   {ma} marcato   {fe} fermata
+    {pp} {p} {mp} {mf} {f} {ff} dynamics   {(p)} editorial dynamic in parentheses
+    {2}1 grace note 2 before 1   {tr}3 trill   {mo}3 mordent   {tm}1 tremolo   {ap}[531] arpeggio
+  Prefixes stack: {mf}{st}1, {p}*1_2_ 3* .
+- Breath mark or caesura: write it before the note AFTER the breath: 3 {br}4, 3 {cs}4.
+- For a crescendo or diminuendo write the word as score text (<tx> <m3> cresc. </tx>) and the new dynamic
+  where it arrives ({f}19). Hairpin codes are not available in this version.
 
-EXAMPLE
-# Morning Light
-### Your name
-<tempo=84> <4/4> <1=C>
+=== 11. GUITAR TAB ===
+- <guitar> alone on a line, then <tb:g1> with chord shapes.
+- A shape lists six strings from the LOWEST (6th, low E) to the HIGHEST (1st, high E):
+    {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
+  - = string NOT played. x = a muted, percussive hit on that string (rare). Use - for unplayed strings.
+  Frets 10 and 11 are A and B: {--AB00}.
+- The duration follows the shape: {022000}--- is a whole note, {022000}- a half note.
+- The TAB row is the guitar part: it prints notation and TAB and it sounds. Do not also write the same
+  chords in a <g> staff line.
+
+=== 12. DRUMS ===
+- <drum> alone on a line, then <d>.
+- k kick, s snare, x closed hi-hat, o open hi-hat, c crash, r ride, h high tom, m mid tom, l low tom.
+  Uppercase = accent. [kx] = kick and hi-hat together. Same rhythm marks as notes. 0 = rest.
+- Basic rock beat in 4/4 (eight eighths = 4 beats):
+    <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+
+=== 13. NEVER WRITE ===
+<title="..."> <composer="..."> <tab> </+8> **...** :|x3 # comments <C:s1> <L> </s> </1> </d>
+{cr} {/cr} {dim} {/dim}, note letters for pitches, a music line without a staff tag.
+
+=== 14. CHECKLIST (do this before answering) ===
+1. Settings line present: tempo, meter, key; a minor key is written with m.
+2. Every music line starts with its staff tag; <p>, <guitar> and <drum> stand alone on their own line.
+3. Count the beats of EVERY bar of EVERY staff: each equals the meter (only <m0> may be shorter).
+4. All staves of a system have the same number of bars; every bar ends with |.
+5. Registers: bass and left hand use 8 or 88; voices stay in range; soprano above alto above tenor above bass.
+6. Minor key: 3b 6b 7b for natural minor; 7 only where you want the leading tone.
+7. Lyrics: in each bar, syllables (with _ and *) = notes. Same barlines as the music.
+8. TAB shapes have exactly six characters, lowest string first, - for strings not played.
+9. Repeats: |: ... |> first ending :| second ending. No |> before the second ending.
+10. Nothing from section 13.
+
+=== 15. COMPLETE EXAMPLES (all checked by the TonalScript engine) ===
+
+Song with lyrics and chords (G major, 3/4: every bar = 3 beats):
+# Hillside
+<tempo=100> <3/4> <1=G>
 <m1>
-<s> 1 2 3 5 | 6 5 4 3 |
-<ly:s> Morn- ing light is | com- ing through the |
-<ch:s> [C] | [Am] [F] |
-<b> 18 58 38 58 | 68 38 48 18 |
-<m3>
-<s> 2 3 4 2 | 1--- |
-<ly:s> win- dow, bright and | warm |
-<ch:s> [Dm7] [G7] | [C] |
-<b> 28 48 58 78 | 18--- |
+<s> 1 2 3 | 5- 3 | 4 3 2 | 1-- |
+<ly:s> Sun on the | hill- side, | wind in the | grass |
+<ch:s> [G] | [G] | [D7] | [G] |
+
+Piano in A minor (left hand with 8 and 88; 7 = G#, the leading tone):
+<tempo=80> <4/4> <1=Am>
+<m1>
+<p>
+<rh> 5 3b 1 3b | 4 6b 4 1 | 5 78 2 78 | 1--- |
+<lh> 188 588 18 588 | 488 6b88 48 6b88 | 588 788 28 788 | 188--- |
+
+Four-part choir in D major (ending V-I):
+<tempo=72> <4/4> <1=D>
+<m1>
+<s> 19- 19- | 7- 19- |
+<a> 5- 6- | 5- 5- |
+<t> 3- 4- | 2- 3- |
+<b> 18- 48- | 58- 18- |
+
+Band in E minor: sung melody, guitar TAB, drums:
+<tempo=96> <4/4> <1=Em>
+<m1>
+<s> <vocal> 1 3b 5 3b | 4_ 3b_ 2 1- | 5 5 6b 5 | 2- 0 0 |
+<ly:s> Walk- ing in the | rain to- night, my | friend, the lights are | gone |
+<guitar>
+<tb:g1> {022000}--- | {-32010}--- | {320003}--- | {--0232}--- |
+<drum>
+<d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
+
+Pickup, repeat, first and second ending:
+<tempo=100> <4/4> <1=C>
+<m0>
+<1> 5 |
+<m1>
+<1> |: 1 2 3 4 | 5- 3 1 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||
+
+Baroque continuo (functions over a written bass):
+<tempo=72> <4/4> <1=C>
+<p>
+<rh> 5 4 3 2 | 3 2 2 1 |
+<rh.2 bass=lh> T-- T | S D T- |
+<lh> 18 18 18 38 | 48 58 18- |
+
+Expression in 6/8 (B-flat major; each bar = two dotted quarters):
+<tempo=60> <6/8> <1=Bb>
+<m1>
+<p>
+<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
+<tx> <m3> cresc. </tx>
+<lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
 ~~~
 
 ## Tips
@@ -120,6 +262,7 @@ EXAMPLE
 - Ask for **one thing at a time** for longer pieces: melody first, then chords, then accompaniment.
 - Name the key, meter and length: *"8 bars in 3/4, D major"*.
 - Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in <b>"*.
+- If the editor reports a line, paste the message back to the assistant and ask it to fix only that line.
 - The prompt writes numbers (scale degrees). To read or edit the result with note names, switch the editor to
   **cde** (`c d e f g a h`, with `h` for B); the music stays the same.
 - The full reference is the [TonalScript grammar](../grammar/GRAMMAR.md).

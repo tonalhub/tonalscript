@@ -21,7 +21,8 @@ Contents: [Document](#1-document) · [Pitch](#2-pitch) · [Rhythm](#3-rhythm) ·
 [Staves](#5-staves-and-layers) · [Lyrics, chords and text](#6-lyrics-chord-charts-and-score-text) ·
 [Form](#7-form-and-repeats) · [Octave signs](#8-octave-signs) · [Expression](#9-articulation-and-expression) ·
 [Drums](#10-drums-and-percussion) · [Guitar TAB](#11-guitar-tab) · [Options](#12-document-options) ·
-[Displayed forms](#13-typed-and-displayed-forms) · [Retired spellings](#14-retired-spellings)
+[Displayed forms](#13-typed-and-displayed-forms) · [Retired spellings](#14-retired-spellings) ·
+[Writing a correct script](#15-writing-a-correct-script)
 
 ## 1. Document
 
@@ -374,9 +375,10 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{mo}` / `{mo/}` | Upper / lower mordent |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
 
-Accents play louder and staccato notes half as long. `<groove=swing>` or `<groove=inegal>` changes the
-performance, not the notation. Swing delays every note that starts on an off-beat eighth, also after a dotted
-note, a tie or a rest.
+Accents play louder and staccato notes half as long. Crescendo and diminuendo hairpins are not script codes
+in this version: write the word as score text (`<tx> <m3> cresc. </tx>`) and the new dynamic where it arrives.
+`<groove=swing>` or `<groove=inegal>` changes the performance, not the notation. Swing delays every note that
+starts on an off-beat eighth, also after a dotted note, a tie or a rest.
 
 ```tonalscript
 <4/4> <1=C>
@@ -499,6 +501,78 @@ These older forms are not grammar; do not write them. The editor converts them o
 | `**…**`, `***…***` | `{ac}`, `{st}` before each note (old star runs are removed with a notice) |
 | `:\|x3`, `:\|×3` | `:\|*3` (the old form still plays but is not rewritten) |
 | `#` comment lines | plain text lines |
+
+## 15. Writing a correct script
+
+This section collects the mistakes people and AI assistants make most often, with the rule that avoids each.
+
+### Which octave a number is in
+
+The plain numbers `1`–`7` lie in one octave: it starts on the key's root at or above middle C (C4) and stays
+below C5. `8` and `9` after a number move it down or up an octave; they are never degrees.
+
+| Key | `1` | `5` | `7` | `18` | `58` | `188` |
+| --- | --- | --- | --- | --- | --- | --- |
+| C | C4 | G4 | B4 | C3 | G3 | C2 |
+| G | G4 | D5 | F♯5 | G3 | D4 | G2 |
+| F | F4 | C5 | E5 | F3 | C4 | F2 |
+| A minor (`<1=Am>`) | A4 | E5 | G♯5 | A3 | E4 | A2 |
+
+No staff shifts the register for you: `1` on `<b>` or `<lh>` is the same pitch as `1` on `<s>`. Write the bass and
+the left hand with `8` or `88`. Typical ranges, in key-C numbers: soprano `1`–`59` (C4–G5), alto `58`–`29`
+(G3–D5), tenor `18`–`5` (C3–G4), bass `388`–`1` (E2–C4); piano left hand about `188`–`1` (C2–C4). Chord symbols
+written in a staff (`[C]`, `[Am]`) sound around middle C on every staff, so a left hand or bass is written with
+numbers instead.
+
+### Counting a bar
+
+Count every bar in quarter notes. It must equal the meter: 2/4 = 2, 3/4 = 3, 4/4 = 4, 2/2 = 4, 6/8 = 3,
+9/8 = 4½, 12/8 = 6. Only the pickup `<m0>` is shorter.
+
+| Bar in 4/4 | Count | |
+| --- | --- | --- |
+| `4_ 3_ 2 1-` | ½ + ½ + 1 + 2 = 4 | correct |
+| `3- 2 1-` | 2 + 1 + 2 = 5 | one beat too many |
+| `1' 2_ 3-` | 1½ + ½ + 2 = 4 | correct |
+
+In 6/8 a beat is a dotted quarter: `1' 2'`, `1_2_3_ 4_5_6_` and `1--` are full bars.
+
+```tonalscript
+<tempo=60> <6/8> <1=Bb>
+<m1>
+<p>
+<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
+<tx> <m3> cresc. </tx>
+<lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+```
+
+### Lyrics that fit
+
+In each bar, the syllables plus `_` and `*` must equal the notes of that bar; rests and the second note of a tie
+take no syllable. Keep the barlines of the music in the lyric row. Korean, Japanese and Chinese take one character
+per note, separated by spaces.
+
+### Endings
+
+`|>` marks only the start of the first ending, which closes with `:|`. The second ending starts right after
+that repeat sign and has no opening mark: `|: 1 2 3 4 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||`. Only a second ending
+longer than one bar needs `>|` (or `>||`) at its end.
+
+### Guitar
+
+A TAB row is the whole guitar part: it prints notation and TAB and it sounds. Do not write the same chords
+again in a `<g>` staff line, or the guitar plays them twice. In a shape, `-` is a string that is not played and
+`x` is a muted, percussive hit: an open D chord is `{--0232}`, not `{xx0232}`.
+
+### A short checklist
+
+1. A settings line with tempo, meter and key; minor keys end in `m`.
+2. Every music line starts with its staff tag; `<p>`, `<guitar>` and `<drum>` stand alone on their line.
+3. Every bar of every staff adds up to the meter, and all staves of a system have the same number of bars.
+4. Bass and left hand use `8` or `88`; voices keep their order and range.
+5. In minor keys, `3b`, `6b` and `7b` for the natural minor; `7` only for the leading tone.
+6. Lyrics fit the notes bar by bar.
+7. Nothing from section 14.
 
 ---
 
