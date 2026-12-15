@@ -9,7 +9,7 @@ The prompt is written for small models as well as large ones: every rule is stat
 checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
 mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
 
-This prompt targets TonalScript 0.19.6.
+This prompt targets TonalScript 0.20.0.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent
@@ -105,6 +105,9 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
   between soprano and alto and between alto and tenor.
 - Chord symbols in a staff ([C], [Am], section 6) always sound around middle C. Do not use them in <lh> or
   <b>: write the left hand and the bass with numbers and 8 marks.
+- Piano accompaniment from functions: under <p>, a left hand of bare functions (<lh> T S D T |) is voiced
+  automatically under the right-hand melody, in the bass range, with no 8 marks needed. Write the melody
+  in <rh> with numbers; do not write functions in both hands.
 
 === 6. CHORDS THAT SOUND (inside a staff line) ===
 - Notes together: [531] = G4 E4 C4 in C. Rhythm after the bracket: [531]- is a half-note chord.
@@ -143,7 +146,6 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
   chords, write them in a staff.
 - Text on the score: <tx> rit. </tx> on its own line right below a staff line (it goes on the first bar of
   that line) or <tx> <m5> a tempo </tx> (on bar 5).
-  Use it also for cresc. and dim.: <tx> <m3> cresc. </tx>
 - Sustain pedal: <pd:rh> P - - * | one mark per note: P press, * release after that note, - no change.
 
 === 9. FORM: PICKUP, REPEATS, ENDINGS ===
@@ -152,6 +154,7 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
 - First and second endings: write |> where the first ending begins (it replaces the barline) and end the
   first ending with :| . The second ending starts right after :| with NO extra mark. A one-bar second ending
   needs nothing more; a longer second ending ends with >| .
+  A tie ~ on the first note of the second ending continues the note written before |> .
 - % alone in a bar repeats the previous bar.
 - Octave sign for a passage: <+8> (8va) or <-8> (8vb) before the notes, <+0> to return.
 
@@ -163,8 +166,12 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
     {2}1 grace note 2 before 1   {tr}3 trill   {mo}3 mordent   {tm}1 tremolo   {ap}[531] arpeggio
   Prefixes stack: {mf}{st}1, {p}*1_2_ 3* .
 - Breath mark or caesura: write it before the note AFTER the breath: 3 {br}4, 3 {cs}4.
-- For a crescendo or diminuendo write the word as score text (<tx> <m3> cresc. </tx>) and the new dynamic
-  where it arrives ({f}19). Hairpin codes are not available in this version.
+- Hairpins: {cr} before the first note, {/cr} before the note where it stops: {p}{cr}1 2 3 {/cr}{f}4 .
+  Diminuendo the same with {dim} and {/dim}. Never close {cr} with {/dim}.
+- One-note accents: {sf} {sfz} {fp}. Turn: {tn}5. Fermata or dynamic on a rest: {fe}0, {f}0.
+- Ranges: a closer after the last note marks every note between: {st}1 2 3 4{/st} (also {te} {ac} {ma}).
+  Without a closer a prefix marks one note only. Dynamics have no closer.
+- Cue notes (played, not sung, e.g. an intro in a vocal staff): {cu-}5 6 7 19{/cu-} . Lyrics skip them.
 
 === 11. GUITAR TAB ===
 - <guitar> alone on a line, then <tb:g1> with chord shapes.
@@ -185,14 +192,14 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
 
 === 13. NEVER WRITE ===
 <title="..."> <composer="..."> <tab> </+8> **...** :|x3 # comments <C:s1> <L> </s> </1> </d>
-{cr} {/cr} {dim} {/dim}, note letters for pitches, a music line without a staff tag.
+{<} {>} {/p} {/f}, note letters for pitches, a music line without a staff tag.
 
 === 14. CHECKLIST (do this before answering) ===
 1. Settings line present: tempo, meter, key; a minor key is written with m.
 2. Every music line starts with its staff tag; <p>, <guitar> and <drum> stand alone on their own line.
 3. Count the beats of EVERY bar of EVERY staff: each equals the meter (only <m0> may be shorter).
 4. All staves of a system have the same number of bars; every bar ends with |.
-5. Registers: bass and left hand use 8 or 88; voices stay in range; soprano above alto above tenor above bass.
+5. Registers: bass and left hand use 8 or 88 (a left hand of bare functions under <p> needs none); voices stay in range; soprano above alto above tenor above bass.
 6. Minor key: 3b 6b 7b for natural minor; 7 only where you want the leading tone.
 7. Lyrics: in each bar, syllables (with _ and *) = notes. Same barlines as the music.
 8. TAB shapes have exactly six characters, lowest string first, - for strings not played.
@@ -215,6 +222,13 @@ Piano in A minor (left hand with 8 and 88; 7 = G#, the leading tone):
 <p>
 <rh> 5 3b 1 3b | 4 6b 4 1 | 5 78 2 78 | 1--- |
 <lh> 188 588 18 588 | 488 6b88 48 6b88 | 588 788 28 788 | 188--- |
+
+Piano melody with a left hand written as functions (voiced automatically under the melody):
+<tempo=84> <4/4> <1=G>
+<m1>
+<p>
+<rh> 3 2 1 78 | 3 4 5- | 6 5 4 2 | 1--- |
+<lh> T S D T | T S D- | S T D D' | T--- |
 
 Four-part choir in D major (ending V-I):
 <tempo=72> <4/4> <1=D>
@@ -252,8 +266,7 @@ Expression in 6/8 (B-flat major; each bar = two dotted quarters):
 <tempo=60> <6/8> <1=Bb>
 <m1>
 <p>
-<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
-<tx> <m3> cresc. </tx>
+<rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
 ~~~
 

@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.19 (December 2026). Every complete example
+This guide describes **Grammar 1.0** as implemented in TonalScript 0.20 (December 2026). Every complete example
 in a `tonalscript` block was checked with the TonalScript engine.
 
 ```tonalscript
@@ -265,6 +265,32 @@ fifth only where two upper tones remain, as in a seventh chord (third and sevent
 Chord labels follow the same rule everywhere: when another staff's bass is the seventh of a written chord, the
 analysis reads the seventh chord. This also holds when Smart voicing leaves out the chord's fifth.
 
+### Top layers and piano hand pairing
+
+A top layer is the mirror of a continuo layer: write `top=` and a layer's name. Each function written without its
+own top note then stands under the note sounding in that layer when it starts. The named layer plays that top note;
+the top layer plays a chord a hand can reach below it: the bass in the bass range (about E2–D3) and two inner notes
+close above the bass, all below the top note. A function without a figure is in root position; figures and written
+bass numbers still choose the bass. A top note that is not a chord tone (a passing note) only sets the register.
+Where the named layer rests, the chord stays low and plays every chord tone itself. A layer takes either `bass=` or
+`top=`.
+
+In a piano grand staff (`<p>`) the two hands pair without an attribute. A bare function in `<lh>` stands under the
+right hand's note exactly as with `top=`, and a bare function in `<rh>` stands over the left hand's note exactly as
+with `bass=`. Layers pair by number (`<rh.2>` with `<lh.2>`). Where both hands write functions, nothing pairs.
+Written top notes, written basses and bracket chords stay exactly as written. Write `top=` or `bass=` for another
+layer, or for organ, harpsichord and choir parts, which never pair automatically.
+
+```tonalscript
+<4/4> <1=G>
+<p>
+<rh> 3 2 1 78 | 1--- |
+<lh> T S D T | T--- |
+```
+
+Here the left hand plays G2 D3 G3 under B4, C3 E3 G3 under A4, D3 F♯3 A3 under G4, and G2 D3 B3 under the
+F♯4, which is a passing note: the chord stays a plain tonic.
+
 Each staff keeps its own timeline. Measure tags line staves up: write `<m2>` before the second measure of each
 staff, or put a standalone `<m2>` line before the staves of that system.
 
@@ -346,6 +372,14 @@ shine on | ev- er bright and | </ly:1>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
 ```
 
+A tie (`~`) on the first note of the second ending continues the note written before the first ending, not the
+last note of the first ending. Here both endings hold the C of the second bar:
+
+```tonalscript
+<3/4> <1=C>
+<1> |: 3 2 1 | 1-- |> 1~- 3 :| 1~-- ||
+```
+
 ## 8. Octave signs
 
 `<+8>` plays the following music of that staff an octave higher and draws 8va; `<-8>` an octave lower with 8vb.
@@ -374,15 +408,50 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{tr}3` | Trill with the scale's upper neighbour; `{tr#}` / `{trb}` alter it |
 | `{mo}` / `{mo/}` | Upper / lower mordent |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
+| `{tn}5` / `{tn/}5` | Turn / inverted turn; `{tn#}` / `{tnb}` alter the upper neighbour |
+| `{cr}1` … `{/cr}4` | Crescendo hairpin; `{/cr}` closes it before the note where it stops |
+| `{dim}1` … `{/dim}4` | Diminuendo hairpin, closed the same way |
+| `{sf}` `{sfz}` `{rf}` `{rfz}` `{fp}` | Accent dynamics on one note; `{fp}` continues piano |
+| `{fe}0` `{f}0` | A fermata or a dynamic on a rest |
+| `{ca}4` / `{(ca)}4` | Courtesy accidental, plain or in parentheses; the sound is unchanged |
+| `{f0}` … `{f5}` | Finger number (0 = open string); on a chord one digit per note from the bottom: `{f1-4}[135]` |
+| `{s1}` … `{s6}` | Circled string number; `{f2}{s3}5` combines both |
+| `·` `·_` `·'` | Invisible rest: keeps a layer's time and prints nothing |
 
-Accents play louder and staccato notes half as long. Crescendo and diminuendo hairpins are not script codes
-in this version: write the word as score text (`<tx> <m3> cresc. </tx>`) and the new dynamic where it arrives.
-`<groove=swing>` or `<groove=inegal>` changes the performance, not the notation. Swing delays every note that
+Accents play louder and staccato notes half as long. A hairpin also ends before the next dynamic or hairpin of
+its part. A dynamic sounds in its own voice; a voice with no dynamics of its own follows the marks of the other
+voices on its staff. `<groove=swing>` or `<groove=inegal>` changes the performance, not the notation. Swing delays every note that
 starts on an off-beat eighth, also after a dotted note, a tie or a rest.
 
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
+```
+
+```tonalscript
+<3/4> <1=G>
+<1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
+<1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Ranges.** A closer after the last note turns `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` or `{fe}` into a range over
+every note up to the closer: `{st}1 2 3 4{/st}`. A prefix without its own closer still marks one note. Ranges may
+cross bars and stack: `{st}{ac}1 2{/ac} 3{/st}`. Dynamics have no range form, since a dynamic lasts until the next.
+
+```tonalscript
+<4/4> <1=C>
+<1> {st}1 2 3 4{/st} | {ac}5 5{/ac} {te}3 3{/te} | {st}{ac}1 2{/ac} 3{/st} 4 | 1--- |
+```
+
+**Cue notes** are played but not sung, such as an introduction written in a vocal staff. `{cu}` … `{/cu}` prints
+them at normal size and `{cu-}` … `{/cu-}` small. They play on piano, Chimera never sings them, and lyric rows skip
+them, so the lyrics need no `*` for them. Where cue notes overlap sung notes, write them in another layer
+(`<s.2>`).
+
+```tonalscript
+<tempo=88> <4/4> <1=C>
+<s> <vocal> {cu-}5 6 7 19{/cu-} | 1 2 3- |
+<ly:s> | Morn- ing light |
 ```
 
 `{br}` and `{cs}` belong to the previous note of the staff and need a note after them; they do not change the
@@ -451,6 +520,9 @@ short brace such as `{ff}` or `{2}` at the start of a line is an expression or g
 
 Two dots above add 24. A number before a shape pins that note to
 those strings: `<tb:g1> 1{----1-} 3{----5-} |`.
+
+On a guitar staff, finger and string numbers (section 9) guide the automatic TAB: `{f0}` asks for an open string,
+`{f1}`–`{f4}` for a fretted note and `{sN}` for string N. Written TAB positions are not moved.
 
 ## 12. Document options
 
@@ -541,8 +613,7 @@ In 6/8 a beat is a dotted quarter: `1' 2'`, `1_2_3_ 4_5_6_` and `1--` are full b
 <tempo=60> <6/8> <1=Bb>
 <m1>
 <p>
-<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
-<tx> <m3> cresc. </tx>
+<rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
 ```
 
@@ -556,7 +627,8 @@ per note, separated by spaces.
 
 `|>` marks only the start of the first ending, which closes with `:|`. The second ending starts right after
 that repeat sign and has no opening mark: `|: 1 2 3 4 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||`. Only a second ending
-longer than one bar needs `>|` (or `>||`) at its end.
+longer than one bar needs `>|` (or `>||`) at its end. A tie into the second ending (`~` on its first note)
+continues the note before `|>`.
 
 ### Guitar
 
