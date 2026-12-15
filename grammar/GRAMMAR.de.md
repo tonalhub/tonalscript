@@ -1,10 +1,10 @@
 # TonalScript-Grammatik
 
-[Englisches Original](GRAMMAR.md) · Stand `c501fe5`
+[Englisches Original](GRAMMAR.md) · Stand `da01fbe`
 
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen, von Hand schreiben oder mit einem KI-Assistenten erstellen. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) macht sie als Noten sichtbar und als Musik hörbar.
 
-Dieser Leitfaden beschreibt **Grammatik 1.0** in TonalScript 0.19 (Dezember 2026). Alle vollständigen TonalScript-Beispiele wurden mit der TonalScript-Engine geprüft. [Englisches Original](GRAMMAR.md)
+Dieser Leitfaden beschreibt **Grammatik 1.0** in TonalScript 0.20 (Dezember 2026). Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft. [Englisches Original](GRAMMAR.md)
 
 ```tonalscript
 # Morning Light
@@ -60,14 +60,14 @@ Eine Einstellung hinter einem Takttag gilt ab diesem Takt für alle Systeme, zum
 
 | Eingabe | Bedeutung |
 | --- | --- |
-| `1 2 3 4 5 6 7` | In C: C D E F G A B (internationales B, deutsches H) |
+| `1 2 3 4 5 6 7` | In C: C D E F G A H (international B) |
 | `19` / `18` | Eine Oktave höher bzw. tiefer. `199` hebt um zwei Oktaven. Entgegengesetzte Zeichen heben sich auf: `198` = `1`. |
 | `4#` / `7b` | Einen Halbton höher bzw. tiefer. `##` und `bb` sind zulässig. |
 | `0` | Pause |
 
 Dieselbe Zahl bezeichnet dieselbe Tonhöhe, ob in der Melodie, als oberster Akkordton oder im Bass.
 
-**In Moll schreibst du die Vorzeichen ausdrücklich.** Die Zahlen beziehen sich weiterhin auf die Durtonleiter mit demselben Grundton. Natürliches Moll lautet `1 2 3b 4 5 6b 7b`. In A-Moll ergibt `3` ohne weiteren Zusatz C♯, `3b` ergibt C. Das System erniedrigt keine Tonstufe automatisch.
+**In Moll schreibst du die Vorzeichen ausdrücklich.** Die Zahlen beziehen sich weiterhin auf die Durtonleiter mit demselben Grundton. Natürliches Moll lautet `1 2 3b 4 5 6b 7b`. In a-Moll ergibt `3` ohne weiteren Zusatz C♯, `3b` ergibt C. Das System erniedrigt keine Tonstufe automatisch.
 
 ```tonalscript
 <4/4> <1=Am>
@@ -76,7 +76,7 @@ Dieselbe Zahl bezeichnet dieselbe Tonhöhe, ob in der Melodie, als oberster Akko
 
 ### Buchstaben für Tonnamen
 
-In der Ansicht **cde** kannst du dieselbe Musik im Editor mit Tonnamen anzeigen und bearbeiten. Verwende `c d e f g a h`. `h` steht für B, `hb` für B♭. Buchstaben ohne Vorzeichen folgen der Tonart. In A-Dur ergibt `a h c d e f g` die Töne A B C♯ D E F♯ G♯. Setze `♮` für ein Auflösungszeichen, `#` für ein absolutes Kreuz und `b` für ein absolutes Be. Die Oktavzeichen `9` und `8` sowie alle Rhythmuszeichen funktionieren wie bei Zahlen.
+In der Ansicht **cde** kannst du dieselbe Musik im Editor mit Tonnamen anzeigen und bearbeiten. Verwende `c d e f g a h` wie im Deutschen und in weiten Teilen Europas: `h` steht für H (international B), `hb` für B (B♭). Buchstaben ohne Vorzeichen folgen der Tonart. In A-Dur ergibt `a h c d e f g` die Töne A H C♯ D E F♯ G♯. Setze `♮` für ein Auflösungszeichen, `#` für ein absolutes Kreuz und `b` für ein absolutes Be. Die Oktavzeichen `9` und `8` sowie alle Rhythmuszeichen funktionieren wie bei Zahlen.
 
 TonalScript speichert Dateien mit Zahlen. Der Wechsel zwischen beiden Ansichten ändert die Musik nicht. Wähle im Editor die für dich besser lesbare Ansicht und verwende in Dateien und KI-Antworten Zahlen. Eine Klartextdatei mit Buchstaben statt Tonstufen lässt sich nicht wie beabsichtigt abspielen, denn ein einzelnes `d` kann zum Beispiel als Akkord d gelesen werden. Tabulaturbünde in Buchstaben wie `{-dcaba}` bilden die Ausnahme und werden auch in Dateien erkannt.
 
@@ -125,13 +125,13 @@ Eine Funktion benennt den Akkord nach seiner Rolle in der Tonart. Großbuchstabe
 | --- | --- |
 | `T` `S` `D` | Tonika C, Subdominante F, Dominante G (Dur) |
 | `t` `s` `d` | c-Moll, f-Moll, g-Moll |
-| `DD` / `SS` | Doppeldominante (D-Dur) bzw. Subdominante der Subdominante (B♭-Dur) |
+| `DD` / `SS` | Doppeldominante (D-Dur) bzw. Doppelsubdominante (B♭-Dur) |
 | `Tp` `Sp` `Dp` | Mollparallelen a-Moll, d-Moll, e-Moll |
 | `TP` | A-Dur |
 | `Tg` `Dg` | Gegenklänge e-Moll, h-Moll |
 | `N` / `n` | Einen Halbton höher: D♭-Dur bzw. D♭-Moll |
-| `Dv` | Verminderter Dreiklang B D F |
-| `Dvv` | Verminderter Septakkord B D F A♭. `DV` bezeichnet denselben Akkord. |
+| `Dv` | Verminderter Dreiklang H D F |
+| `Dvv` | Verminderter Septakkord H D F A♭. `DV` bezeichnet denselben Akkord. |
 
 Die Buchstaben nach dem ersten ändern den Akkord nach diesem Muster.
 
@@ -145,16 +145,16 @@ Die Buchstaben nach dem ersten ändern den Akkord nach diesem Muster.
 
 Ein großer Relationsbuchstabe ergibt Dur, ein kleiner Moll.
 
-- Eine Funktionsfolge für einen Akkord umfasst höchstens drei Buchstaben. `v` zählt dabei nicht mit.
+- Eine Funktionsbezeichnung umfasst höchstens drei Buchstaben. `v` zählt dabei nicht mit.
 - Nur `DD` und `SS` wiederholen einen Buchstaben. Ein weiteres `T`, `S` oder `D` beginnt einen neuen Akkord. `TSD` ergibt also `T S D`.
 - Relationsbuchstaben werden nicht wiederholt. `Tpp` ergibt keinen Akkord.
 - Der Rhythmus steht hinter der Funktion. `T_` dauert eine Achtel, `T_S_D_` ergibt drei Achtelakkorde.
 
-**Klangfarbe und Septimen** stehen hinter der Funktionsfolge.
+**Akkordfarbe und Septimen** stehen hinter der Funktionsbezeichnung.
 
 | Eingabe | Akkord über C |
 | --- | --- |
-| `T'` / `T"` | Septakkord C E G B♭ (C7) bzw. Durakkord mit großer Septime C E G B (Cmaj7) |
+| `T'` / `T"` | Septakkord C E G B♭ (C7) bzw. Durakkord mit großer Septime C E G H (Cmaj7) |
 | `T~` | Quartvorhalt C F G |
 | `T9` | Sekundvorhalt C D G |
 | `T99` | Übermäßiger Dreiklang C E G♯ |
@@ -222,9 +222,24 @@ Eine Stimme kann den Bass aus einer anderen Stimme übernehmen. Ergänze im Stim
 <lh> 18 18 18 38 | 48 58 18- |
 ```
 
-Hier steht das zweite `T` über E3 und wird zu `T,`. Ein `D` über der Septime F unter G ergibt V⁴₂. Funktionen mit ausgeschriebenen Zahlen oder Basszeichen behalten diese Angaben. Schreibe `bass=` einmal. In späteren Zeilen genügt `<rh.2>`. Die automatische Stimmführung (`<voicing=full>`) wählt weiterhin passende Lagen über diesem Bass. Mit `<doubling=omit>` wiederholen die Oberstimmen die Tonklasse des Basses nicht und bewegen sich daher nicht in Oktaven mit ihm. Ein Dreiklang behält seine übrigen beiden Töne, über dem Grundton also Terz und Quinte. `<fifth=omit>` lässt die Quinte nur weg, wenn zwei Töne in den Oberstimmen übrig bleiben, etwa Terz und Septime im Septakkord.
+Hier steht das zweite `T` über E3 und wird zu `T,`. Ein `D` über der Septime F unter G ergibt V⁴₂. Funktionen mit ausgeschriebenen Zahlen oder Basszeichen behalten diese Angaben. Schreibe `bass=` einmal. In späteren Zeilen genügt `<rh.2>`. Die automatische Stimmführung (`<voicing=full>`) wählt weiterhin passende Lagen über diesem Bass. Bei automatischer Stimmführung mit `<doubling=omit>` wiederholen die Oberstimmen die Tonklasse des Basses nicht und bewegen sich daher nicht in Oktaven mit ihm. Ein Dreiklang behält seine übrigen beiden Töne, über dem Grundton also Terz und Quinte. `<fifth=omit>` lässt die Quinte nur weg, wenn zwei Töne in den Oberstimmen übrig bleiben, etwa Terz und Septime im Septakkord.
 
 Für Akkordbezeichnungen gilt dieselbe Regel. Liegt im Bass eines anderen Systems die Septime eines geschriebenen Akkords, erkennt die Analyse einen Septakkord. Das gilt auch, wenn die automatische Stimmführung die Quinte weglässt.
+
+### Begleitung unter einer Oberstimme und Paarung der Klavierhände
+
+Eine Stimme mit `top=` ist das Spiegelbild einer Generalbassstimme: Schreibe `top=` und die Bezeichnung einer Stimme. Jede Funktion ohne eigenen obersten Ton steht dann unter dem Ton, der bei ihrem Einsatz in dieser Stimme klingt. Die angegebene Stimme spielt diesen obersten Ton. Die Stimme mit `top=` spielt darunter einen Akkord, den eine Hand greifen kann: den Bass in der Basslage (etwa E2–D3) und zwei Mittelstimmen eng über dem Bass, alle unter dem obersten Ton. Eine Funktion ohne Basszeichen steht in Grundstellung. Basszeichen und ausgeschriebene Basszahlen bestimmen weiterhin den Bass. Ist der oberste Ton kein Akkordton (ein Durchgangston), bestimmt er nur die Lage. Wo die angegebene Stimme pausiert, bleibt der Akkord tief und spielt alle Akkordtöne selbst. Eine Stimme erhält entweder `bass=` oder `top=`.
+
+Im Klaviersystem (`<p>`) bilden die beiden Hände ohne Attribut ein Paar. Eine Funktion ohne Zahlen in `<lh>` steht genau wie mit `top=` unter dem Ton der rechten Hand, eine Funktion ohne Zahlen in `<rh>` genau wie mit `bass=` über dem Ton der linken Hand. Stimmen bilden Paare nach ihrer Nummer (`<rh.2>` mit `<lh.2>`). Schreiben beide Hände Funktionen, entsteht kein Paar. Ausgeschriebene oberste Töne, ausgeschriebene Basstöne und Akkorde in eckigen Klammern bleiben genau wie geschrieben. Schreibe `top=` oder `bass=` für eine andere Stimme sowie für Orgel-, Cembalo- und Chorstimmen, die nie automatisch Paare bilden.
+
+```tonalscript
+<4/4> <1=G>
+<p>
+<rh> 3 2 1 78 | 1--- |
+<lh> T S D T | T--- |
+```
+
+Hier spielt die linke Hand G2 D3 G3 unter H4, C3 E3 G3 unter A4, D3 F♯3 A3 unter G4 und G2 D3 H3 unter F♯4. F♯4 ist ein Durchgangston, daher bleibt der Akkord eine einfache Tonika.
 
 Jedes System hat seinen eigenen Zeitverlauf. Takttags richten Systeme aneinander aus. Schreibe `<m2>` vor den zweiten Takt jedes Systems oder setze eine eigene Zeile mit `<m2>` vor die Systeme derselben Akkolade.
 
@@ -236,7 +251,7 @@ Datenzeilen folgen auf das Notensystem, zu dem sie gehören. Die Angabe nach `:`
 | --- | --- |
 | `<ly> …` | Liedtext mit einer Silbe pro Note. `<ly:s>` gehört zum Sopran, `<ly2:s>` ist die zweite Strophe. `<ly^:s>` erscheint über dem System. |
 | `<ch> …` | Akkordsymbole über dem System. Sie erklingen nicht. |
-| `<fn> …` | Harmonische Funktionen als römische Ziffern unter dem untersten System. Sie erklingen nicht. |
+| `<fn> …` | Harmonische Funktionen als römische Stufen unter dem untersten System. Sie erklingen nicht. |
 | `<tx> … </tx>` | Eine Zeile Text in den Noten. |
 | `<pd> …` | Haltepedal für Klavier oder Nachklingen für Gitarre, ein Zeichen pro Note. Die Zeile enthält keine eigenen Töne. |
 | `<tb:g1> …` | Gitarrentabulatur für System `g1` (Abschnitt 11). |
@@ -245,11 +260,11 @@ Datenzeilen folgen auf das Notensystem, zu dem sie gehören. Die Angabe nach `:`
 
 **Akkordsymbole.** Stehen in einem Takt nur Akkorde, teilen sie ihn gleichmäßig. In 4/4 liegt G bei `[C] [G]` auf Schlag 3. Sobald ein Haltezeichen, eine Pause oder ein Rhythmuszeichen im Takt steht, gelten die Notenwerte. Ohne Zusatz dauert ein Akkord eine Viertel, jedes `-` verlängert ihn um eine Viertel und `0` ist eine Viertelpause. Daher liegt bei `[C] - - [G]` das G auf Schlag 4. `·` blendet das Symbol auf seinem Schlag aus. Eine `<ch>`-Zeile beschriftet die Noten. Klingende Akkorde gehören in eine Systemzeile.
 
-**Harmonische Funktionen als Beschriftung.** `<fn> T | D' T |` zeigt in C die Ziffern I, V⁷, I. In einer `<fn>`-Zeile bedeutet `D` Dominante, in `<ch>` den D-Dur-Akkord. Für `<fn>` gelten dieselben Rhythmusregeln wie für Akkordsymbole. `<fn> T - - D |` setzt I auf Schlag 1 und V auf Schlag 4. `T_` und `D__` verkürzen die Funktion wie im Notensystem. Eckige Klammern bezeichnen konkrete Akkordsymbole. Schreibe Funktionen ohne Klammern.
+**Harmonische Funktionen als Beschriftung.** `<fn> T | D' T |` zeigt in C die Stufen I, V⁷, I. In einer `<fn>`-Zeile bedeutet `D` Dominante, in `<ch>` den D-Dur-Akkord. Für `<fn>` gelten dieselben Rhythmusregeln wie für Akkordsymbole. `<fn> T - - D |` setzt I auf Schlag 1 und V auf Schlag 4. `T_` und `D__` verkürzen die Funktion wie im Notensystem. Eckige Klammern bezeichnen konkrete Akkordsymbole. Schreibe Funktionen ohne Klammern.
 
 **Notentext.** Eine eigene Zeile mit `<tx> rit. </tx>` bezieht sich auf den ersten Takt der vorigen Musikzeile. Mit `<tx> <m5> a tempo </tx>` gibst du den Takt an. Innerhalb einer Musikzeile bezieht sich der Text auf den jeweiligen Schlag. Angaben zur Besetzung wie „Tutti“, „Solo“, „S solo“ und „Chor“ erscheinen fett. Vortragsangaben wie „cresc.“, „dim.“, „rit.“, „poco a poco cresc.“ und „(cresc.)“ erscheinen kursiv.
 
-**Pedal.** In einer `<pd>`-Zeile steht ein Zeichen pro Anschlag. `P` tritt das Haltepedal bei dieser Note. Ein weiteres `P` bei bereits getretenem Pedal wechselt es. `*` löst das Pedal nach der Note. `-` behält den Zustand bei. `|` kann Takte trennen. Am Klavier gilt das Pedal für beide Hände und erscheint als Pedalklammer. Im Gitarrensystem lässt dieselbe Zeile die Saiten weiterklingen. Wiedergabe, MIDI-Export und MIDI-Ausgabe folgen den Zeichen (CC64). Die Noten bleiben dabei gleich. Bei Orgel, Cembalo und anderen Tasteninstrumenten ohne Haltepedal bleibt die Zeile gespeichert, ist aber unsichtbar und stumm.
+**Pedal.** In einer `<pd>`-Zeile steht ein Zeichen pro Anschlag. `P` tritt das Haltepedal bei dieser Note. Ein weiteres `P` bei bereits getretenem Pedal wechselt es. `*` löst das Pedal nach der Note. `-` behält den Zustand bei. `|` kann Takte trennen. Am Klavier gilt das Pedal für beide Hände und erscheint als Pedalklammer. Im Gitarrensystem lässt dieselbe Zeile die Saiten weiterklingen. Wiedergabe, MIDI-Export und MIDI-Ausgang folgen den Zeichen (CC64). Die Noten bleiben dabei gleich. Bei Orgel, Cembalo und anderen Tasteninstrumenten ohne Haltepedal bleibt die Zeile gespeichert, ist aber unsichtbar und stumm.
 
 ```tonalscript
 <tempo=84> <4/4> <1=C>
@@ -288,9 +303,16 @@ shine on | ev- er bright and | </ly:1>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
 ```
 
+Ein Haltebogen (`~`) auf der ersten Note der zweiten Klammer setzt die Note fort, die vor der ersten Klammer steht, nicht die letzte Note der ersten Klammer. Hier halten beide Klammern das C des zweiten Takts:
+
+```tonalscript
+<3/4> <1=C>
+<1> |: 3 2 1 | 1-- |> 1~- 3 :| 1~-- ||
+```
+
 ## 8. Oktavzeichen
 
-`<+8>` spielt die folgenden Noten des Systems eine Oktave höher und zeichnet 8va. `<-8>` spielt sie eine Oktave tiefer und zeichnet 8vb. `<+0>` führt in die normale Lage zurück. Ein Oktavzeichen löst das vorherige ab und hat kein schließendes Tag.
+`<+8>` spielt die folgenden Noten des Systems eine Oktave höher und zeichnet 8va. `<-8>` spielt sie eine Oktave tiefer und zeichnet 8vb. `<+0>` führt in die normale Lage zurück. Ein Oktavzeichen löst das vorherige ab, addiert sich nie dazu und hat kein schließendes Tag.
 
 ```tonalscript
 <4/4> <1=C>
@@ -314,14 +336,42 @@ Ein Bindebogen umschließt mindestens zwei Noten mit je einem Stern. Die übrige
 | `{tr}3` | Triller mit der oberen Nachbarnote der Tonleiter. `{tr#}` bzw. `{trb}` verändert diese. |
 | `{mo}` / `{mo/}` | Oberer bzw. unterer Mordent |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in Zweiunddreißigsteln, Achteln bzw. Sechzehnteln |
+| `{tn}5` / `{tn/}5` | Doppelschlag bzw. umgekehrter Doppelschlag. `{tn#}` bzw. `{tnb}` verändert die obere Nachbarnote. |
+| `{cr}1` … `{/cr}4` | Crescendogabel. `{/cr}` schließt sie vor der Note, an der sie endet. |
+| `{dim}1` … `{/dim}4` | Diminuendogabel, auf dieselbe Weise geschlossen |
+| `{sf}` `{sfz}` `{rf}` `{rfz}` `{fp}` | Akzentdynamik auf einer Note. Nach `{fp}` geht es piano weiter. |
+| `{fe}0` `{f}0` | Fermate bzw. Dynamik auf einer Pause |
+| `{ca}4` / `{(ca)}4` | Warnvorzeichen, ohne bzw. mit Klammern. Der Klang ändert sich nicht. |
+| `{f0}` … `{f5}` | Fingersatzziffer (0 = leere Saite). Bei einem Akkord steht eine Ziffer pro Note von unten: `{f1-4}[135]` |
+| `{s1}` … `{s6}` | Saitennummer im Kreis. `{f2}{s3}5` kombiniert beides. |
+| `·` `·_` `·'` | Unsichtbare Pause. Sie hält die Zeit einer Stimme ein und erscheint nicht im Notenbild. |
 
-Akzente erklingen lauter, Staccato-Noten halb so lang. `<groove=swing>` oder `<groove=inegal>` verändert die Wiedergabe bei unverändertem Notenbild. Swing verzögert jede Note, die auf einer unbetonten Achtelposition beginnt, auch nach einer punktierten Note, einem Haltebogen oder einer Pause.
-
-In der veröffentlichten Version 0.19.6 gibt es noch keine Befehle für Crescendo- und Diminuendogabeln. Schreibe die Anweisung als Text auf die Partitur (`<tx> <m3> cresc. </tx>`) und setze am Ziel die neue Dynamikangabe.
+Akzente erklingen lauter, Staccato-Noten halb so lang. Eine Gabel endet außerdem vor der nächsten Dynamikangabe oder Gabel ihrer Stimme. Eine Dynamikangabe wirkt in ihrer eigenen Stimme. Eine Stimme ohne eigene Dynamik folgt den Angaben der anderen Stimmen in ihrem System. `<groove=swing>` oder `<groove=inegal>` verändert die Wiedergabe bei unverändertem Notenbild. Swing verzögert jede Note, die auf einer unbetonten Achtelposition beginnt, auch nach einer punktierten Note, einem Haltebogen oder einer Pause.
 
 ```tonalscript
 <4/4> <1=C>
 <1> {p}*1_2_ 3* {st}5 {ac}5 | {2}1 {tr}3 {ap}[531] {fe}19 |
+```
+
+```tonalscript
+<3/4> <1=G>
+<1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
+<1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Bereiche.** Ein schließendes Zeichen nach der letzten Note macht aus `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` oder `{fe}` einen Bereich über alle Noten bis zu diesem Zeichen: `{st}1 2 3 4{/st}`. Ohne eigenes schließendes Zeichen markiert ein solches Zeichen weiterhin nur eine Note. Bereiche dürfen über Taktstriche reichen und sich überlagern: `{st}{ac}1 2{/ac} 3{/st}`. Für Dynamik gibt es keine Bereichsform, denn eine Dynamikangabe gilt bis zur nächsten.
+
+```tonalscript
+<4/4> <1=C>
+<1> {st}1 2 3 4{/st} | {ac}5 5{/ac} {te}3 3{/te} | {st}{ac}1 2{/ac} 3{/st} 4 | 1--- |
+```
+
+**Stichnoten** werden gespielt, aber nicht gesungen, etwa ein Vorspiel, das im Gesangssystem notiert ist. `{cu}` … `{/cu}` druckt sie in normaler Größe, `{cu-}` … `{/cu-}` klein. Sie erklingen auf dem Klavier, Chimera singt sie nie, und Liedtextzeilen überspringen sie, sodass der Text für sie kein `*` braucht. Wo Stichnoten gleichzeitig mit gesungenen Noten erklingen, schreibe sie in eine andere Stimme (`<s.2>`).
+
+```tonalscript
+<tempo=88> <4/4> <1=C>
+<s> <vocal> {cu-}5 6 7 19{/cu-} | 1 2 3- |
+<ly:s> | Morn- ing light |
 ```
 
 `{br}` und `{cs}` gehören zur vorigen Note im selben System und brauchen eine nachfolgende Note. Sie ändern das Timing nicht. Das folgende Chorbeispiel verbindet ein Tempowort, redaktionelle Dynamik, Atemzeichen, Zäsur und Liedtext über dem System.
@@ -367,7 +417,7 @@ Eine Tabulaturzeile gibt Saiten und Bünde genau vor. Die Zeichen in geschweifte
 <tb:g1> {-32010}--- | {3x0003}--- |
 ```
 
-`<tuning=E2 A2 D3 G3 B3 E4>` und `<capo=2>` stehen vor der Tabulatur und bestimmen Stimmung und Kapodaster. In der **cde**-Ansicht erscheinen dieselben Bünde als Buchstaben, etwa `{-dcaba}`. Die vollständige Tabulatur-Referenz im Editor behandelt auch Lauten und Doppelsaiten.
+`<tuning=E2 A2 D3 G3 B3 E4>` und `<capo=2>` stehen vor der Tabulatur und bestimmen Stimmung und Kapodaster. In der **cde**-Ansicht erscheinen dieselben Bünde als Buchstaben, etwa `{-dcaba}`. Die vollständige Tabulatur-Referenz im Editor behandelt auch Lauten und Saitenchöre.
 
 Eine Tabulaturzeile darf umbrechen. Beginnt die direkt folgende Zeile mit einem Griff, braucht sie kein neues Tag. Kurze Angaben in Klammern wie `{ff}` oder `{2}` am Zeilenanfang stehen für Ausdruckszeichen oder Vorschläge und zählen nicht als Griff.
 
@@ -379,6 +429,8 @@ Eine Tabulaturzeile darf umbrechen. Beginnt die direkt folgende Zeile mit einem 
 ```
 
 Zwei Punkte darüber addieren 24. Eine Zahl vor dem Griff schreibt den betreffenden Ton auf die angegebenen Saiten: `<tb:g1> 1{----1-} 3{----5-} |`.
+
+Im Gitarrensystem steuern Fingersatzziffern und Saitennummern (Abschnitt 9) die automatische Tabulatur: `{f0}` verlangt eine leere Saite, `{f1}`–`{f4}` einen gegriffenen Ton und `{sN}` die Saite N. Ausgeschriebene Tabulaturpositionen werden nicht verschoben.
 
 ## 12. Dokumentoptionen
 
@@ -414,7 +466,7 @@ Ein Vorzeichen wird unabhängig von der Eingabereihenfolge als kombinierender St
 
 ## 14. Alte Schreibweisen
 
-Die folgenden Schreibweisen sind veraltet. Beim Öffnen einer alten Datei setzt der Editor sie einmalig um, soweit in der Tabelle angegeben.
+Die folgenden älteren Schreibweisen gehören nicht zur Grammatik. Schreibe sie nicht. Beim Öffnen einer alten Datei setzt der Editor sie einmalig um.
 
 | Alt | Aktuell |
 | --- | --- |
@@ -436,7 +488,7 @@ Die Zahlen `1` bis `7` liegen in einer Oktave. Sie beginnt auf dem Grundton der 
 
 | Tonart | `1` | `5` | `7` | `18` | `58` | `188` |
 | --- | --- | --- | --- | --- | --- | --- |
-| C | C4 | G4 | B4 | C3 | G3 | C2 |
+| C | C4 | G4 | H4 | C3 | G3 | C2 |
 | G | G4 | D5 | F♯5 | G3 | D4 | G2 |
 | F | F4 | C5 | E5 | F3 | C4 | F2 |
 | a-Moll (`<1=Am>`) | A4 | E5 | G♯5 | A3 | E4 | A2 |
@@ -459,8 +511,7 @@ Im 6/8-Takt entspricht ein Schlag einer punktierten Viertelnote. `1' 2'`, `1_2_3
 <tempo=60> <6/8> <1=Bb>
 <m1>
 <p>
-<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
-<tx> <m3> cresc. </tx>
+<rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
 ```
 
@@ -468,9 +519,9 @@ Im 6/8-Takt entspricht ein Schlag einer punktierten Viertelnote. `1' 2'`, `1_2_3
 
 Zähle in jedem Takt die Silben sowie `_` und `*`. Ihre Summe muss der Zahl der Noten entsprechen. Pausen und die zweite Note eines Haltebogens zählen nicht mit. Übernimm die Taktstriche der Musik in die Textzeile. Schreibe bei koreanischem, japanischem und chinesischem Text ein Zeichen pro Note, jeweils mit Leerzeichen dazwischen.
 
-### Schlussklammern
+### Wiederholungsklammern
 
-`|>` markiert nur den Beginn der ersten Klammer. Sie endet mit `:|`. Die zweite beginnt direkt danach ohne weiteres Zeichen, etwa in `|: 1 2 3 4 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||`. Nur wenn die zweite Klammer länger als einen Takt ist, braucht sie am Ende `>|` oder `>||`.
+`|>` markiert nur den Beginn der ersten Klammer. Sie endet mit `:|`. Die zweite beginnt direkt danach ohne weiteres Zeichen, etwa in `|: 1 2 3 4 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||`. Nur wenn die zweite Klammer länger als einen Takt ist, braucht sie am Ende `>|` oder `>||`. Ein Haltebogen in die zweite Klammer (`~` auf ihrer ersten Note) setzt die Note vor `|>` fort.
 
 ### Gitarre
 

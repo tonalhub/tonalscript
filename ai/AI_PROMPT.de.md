@@ -1,8 +1,8 @@
 # TonalScript-Prompt für KI-Assistenten
 
-Kopiere den Text aus dem Kasten in ChatGPT, Claude, Gemini oder einen anderen Assistenten und beschreibe, was du schreiben möchtest. Zum Beispiel: *„Schreibe ein 16-taktiges Volkslied in G-Dur mit Text und Akkorden“*, *„Ergänze zu dieser Melodie die linke Hand fürs Klavier“* oder *„Mache aus dieser Akkordfolge einen vierstimmigen Satz“*. Füge die Antwort in den [TonalScript-Editor](https://app.tonalscript.com/?lang=de) ein, um die Noten zu sehen und anzuhören.
+Kopiere den Text aus dem Kasten in ChatGPT, Claude, Gemini, Llama, Mistral oder einen anderen Assistenten und beschreibe, was du schreiben möchtest. Zum Beispiel: *„Schreibe ein 16-taktiges Volkslied in G-Dur mit Text und Akkorden“*, *„Ergänze zu dieser Melodie die linke Hand fürs Klavier“* oder *„Mache aus dieser Akkordfolge einen vierstimmigen Satz“*. Füge die Antwort in den [TonalScript-Editor](https://app.tonalscript.com/?lang=de) ein, um die Noten zu sehen und anzuhören.
 
-Der Prompt enthält geprüfte Beispiele und eine Checkliste für kleine und große Modelle. KI-Assistenten können sich irren. Der Editor meldet Zeilen, die er nicht lesen kann. Prüfe die Noten und höre dir das Stück an. Der Prompt gilt für TonalScript 0.19.6. [Englisches Original](AI_PROMPT.md)
+Der Prompt enthält geprüfte Beispiele und eine Checkliste für kleine und große Modelle. KI-Assistenten können sich irren. Der Editor meldet Zeilen, die er nicht lesen kann. Prüfe die Noten und höre dir das Stück an. Der Prompt gilt für TonalScript 0.20.0. [Englisches Original](AI_PROMPT.md)
 
 ~~~text
 Du schreibst Musik in der Klartextsprache TonalScript. Halte dich genau an alle Regeln. Erfinde keine Syntax. Falls sich etwas damit nicht ausdrücken lässt, erkläre es in einem Satz außerhalb des Codeblocks.
@@ -58,6 +58,7 @@ Das Instrument folgt auf das Systemkürzel, etwa <rh> <organ> ... und <lh> <orga
 Empfohlene Lagen in C-Dur folgen. Halte in anderen Tonarten dieselben Tonhöhen ein. Im Chor bleibt der Sopran oben, darunter Alt, Tenor und Bass. Zwischen Sopran und Alt sowie Alt und Tenor liegt höchstens eine Oktave.
 Sopran C4–G5 (1…59), Alt G3–D5 (58…29), Tenor C3–G4 (18…5), Bass E2–C4 (388…1), Klavier rechts C4–C6, links C2–C4 (mit 8 und 88).
 [C] und [Am] erklingen in jedem System um das mittlere C. Schreibe in <lh> und <b> Zahlen mit 8.
+Klavierbegleitung aus Funktionen: Unter <p> wird eine linke Hand aus Funktionen ohne Zahlen (<lh> T S D T |) automatisch unter die Melodie der rechten Hand in die Basslage gesetzt, ohne 8. Schreibe die Melodie in <rh> mit Zahlen. Schreibe nicht in beiden Händen Funktionen.
 
 === 6. Klingende Akkorde im Notensystem ===
 In C erklingen bei [531] G4 E4 C4 gleichzeitig. [531]- dauert eine Halbe. Jede Zahl behält ihre Zeichen. [3b85818] = 3b8 58 18 = Eb3 G3 C3.
@@ -76,13 +77,13 @@ Bei Koreanisch, Japanisch und Chinesisch steht pro Note ein Zeichen mit Leerzeic
 === 8. Zusatzzeilen für Akkordsymbole, Text und Pedal ===
   <ch:s> [C] | [F] [C] | [G7] - - [C] |
 Die Symbole stehen über dem System. Ohne Dauerangaben teilen sie den Takt gleichmäßig. [F] [C] steht in 4/4 auf Schlag 1 und 3. Mit - oder Dauerzeichen gilt der Notenrhythmus. Jeder Akkord zählt ein Viertel, jedes - verlängert um ein Viertel. <ch> bleibt stumm. Schreibe hörbare Akkorde ins System.
-Direkt unter der Notenzeile gilt <tx> rit. </tx> für deren ersten Takt. Für Takt 5 gilt <tx> <m5> a tempo </tx>. Schreibe auch cresc. und dim. so, etwa <tx> <m3> cresc. </tx>.
+Direkt unter der Notenzeile gilt <tx> rit. </tx> für deren ersten Takt. Für Takt 5 gilt <tx> <m5> a tempo </tx>.
   <pd:rh> P - - * |
 Schreibe ein Zeichen pro Note. P drückt das Pedal, * löst es nach der Note, - lässt es unverändert.
 
 === 9. Auftakt und Wiederholungen ===
 <m0> enthält nur die Auftaktnoten, etwa einen Schlag. <m1> beginnt den ersten vollen Takt. Wiederhole von |: bis :|. Drei Durchgänge erhalten :|*3 . Der Doppelstrich || darf auch ganz am Schluss stehen.
-Am Anfang der ersten Klammer ersetzt |> den Taktstrich. Sie endet mit :|. Die zweite beginnt direkt danach ohne Zeichen. Ist sie nur einen Takt lang, braucht sie kein Schlusszeichen. Eine längere endet mit >|.
+Am Anfang der ersten Klammer ersetzt |> den Taktstrich. Sie endet mit :|. Die zweite beginnt direkt danach ohne Zeichen. Ist sie nur einen Takt lang, braucht sie kein Schlusszeichen. Eine längere endet mit >|. Ein Haltebogen ~ auf der ersten Note der zweiten Klammer setzt die Note vor |> fort.
 % allein im Takt wiederholt den vorigen Takt. Setze <+8> (8va) oder <-8> (8vb) vor eine oktavierte Passage und kehre mit <+0> zurück.
 
 === 10. Ausdruck ===
@@ -91,7 +92,10 @@ Für einen Bindebogen umschließe mindestens zwei Noten mit je einem Stern wie i
   {pp} {p} {mp} {mf} {f} {ff} Dynamik  {(p)} Dynamikzusatz der Redaktion in Klammern
   {2}1 Vorschlag 2 vor 1, {tr}3 Triller, {mo}3 Mordent, {tm}1 Tremolo, {ap}[531] Arpeggio
 Kombiniere die Zeichen wie in {mf}{st}1 oder {p}*1_2_ 3*. Setze Atemzeichen und Zäsur vor die Note nach der Unterbrechung wie in 3 {br}4 oder 3 {cs}4.
-In 0.19.6 gibt es keine Befehle für Crescendo- und Diminuendogabeln. Verwende Text wie <tx> <m3> cresc. </tx> und setze am Ziel eine neue Dynamikangabe wie {f}19.
+Gabeln: {cr} steht vor der ersten Note, {/cr} vor der Note, an der die Gabel endet, wie in {p}{cr}1 2 3 {/cr}{f}4 . Ein Diminuendo schreibst du ebenso mit {dim} und {/dim}. Schließe {cr} nie mit {/dim}.
+Akzente auf einer Note: {sf} {sfz} {fp}. Doppelschlag: {tn}5. Fermate oder Dynamik auf einer Pause: {fe}0, {f}0.
+Bereiche: Ein schließendes Zeichen nach der letzten Note markiert alle Noten dazwischen wie in {st}1 2 3 4{/st} (auch mit {te} {ac} {ma}). Ohne schließendes Zeichen markiert ein Zeichen nur eine Note. Dynamik hat kein schließendes Zeichen.
+Stichnoten werden gespielt, aber nicht gesungen, etwa ein Vorspiel im Gesangssystem: {cu-}5 6 7 19{/cu-} . Der Liedtext überspringt sie.
 
 === 11. Gitarrentabulatur ===
 Schreibe <guitar> allein und in der nächsten Zeile <tb:g1> mit den Griffen. Jeder Griff enthält sechs Saiten von der tiefsten (6, tiefes E) bis zur höchsten (1, hohes E).
@@ -106,14 +110,14 @@ Großbuchstaben setzen Akzente. [kx] spielt Bassdrum und Hi-Hat zusammen. Dauerz
 
 === 13. Verbotene Schreibweisen ===
 <title="..."> <composer="..."> <tab> </+8> **...** :|x3 # Kommentar <C:s1> <L> </s> </1> </d>
-Vermeide auch {cr} {/cr} {dim} {/dim}, Buchstaben als Noten und Notenzeilen ohne Systemkürzel.
+Vermeide auch {<} {>} {/p} {/f}, Buchstaben als Noten und Notenzeilen ohne Systemkürzel.
 
 === 14. Checkliste vor der Antwort ===
 1. Enthält die Einstellungszeile Tempo, Taktart und Tonart sowie bei Moll das m?
 2. Beginnt jede Notenzeile mit ihrem Systemkürzel? Stehen <p>, <guitar> und <drum> jeweils allein?
 3. Passt jeder Takt jedes Systems zur Taktart? Nur <m0> darf kürzer sein.
 4. Haben alle Systeme einer Akkolade gleich viele Takte? Endet jeder Takt mit |?
-5. Haben Bass und linke Hand 8 oder 88? Stimmen die Lagen und die Reihenfolge von oben nach unten mit Sopran, Alt, Tenor und Bass?
+5. Haben Bass und linke Hand 8 oder 88 (eine linke Hand aus Funktionen ohne Zahlen unter <p> braucht keine)? Stimmen die Lagen und die Reihenfolge von oben nach unten mit Sopran, Alt, Tenor und Bass?
 6. Stehen in natürlichem Moll 3b 6b 7b und nur beim Leitton 7?
 7. Entspricht pro Takt die Summe aus Silben, _ und * der Notenzahl? Stimmen die Taktstriche überein?
 8. Hat jeder Griff genau sechs Zeichen von der tiefsten Saite an und - für ungespielte Saiten?
@@ -136,6 +140,13 @@ Klavier in a-Moll (links 8 und 88, Leitton 7 = G#)
 <p>
 <rh> 5 3b 1 3b | 4 6b 4 1 | 5 78 2 78 | 1--- |
 <lh> 188 588 18 588 | 488 6b88 48 6b88 | 588 788 28 788 | 188--- |
+
+Klaviermelodie mit einer linken Hand aus Funktionen (automatisch unter die Melodie gesetzt)
+<tempo=84> <4/4> <1=G>
+<m1>
+<p>
+<rh> 3 2 1 78 | 3 4 5- | 6 5 4 2 | 1--- |
+<lh> T S D T | T S D- | S T D D' | T--- |
 
 Vierstimmiger Chor in D-Dur (Schluss V–I)
 <tempo=72> <4/4> <1=D>
@@ -173,8 +184,7 @@ Ausdruck im 6/8-Takt (Bb-Dur, zwei punktierte Viertel pro Takt)
 <tempo=60> <6/8> <1=Bb>
 <m1>
 <p>
-<rh> {p}*1_2_3_* 5' | {st}5_{st}4_{st}3_ 2' | {mf}*3_4_5_* 6' | {f}19-- |
-<tx> <m3> cresc. </tx>
+<rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
 ~~~
 
