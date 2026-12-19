@@ -62,7 +62,7 @@ Les signes de durée s’écrivent après la hauteur, son altération et son sig
   (1_2_3_)   triolet : trois croches dans la durée d’une noire = 1
 - Les repos utilisent les mêmes marques : 0 0_ 0- 0---.
 - Liaison de prolongation: Placez ~ sur la DEUXIÈME note, à la même hauteur : 5- 5_~ (une blanche liée à une croche).
-- Poutres : les notes écrites ensemble partagent une poutre ( 1_2_3_4_ ); un espace démarre un nouveau groupe ( 1_2_ 3_4_ ).
+- Groupement des croches : écrivez les notes d’un même groupe sans espace (1_2_3_4_). Un espace commence un nouveau groupe (1_2_ 3_4_). Respectez les groupes demandés.
 - CHAQUE mesure DOIT S'AJOUTER À LA signature rythmique, comptée en noires :
     2/4 = 2   3/4 = 3   4/4 = 4   2/2 = 4   6/8 = 3   9/8 = 4 1/2   12/8 = 6
   6/8 a deux temps d'une quarte pointée : 1' 2' ou 1_2_3_ 4_5_6_ ou 1-- (une mesure 6/8 complète).
@@ -119,7 +119,7 @@ Chaque balise de portée musicale commence une ligne. les portées musicales ne 
 
 === 9. FORME : ANACROUSE, REPRISES ET VOLTAS ===
 - Anacrouse : <m0> contient uniquement les notes de l’anacrouse. <m1> ouvre la première mesure complète.
-- Répétez : |: au début, :| à la fin. Trois passes : :|*3. Double mesure : || (également à la toute fin).
+- Reprise : |: au début, :| à la fin. Trois passages : :|*3. Utilisez | pour une barre simple et || pour une double barre de mesure, y compris à la fin. Si la demande précise le type de barre finale, respectez-le.
 - Première et deuxième terminaisons : écrivez |> là où commence la première terminaison (elle remplace les lignes de mesure) et terminez la première terminaison par :|. La deuxième fin commence juste après :| sans AUCUNE marque supplémentaire. Une seconde fin d’une mesure n’a besoin de rien de plus ; une seconde fin plus longue se termine par >|. Une note liée ~ sur la première note de la deuxième terminaison continue la note écrite avant |>.
 - % seul dans une mesure répète la mesure précédente.
 - Signe d'octave pour un passage : <+8> (8va) ou <-8> (8vb) avant les notes, <+0> pour revenir.

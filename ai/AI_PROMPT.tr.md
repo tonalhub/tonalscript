@@ -62,7 +62,7 @@ Süre işaretlerini perde, değiştirme işareti ve oktav işaretinden sonra yaz
   (1_2_3_)   üçleme: bir dörtlük süresinde üç sekizlik = 1
 - Dayanaklar aynı işaretleri kullanır: 0 0_ 0- 0---.
 - Uzatma bağı: Aynı perdedeki İKİNCİ notaya ~ koyun: 5- 5_~ (bir sekizliğe bağlanan ikilik nota).
-- Kirişler: birlikte yazılan notlar bir kirişi paylaşır (1_2_3_4_); bir boşluk yeni bir grup başlatır ( 1_2_ 3_4_ ).
+- Sekizlik notaları gruplama: Aynı grup içindeki notaları boşluksuz yazın (1_2_3_4_). Boşluk yeni bir grup başlatır (1_2_ 3_4_). İstenen gruplamayı koruyun.
 - HER ölçü, çeyrek notalarda sayılan zaman işaretine EKLENMELİDİR:
     2/4 = 2   3/4 = 3   4/4 = 4   2/2 = 4   6/8 = 3   9/8 = 4 1/2   12/8 = 6
   6/8'in noktalı çeyrekte iki vuruşu vardır: 1' 2' veya 1_2_3_ 4_5_6_ veya 1-- (tam bir 6/8 ölçüsü).
@@ -119,7 +119,7 @@ Her müzikal personel etiketi bir satır başlatır. müzik porteleri asla kapan
 
 === 9. BİÇİM: EKSİK ÖLÇÜ, TEKRARLAR VE DOLAPLAR ===
 - Eksik ölçü: <m0> yalnızca eksik ölçüdeki notaları içerir. <m1> ilk tam ölçüyü başlatır.
-- Tekrar edin: Başlangıçta |:, sonunda :|. Üç geçiş: :|*3. Çift ölçü: || (ayrıca en sonunda).
+- Tekrar: Başlangıçta |:, sonunda :|. Üç tekrar geçişi: :|*3. Tek ölçü çizgisi için |, çift ölçü çizgisi için || kullanın. Bu gösterim son ölçü için de geçerlidir. İstekte son ölçü çizgisinin türü belirtilmişse ona uyun.
 - Birinci ve ikinci sonlar: İlk sonun başladığı yere |> yazın (ölçü çizgilerinin yerine geçer) ve ilk sonu :| ile bitirin. İkinci son, :|'ten hemen sonra, HİÇBİR ekstra işaret olmadan başlar. Tek ölçülü ikinci sonun daha fazlasına ihtiyacı yoktur; daha uzun bir ikinci son >| ile bitiyor. İkinci sonun ilk notasındaki ~ nota bağı, |>'ten önce yazılan notanın devamı niteliğindedir.
 - Bir ölçü içinde tek başına % önceki ölçüyü tekrarlar.
 - Bir pasaj için oktav işareti: Notalardan önce <+8> (8va) veya <-8> (8vb), geri dönmek için <+0>.
