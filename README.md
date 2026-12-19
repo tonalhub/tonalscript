@@ -31,6 +31,24 @@ Auf Deutsch · [Vollständige Grammatik](grammar/GRAMMAR.de.md) · [Vollständig
 
 한국어로 읽기 · [문법 전문](grammar/GRAMMAR.ko.md) · [AI 프롬포트 전문](ai/AI_PROMPT.ko.md)
 
+Español · [Gramática](grammar/GRAMMAR.es.md) · [Prompt para IA](ai/AI_PROMPT.es.md)
+
+日本語 · [文法](grammar/GRAMMAR.ja.md) · [AI プロンプト](ai/AI_PROMPT.ja.md)
+
+Français · [Grammaire](grammar/GRAMMAR.fr.md) · [Prompt pour IA](ai/AI_PROMPT.fr.md)
+
+Português (Brasil) · [Gramática](grammar/GRAMMAR.pt.md) · [Prompt para IA](ai/AI_PROMPT.pt.md)
+
+Italiano · [Grammatica](grammar/GRAMMAR.it.md) · [Prompt per IA](ai/AI_PROMPT.it.md)
+
+简体中文 · [语法](grammar/GRAMMAR.zh.md) · [AI 提示词](ai/AI_PROMPT.zh.md)
+
+Polski · [Gramatyka](grammar/GRAMMAR.pl.md) · [Prompt dla AI](ai/AI_PROMPT.pl.md)
+
+Türkçe · [Sözdizimi](grammar/GRAMMAR.tr.md) · [YZ istemi](ai/AI_PROMPT.tr.md)
+
+Русский · [Грамматика](grammar/GRAMMAR.ru.md) · [Промпт для ИИ](ai/AI_PROMPT.ru.md)
+
 ## Licenses
 
 - **Grammar** (`grammar/`) and **open library** (`library/`): [Creative Commons Attribution 4.0 International](LICENSE-docs.md).
