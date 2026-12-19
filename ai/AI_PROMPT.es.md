@@ -50,7 +50,16 @@ Un archivo es una lista de líneas, en este orden:
 - En una tonalidad menor, los números conservan los grados de la escala mayor con la misma tónica. La escala menor natural es 1 2 3b 4 5 6b 7b. En A menor (<1=Am>): 3b = C, 6b = F, 7b = G y 7 = G# (la sensible). Un 3 sin alteración es C#; escribe 3b para la tercera menor.
 
 === 4. RITMO Y CONTEO ===
-Las marcas de duración vienen después del tono musical y sus marcas accidentales y de octava: 3b8_, 19-, 58'. 1 cuarto = 1 tiempo (siempre cuente en negras) 1_ corchea = 1/2 1__ semicorchea = 1/4 1' cuarta con puntillo = 1 1/2 1_' octava con puntillo = 3/4 1- mitad = 2 (cada uno - suma un cuarto) 1-- mitad punteada = 3 1--- entero = 4 ( 1_2_3_ ) triplete: tres octavos en el tiempo de un cuarto = 1
+Las marcas de duración van después de la altura y de sus signos de alteración y octava: 3b8_, 19-, 58'.
+  1          negra = 1 (Cuenta siempre en unidades de negra.)
+  1_         corchea = 1/2
+  1__        semicorchea = 1/4
+  1'         negra con puntillo = 1 1/2
+  1_'        corchea con puntillo = 3/4
+  1-         blanca = 2 (Cada - añade una negra.)
+  1--        blanca con puntillo = 3
+  1---       redonda = 4
+  (1_2_3_)   tresillo: tres corcheas en el tiempo de una negra = 1
 - Los silencios utilizan las mismas marcas: 0 0_ 0- 0---.
 - Ligadura de prolongación: Escribe ~ en la SEGUNDA nota, que repite la misma altura: 5- 5_~ (una blanca ligada a una corchea).
 - Barras: las notas escritas juntas comparten una barra (1_2_3_4_); un espacio inicia un nuevo grupo ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ Las marcas de duración vienen después del tono musical y sus marcas accidental
 - Cuente cada compás de cada pentagrama musical antes de responder. Ejemplo en 4/4:
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   correcto
     3- 2 1-      = 2 + 1 + 2 = 5           MAL (un latido de más)
-- Una medida de anacrusa es la excepción: <m0> contiene solo las notas de anacrusa (sección 9).
+- El compás de anacrusa es la excepción: <m0> contiene solo sus notas (sección 9).
 
 === 5. pentagramas musicales ===
 Cada etiqueta de pentagrama musical comienza una línea. Los pentagramas musicales nunca se cierran: nunca escribas </s>, </rh> o </d>.
@@ -108,8 +117,8 @@ Cada etiqueta de pentagrama musical comienza una línea. Los pentagramas musical
 - Texto de la partitura: <tx> rit. </tx> en su propia línea justo debajo de una línea de pentagrama musical (va en el primer compás de esa línea) o <tx> <m5> en un tempo </tx> (en el compás 5).
 - Pedal de sostenido: <pd:rh> P - - * | una marca por nota: P presione, * suelte después de esa nota, - sin cambios.
 
-=== 9. FORMA: anacrusa, REPETICIONES, FINALES ===
-- anacrusis: <m0> contiene solo las notas de anacrusa (por ejemplo, un tiempo), luego <m1> inicia el primer compás completo.
+=== 9. FORMA: ANACRUSA, REPETICIONES Y CASILLAS ===
+- Anacrusa: <m0> contiene solo las notas de la anacrusa. <m1> inicia el primer compás completo.
 - Repita: |: al principio, :| al final. Tres pasadas: :|*3. Doble compás: || (también al final).
 - Primera y segunda terminación: escribe |> donde comienza la primera terminación (reemplaza las líneas de compás) y finaliza la primera terminación con :|. El segundo final comienza justo después de :| SIN marca adicional. Un segundo final de un compás no necesita nada más; un segundo final más largo termina en >|. Una nota vinculada ~ en la primera nota del segundo final continúa la nota escrita antes de |>.
 - % solo en un compás repite el compás anterior.
@@ -200,7 +209,7 @@ Banda en E menor: melodía cantada, guitarra TAB, batería:
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-anacrusis, repetición, primera y segunda terminación:
+Anacrusa, repetición, primera y segunda terminación:
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |

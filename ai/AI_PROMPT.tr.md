@@ -50,7 +50,16 @@ Bir dosya şu sırayla satırların listesidir:
 - Minör tonalitede sayılar aynı toniğe sahip majör dizinin derecelerini gösterir. Doğal minör dizi 1 2 3b 4 5 6b 7b biçimindedir. A minörde (<1=Am>): 3b = C, 6b = F, 7b = G ve 7 = G# (yeden ses). Değiştirme işareti olmadan 3, C# anlamına gelir; küçük üçlü için 3b yazın.
 
 === 4. RİTM VE SAYMA ===
-Süre işaretleri müzik perdesinden ve onun rastlantısal ve oktav işaretlerinden sonra gelir: 3b8_, 19-, 58'. 1 çeyrek = 1 vuruş (her zaman çeyrek notalarda sayılır) 1_ sekizinci = 1/2 1__ on altıncı = 1/4 1' noktalı çeyrek = 1 1/2 1_' sekizinci noktalı = 3/4 1- yarım = 2 (her biri - bir çeyrek ekler) 1-- noktalı yarım = 3 1--- tam = 4 ( 1_2_3_ ) üçlü: bir çeyrekte sekizde üç = 1
+Süre işaretlerini perde, değiştirme işareti ve oktav işaretinden sonra yazın: 3b8_, 19-, 58'.
+  1          dörtlük = 1 (Daima dörtlük birimleriyle sayın.)
+  1_         sekizlik = 1/2
+  1__        onaltılık = 1/4
+  1'         noktalı dörtlük = 1 1/2
+  1_'        noktalı sekizlik = 3/4
+  1-         ikilik = 2 (Her - bir dörtlük süre ekler.)
+  1--        noktalı ikilik = 3
+  1---       birlik = 4
+  (1_2_3_)   üçleme: bir dörtlük süresinde üç sekizlik = 1
 - Dayanaklar aynı işaretleri kullanır: 0 0_ 0- 0---.
 - Uzatma bağı: Aynı perdedeki İKİNCİ notaya ~ koyun: 5- 5_~ (bir sekizliğe bağlanan ikilik nota).
 - Kirişler: birlikte yazılan notlar bir kirişi paylaşır (1_2_3_4_); bir boşluk yeni bir grup başlatır ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ Süre işaretleri müzik perdesinden ve onun rastlantısal ve oktav işaretlerin
 - Cevap vermeden önce her müzik kadrosunun her ölçüsünü sayın. 4/4'teki örnek:
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   doğru
     3- 2 1-      = 2 + 1 + 2 = 5           YANLIŞ (bir vuruş çok fazla)
-- Anacrusis ölçüsü bir istisnadır: <m0> yalnızca anacrusis notlarını tutar (bölüm 9).
+- Eksik ölçü istisnadır: <m0> yalnızca o ölçünün notalarını içerir (bölüm 9).
 
 === 5. müzikal porteler ===
 Her müzikal personel etiketi bir satır başlatır. müzik porteleri asla kapanmaz: asla </s>, </rh> veya </d> yazmayın.
@@ -108,15 +117,15 @@ Her müzikal personel etiketi bir satır başlatır. müzik porteleri asla kapan
 - Skordaki metin: <tx> rit. </tx>, bir müzikal kadro hattının hemen altında kendi hattında (bu hattın ilk ölçüsünde gider) veya <tx> <m5> bir tempo </tx> (5 ölçüsünde).
 - Sustain pedalı: <pd:rh> P - - * | nota başına bir işaret: P tuşuna basın, * notadan sonra bırakın, - değişiklik yok.
 
-=== 9. FORM: anacrusis, TEKRARLAR, SONLAR ===
-- anacrusis: <m0> yalnızca anacrusis notalarını tutar (örneğin bir vuruş), ardından <m1> ilk tam ölçüyü başlatır.
+=== 9. BİÇİM: EKSİK ÖLÇÜ, TEKRARLAR VE DOLAPLAR ===
+- Eksik ölçü: <m0> yalnızca eksik ölçüdeki notaları içerir. <m1> ilk tam ölçüyü başlatır.
 - Tekrar edin: Başlangıçta |:, sonunda :|. Üç geçiş: :|*3. Çift ölçü: || (ayrıca en sonunda).
 - Birinci ve ikinci sonlar: İlk sonun başladığı yere |> yazın (ölçü çizgilerinin yerine geçer) ve ilk sonu :| ile bitirin. İkinci son, :|'ten hemen sonra, HİÇBİR ekstra işaret olmadan başlar. Tek ölçülü ikinci sonun daha fazlasına ihtiyacı yoktur; daha uzun bir ikinci son >| ile bitiyor. İkinci sonun ilk notasındaki ~ nota bağı, |>'ten önce yazılan notanın devamı niteliğindedir.
 - Bir ölçü içinde tek başına % önceki ölçüyü tekrarlar.
 - Bir pasaj için oktav işareti: Notalardan önce <+8> (8va) veya <-8> (8vb), geri dönmek için <+0>.
 
 === 10. İFADE ===
-- kelime öbeği: iki veya daha fazla notanın etrafında tek yıldız: * 1_2_ 3 *.
+- Cümle bağı: iki veya daha fazla notanın etrafında tek yıldız: * 1_2_ 3 *.
 - Ön ekler, işaretledikleri notanın, akorun veya işlevin hemen önünde boşluk olmadan durur:
     {st} kesik kesik   {te} tenuto   {ac} aksanı   {ma} marcato   {fe} fermatası
     {pp} {p} {mp} {mf} {f} {ff} dinamikleri   Parantez içinde {(p)} editoryal dinamiği
@@ -200,7 +209,7 @@ E minör grup: söylenen melodi, gitar TAB, davul:
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-anacrusis, tekrar, birinci ve ikinci bitiş:
+Eksik ölçü, tekrar, birinci ve ikinci dolap:
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |

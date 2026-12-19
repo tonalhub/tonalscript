@@ -1,0 +1,52 @@
+{
+  "en": {
+    "prompt": "ai/AI_PROMPT.md",
+    "request": "Return only TonalScript for a solo soprano melody titled “Prompt parity” in A minor, 6/8, at a quarter note = 90. Write an E4 eighth-note pickup. Bar 1: A4 dotted quarter, then C5, D5, E5 as eighth notes. Bar 2: F5, E5, D5 as eighth notes, then C5 dotted quarter. Bar 3: B4, C5, D5 as eighth notes, then G#5 dotted quarter. Bar 4: two A5 dotted quarters tied together. No lyrics or accompaniment.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "es": {
+    "prompt": "ai/AI_PROMPT.es.md",
+    "request": "Devuelve solo el código TonalScript de una melodía para soprano sola titulada «Prompt parity», en la menor, en 6/8 y a negra = 90. Empieza con una anacrusa de una corchea en E4. Compás 1: A4 como negra con puntillo, seguido de C5, D5 y E5 en corcheas. Compás 2: F5, E5 y D5 en corcheas, seguido de C5 como negra con puntillo. Compás 3: B4, C5 y D5 en corcheas, seguido de G#5 como negra con puntillo. Compás 4: dos negras con puntillo en A5 unidas por una ligadura de prolongación. Sin letra ni acompañamiento.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "ja": {
+    "prompt": "ai/AI_PROMPT.ja.md",
+    "request": "「Prompt parity」というソプラノ独唱の旋律を、イ短調、8分の6拍子、4分音符＝90で、TonalScriptだけで出力してください。弱起はE4の8分音符1つ。第1小節はA4の付点4分音符に続いてC5、D5、E5の8分音符。第2小節はF5、E5、D5の8分音符に続いてC5の付点4分音符。第3小節はB4、C5、D5の8分音符に続いてG#5の付点4分音符。第4小節はA5の付点4分音符2つをタイでつなぎます。歌詞と伴奏は入れません。",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "fr": {
+    "prompt": "ai/AI_PROMPT.fr.md",
+    "request": "Renvoyez uniquement le code TonalScript d’une mélodie pour soprano solo intitulée « Prompt parity », en la mineur, à 6/8, avec la noire à 90. Commencez par une anacrouse d’une croche sur E4. Mesure 1 : A4 en noire pointée, puis C5, D5 et E5 en croches. Mesure 2 : F5, E5 et D5 en croches, puis C5 en noire pointée. Mesure 3 : B4, C5 et D5 en croches, puis G#5 en noire pointée. Mesure 4 : deux noires pointées sur A5 avec une liaison de prolongation. Sans paroles ni accompagnement.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "pt": {
+    "prompt": "ai/AI_PROMPT.pt.md",
+    "request": "Devolva apenas o código TonalScript de uma melodia para soprano solo intitulada «Prompt parity», em lá menor, em 6/8 e com semínima = 90. Comece com uma anacruse de uma colcheia em E4. Compasso 1: A4 em semínima pontuada, seguido de C5, D5 e E5 em colcheias. Compasso 2: F5, E5 e D5 em colcheias, seguidas de C5 em semínima pontuada. Compasso 3: B4, C5 e D5 em colcheias, seguidas de G#5 em semínima pontuada. Compasso 4: duas semínimas pontuadas em A5 com uma ligadura de prolongamento. Sem letra nem acompanhamento.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "it": {
+    "prompt": "ai/AI_PROMPT.it.md",
+    "request": "Restituisci solo il codice TonalScript per una melodia per soprano solo intitolata «Prompt parity», in la minore, in 6/8, con la semiminima a 90. Inizia con un’anacrusi di una croma su E4. Battuta 1: A4 come semiminima puntata, poi C5, D5 ed E5 come crome. Battuta 2: F5, E5 e D5 come crome, poi C5 come semiminima puntata. Battuta 3: B4, C5 e D5 come crome, poi G#5 come semiminima puntata. Battuta 4: due semiminime puntate su A5 unite da una legatura di valore. Senza testo né accompagnamento.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "zh": {
+    "prompt": "ai/AI_PROMPT.zh.md",
+    "request": "请只输出 TonalScript，写一段题为《Prompt parity》的女高音独唱旋律。用 A 小调、6/8 拍，四分音符为每分钟 90 拍。弱起只有一个 E4 八分音符。第 1 小节：A4 附点四分音符，随后是 C5、D5、E5 三个八分音符。第 2 小节：F5、E5、D5 三个八分音符，随后是 C5 附点四分音符。第 3 小节：B4、C5、D5 三个八分音符，随后是 G#5 附点四分音符。第 4 小节：两个 A5 附点四分音符，用延音线连接。不加歌词或伴奏。",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "pl": {
+    "prompt": "ai/AI_PROMPT.pl.md",
+    "request": "Zwróć wyłącznie kod TonalScript melodii na sopran solo pod tytułem „Prompt parity”, w a-moll, w metrum 6/8 i w tempie ćwierćnuta = 90. Przedtakt to jedna ósemka E4. Takt 1: ćwierćnuta z kropką A4, potem ósemki C5, D5 i E5. Takt 2: ósemki F5, E5 i D5, potem ćwierćnuta z kropką C5. Takt 3: ósemki B4, C5 i D5, potem ćwierćnuta z kropką G#5. Takt 4: dwie ćwierćnuty z kropką A5 połączone łukiem przedłużającym. Oznaczenia wysokości są międzynarodowe (B4 to H4 w polskiej notacji). Bez tekstu i akompaniamentu.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "tr": {
+    "prompt": "ai/AI_PROMPT.tr.md",
+    "request": "“Prompt parity” başlıklı bir solo soprano melodisi için yalnızca TonalScript kodu ver. La minör, 6/8’lik ölçü ve dörtlük = 90 tempo kullan. Eksik ölçüde bir sekizlik E4 olsun. 1. ölçü: noktalı dörtlük A4, ardından sekizlik C5, D5 ve E5. 2. ölçü: sekizlik F5, E5 ve D5, ardından noktalı dörtlük C5. 3. ölçü: sekizlik B4, C5 ve D5, ardından noktalı dörtlük G#5. 4. ölçü: iki noktalı dörtlük A5’i uzatma bağıyla bağla. Şarkı sözü veya eşlik ekleme.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  },
+  "ru": {
+    "prompt": "ai/AI_PROMPT.ru.md",
+    "request": "Выведите только код TonalScript для мелодии для сопрано соло под названием «Prompt parity» в ля миноре, в размере 6/8 и в темпе четверть = 90. Начните с затакта из одной восьмой E4. Такт 1: A4 четверть с точкой, затем C5, D5 и E5 восьмыми. Такт 2: F5, E5 и D5 восьмыми, затем C5 четверть с точкой. Такт 3: B4, C5 и D5 восьмыми, затем G#5 четверть с точкой. Такт 4: две четверти с точкой A5, связанные лигой. Без слов и аккомпанемента.",
+    "script": "# Prompt parity\n<tempo=90> <6/8> <1=Am>\n<m0>\n<s> 58_ |\n<m1>\n<s> 1' 3b_ 4_ 5_ | 6b_ 5_ 4_ 3b' | 2_ 3b_ 4_ 7' | 19' 19'~ |\n"
+  }
+}

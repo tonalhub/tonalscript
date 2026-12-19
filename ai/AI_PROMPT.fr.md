@@ -50,7 +50,16 @@ Un fichier est une liste de lignes, dans cet ordre :
 - En tonalité mineure, les nombres indiquent toujours les degrés de la gamme majeure de même tonique. La gamme mineure naturelle est 1 2 3b 4 5 6b 7b. En A mineur (<1=Am>), 3b = C, 6b = F, 7b = G et 7 = G# (la sensible). Un 3 sans altération donne C# ; pour la tierce mineure, écrivez 3b.
 
 === 4. RYTHME ET COMPTAGE ===
-Les marques de durée viennent après la hauteur musicale et ses marques d'altération et d'octave : 3b8_, 19-, 58'. 1 quarte = 1 temps (comptez toujours en noires) 1_ croche = 1/2 1__ seizième = 1/4 1' quarte pointée = 1 1/2 1_' croche pointée = 3/4 1- moitié = 2 (chacun ajoute un quart) 1-- moitié pointillée = 3 1--- entière = 4 ( 1_2_3_ ) triplet : trois huitièmes dans le temps d'un quart = 1
+Les signes de durée s’écrivent après la hauteur, son altération et son signe d’octave : 3b8_, 19-, 58'.
+  1          noire = 1 (Comptez toujours en unités de noire.)
+  1_         croche = 1/2
+  1__        double croche = 1/4
+  1'         noire pointée = 1 1/2
+  1_'        croche pointée = 3/4
+  1-         blanche = 2 (Chaque - ajoute la durée d’une noire.)
+  1--        blanche pointée = 3
+  1---       ronde = 4
+  (1_2_3_)   triolet : trois croches dans la durée d’une noire = 1
 - Les repos utilisent les mêmes marques : 0 0_ 0- 0---.
 - Liaison de prolongation: Placez ~ sur la DEUXIÈME note, à la même hauteur : 5- 5_~ (une blanche liée à une croche).
 - Poutres : les notes écrites ensemble partagent une poutre ( 1_2_3_4_ ); un espace démarre un nouveau groupe ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ Les marques de durée viennent après la hauteur musicale et ses marques d'alté
 - Comptez chaque mesure de chaque portée musicale avant de répondre. Exemple dans 4/4 :
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   correct
     3- 2 1-      = 2 + 1 + 2 = 5           FAUX (un battement de trop)
-- Une mesure d'anacrosie est l'exception : <m0> ne contient que les notes d'anacrosie (section 9 ).
+- La mesure d’anacrouse fait exception : <m0> ne contient que les notes de l’anacrouse (section 9).
 
 === 5. portées musicales ===
 Chaque balise de portée musicale commence une ligne. les portées musicales ne se ferment jamais : n'écrivez jamais </s>, </rh> ou </d>.
@@ -108,15 +117,15 @@ Chaque balise de portée musicale commence une ligne. les portées musicales ne 
 - Texte sur la partition : <tx> rit. </tx> sur sa propre ligne juste en dessous d'une ligne de portée musicale (il va sur la première mesure de cette ligne) ou <tx> <m5> sur un tempo </tx> (sur la mesure 5 ).
 - Pédale de sustain : <pd:rh> P - - * | une marque par note : P appuyez, * relâchez après cette note, - aucun changement.
 
-=== 9. FORME : anacrose, RÉPÉTITIONS, FINS ===
-- anacrusis : <m0> ne contient que les notes de l'anacrusis (par exemple un temps), puis <m1> démarre la première mesure complète.
+=== 9. FORME : ANACROUSE, REPRISES ET VOLTAS ===
+- Anacrouse : <m0> contient uniquement les notes de l’anacrouse. <m1> ouvre la première mesure complète.
 - Répétez : |: au début, :| à la fin. Trois passes : :|*3. Double mesure : || (également à la toute fin).
 - Première et deuxième terminaisons : écrivez |> là où commence la première terminaison (elle remplace les lignes de mesure) et terminez la première terminaison par :|. La deuxième fin commence juste après :| sans AUCUNE marque supplémentaire. Une seconde fin d’une mesure n’a besoin de rien de plus ; une seconde fin plus longue se termine par >|. Une note liée ~ sur la première note de la deuxième terminaison continue la note écrite avant |>.
 - % seul dans une mesure répète la mesure précédente.
 - Signe d'octave pour un passage : <+8> (8va) ou <-8> (8vb) avant les notes, <+0> pour revenir.
 
 === 10. EXPRESSION ===
-- insulte de phrasé : étoiles simples autour de deux notes ou plus : * 1_2_ 3 *.
+- Liaison de phrasé : étoiles simples autour de deux notes ou plus : * 1_2_ 3 *.
 - Les préfixes se placent directement avant la note, l'accord ou la fonction qu'ils marquent, sans espace :
     {st} staccato   {te} tenu   Accent {ac}   {ma} marqué   Point d'arrêt {fe}
     Dynamique {pp} {p} {mp} {mf} {f} {ff}   Dynamique éditoriale {(p)} entre parenthèses
@@ -200,7 +209,7 @@ Groupe en mineur E : mélodie chantée, guitare TAB, batterie :
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-anacrose, répétition, première et deuxième fin :
+Anacrouse, reprise, première et deuxième fins :
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |

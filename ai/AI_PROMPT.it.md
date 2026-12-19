@@ -50,7 +50,16 @@ Un file è un elenco di righe, in questo ordine:
 - Nelle tonalità minori i numeri indicano ancora i gradi della scala maggiore con la stessa tonica. La scala minore naturale è 1 2 3b 4 5 6b 7b. In A minore (<1=Am>): 3b = C, 6b = F, 7b = G e 7 = G# (la sensibile). Un 3 senza alterazione è C#; scrivi 3b per la terza minore.
 
 === 4. RITMO E CONTEGGIO ===
-I segni di durata vengono dopo l'altezza musicale e i suoi segni di alterazione e di ottava: 3b8_, 19-, 58'. 1 quarto = 1 battuta (contare sempre in semiminime) 1_ ottavo = 1/2 1__ sedicesimo = 1/4 1' quarto puntato = 1 1/2 1_' puntato ottavo = 3/4 1- metà = 2 (ciascuno - aggiunge un quarto) 1-- metà puntata = 3 1--- intero = 4 ( 1_2_3_ ) terzina: tre ottavi nel tempo di un quarto = 1
+I segni di durata si scrivono dopo l’altezza, l’alterazione e il segno d’ottava: 3b8_, 19-, 58'.
+  1          semiminima = 1 (Conta sempre in unità di semiminima.)
+  1_         croma = 1/2
+  1__        semicroma = 1/4
+  1'         semiminima puntata = 1 1/2
+  1_'        croma puntata = 3/4
+  1-         minima = 2 (Ogni - aggiunge la durata di una semiminima.)
+  1--        minima puntata = 3
+  1---       semibreve = 4
+  (1_2_3_)   terzina: tre crome nella durata di una semiminima = 1
 - I resti utilizzano gli stessi marchi: 0 0_ 0- 0---.
 - Legatura di valore: Metti ~ sulla SECONDA nota, che ha la stessa altezza: 5- 5_~ (una minima legata a una croma).
 - Tratti: le note scritte insieme condividono un tratto (1_2_3_4_); uno spazio inizia un nuovo gruppo ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ I segni di durata vengono dopo l'altezza musicale e i suoi segni di alterazione 
 - Conta ogni misura di ogni rigo musicale prima di rispondere. Esempio in 4/4:
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   corretto
     3- 2 1-      = 2 + 1 + 2 = 5           SBAGLIATO (una battuta di troppo)
-- Fa eccezione una misura di anacrusi: <m0> contiene solo le note di anacrusi (sezione 9 ).
+- La battuta in anacrusi è l’eccezione: <m0> contiene soltanto le note dell’anacrusi (sezione 9).
 
 === 5. righi musicali ===
 Ogni tag del rigo musicale inizia una riga. i righi musicali non si chiudono mai: non scrivere mai </s>, </rh> o </d>.
@@ -108,8 +117,8 @@ Ogni tag del rigo musicale inizia una riga. i righi musicali non si chiudono mai
 - Testo sulla partitura: <tx> rit. </tx> sulla propria linea proprio sotto una linea del rigo musicale (va sulla prima misura di quella linea) o <tx> <m5> un tempo </tx> (sulla misura 5 ).
 - Pedale forte: <pd:rh> P - - * | un segno per nota: P premi, * rilascia dopo quella nota, - nessun cambiamento.
 
-=== 9. FORMA: anacrusi, RIPETIZIONI, FINALI ===
-- anacrusi: <m0> contiene solo le note anacrusi (ad esempio una battuta), quindi <m1> avvia la prima misura completa.
+=== 9. FORMA: ANACRUSI, RIPETIZIONI E VOLTE ===
+- Anacrusi: <m0> contiene soltanto le note dell’anacrusi. <m1> apre la prima battuta completa.
 - Ripeti: |: all'inizio, :| alla fine. Tre passaggi: :|*3. Doppia misura: || (anche all'estremità).
 - Primo e secondo finale: scrivere |> dove inizia il primo finale (sostituisce le linee di battuta) e terminare il primo finale con :|. Il secondo finale inizia subito dopo :| senza alcun segno aggiuntivo. Un secondo finale di una battuta non ha bisogno di altro; un secondo finale più lungo termina con >|. Una nota legata ~ sulla prima nota del secondo finale continua la nota scritta prima di |>.
 - % da solo in una misura ripete la misura precedente.
@@ -200,7 +209,7 @@ Banda in E minore: melodia cantata, chitarra TAB, batteria:
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-anacrusi, ripetizione, primo e secondo finale:
+Anacrusi, ripetizione, primo e secondo finale:
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |

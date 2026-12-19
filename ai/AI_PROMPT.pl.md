@@ -50,7 +50,16 @@ Plik to lista linii w następującej kolejności:
 - W tonacjach molowych liczby oznaczają stopnie gamy durowej o tej samej tonice. Mol naturalny to 1 2 3b 4 5 6b 7b. W a-moll (<1=Am>): 3b = C, 6b = F, 7b = G, a 7 = G# (dźwięk prowadzący). Samo 3 oznacza C#; tercję małą zapisz jako 3b.
 
 === 4. RYTM I LICZENIE ===
-Znaki czasu trwania pojawiają się po wysokości muzycznej oraz jej znakach przypadkowych i oktawowych: 3b8_, 19-, 58'. 1 ćwierćnuta = 1 takt (zawsze licz w ćwierćnutach) 1_ ósemka = 1/2 1__ szesnastka = 1/4 1' ćwiartka z kropką = 1 1/2 1_' ósemka z kropką = 3/4 1- połowa = 2 (każda - dodaje jedną czwartą) 1-- połowa z kropką = 3 1--- całość = 4 ( 1_2_3_ ) trójka: trzy ósme w czasie jednej ćwiartki = 1
+Znaki wartości rytmicznej wpisuj po wysokości dźwięku oraz po znaku chromatycznym i oktawowym: 3b8_, 19-, 58'.
+  1          ćwierćnuta = 1 (Zawsze licz w jednostkach ćwierćnuty.)
+  1_         ósemka = 1/2
+  1__        szesnastka = 1/4
+  1'         ćwierćnuta z kropką = 1 1/2
+  1_'        ósemka z kropką = 3/4
+  1-         półnuta = 2 (Każdy - dodaje wartość ćwierćnuty.)
+  1--        półnuta z kropką = 3
+  1---       cała nuta = 4
+  (1_2_3_)   triola: trzy ósemki w czasie jednej ćwierćnuty = 1
 - Reszta nosi te same oznaczenia: 0 0_ 0- 0---.
 - Łuk przedłużający: Umieść ~ na DRUGIEJ nucie o tej samej wysokości: 5- 5_~ (półnuta połączona łukiem z ósemką).
 - Belki: notatki zapisane razem dzielą wiązkę ( 1_2_3_4_ ); spacja rozpoczyna nową grupę ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ Znaki czasu trwania pojawiają się po wysokości muzycznej oraz jej znakach prz
 - Zanim odpowiesz, policz każdy takt każdej pięciolinii muzycznej. Przykład w 4/4:
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   poprawne
     3- 2 1-      = 2 + 1 + 2 = 5           ŹLE (o jedno uderzenie za dużo)
-- Pomiar odbytu stanowi wyjątek: <m0> zawiera tylko notatki dotyczące odbytu (sekcja 9 ).
+- Przedtakt jest wyjątkiem: <m0> zawiera wyłącznie nuty przedtaktu (sekcja 9).
 
 === 5. pięciolinie muzyczne ===
 Każdy znacznik pięciolinii muzycznej rozpoczyna linię. pięciolinie muzyczne nigdy się nie zamykają: nigdy nie zapisuj </s>, </rh> ani </d>.
@@ -108,8 +117,8 @@ Każdy znacznik pięciolinii muzycznej rozpoczyna linię. pięciolinie muzyczne 
 - Tekst na partyturze: <tx> rit. </tx> w osobnej linii tuż pod linią pięciolinii muzycznej (odbywa się w pierwszym takcie tej linii) lub <tx> <m5> a tempo </tx> (w takcie 5 ).
 - Pedał Sustain: <pd:rh> P - - * | jeden znak na nutę: P wciśnij, * zwolnij po tej nucie, - bez zmian.
 
-=== 9. FORMA: odbyt, POWTÓRKI, ZAKOŃCZENIA ===
-- odbyt: <m0> przechowuje tylko nuty odbytu (na przykład jedno uderzenie), następnie <m1> rozpoczyna pierwszy pełny takt.
+=== 9. FORMA: PRZEDTAKT, POWTÓRKI I VOLTY ===
+- Przedtakt: <m0> zawiera wyłącznie nuty przedtaktu. <m1> rozpoczyna pierwszy pełny takt.
 - Powtórz: |: na początku, :| na końcu. Trzy przebiegi: :|*3. Podwójny środek: || (również na samym końcu).
 - Zakończenie pierwsze i drugie: wpisz |> tam, gdzie zaczyna się pierwsze zakończenie (zastępuje linie miary) i zakończ pierwsze zakończenie :|. Drugie zakończenie rozpoczyna się zaraz po :|, BEZ dodatkowego znaku. Jednotaktowe drugie zakończenie nie potrzebuje niczego więcej; dłuższe drugie zakończenie kończy się na >|. Nuta ~ na pierwszej nucie drugiego zakończenia stanowi kontynuację nuty napisanej przed |>.
 - Sam % w takcie powtarza poprzedni takt.
@@ -200,7 +209,7 @@ Zespół w tonacji E-moll: melodia śpiewana, gitara TAB, perkusja:
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-odbyt, powtórzenie, pierwsze i drugie zakończenie:
+Przedtakt, powtórzenie, pierwsza i druga volta:
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |

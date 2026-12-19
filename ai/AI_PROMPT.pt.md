@@ -50,7 +50,16 @@ Um arquivo é uma lista de linhas, nesta ordem:
 - Em tonalidades menores, os números mantêm os graus da escala maior de mesma tônica. A escala menor natural é 1 2 3b 4 5 6b 7b. Em A menor (<1=Am>): 3b = C, 6b = F, 7b = G e 7 = G# (a sensível). Um 3 sem alteração é C#; escreva 3b para a terça menor.
 
 === 4. RITMO E CONTAGEM ===
-As marcas de duração vêm depois da altura musical e suas marcas acidentais e de oitava: 3b8_, 19-, 58'. 1 semínima = 1 batida (sempre contar em semínimas) 1_ colcheia = 1/2 1__ décima sexta = 1/4 1' semínima pontilhada = 1 1/2 1_' oitava pontilhada = 3/4 1- metade = 2 (cada - adiciona um quarto) 1-- metade pontilhada = 3 1--- inteiro = 4 (1_2_3_) tripleto: três oitavos no tempo de um trimestre = 1
+As marcas de duração vêm depois da altura, do acidente e da marca de oitava: 3b8_, 19-, 58'.
+  1          semínima = 1 (Conte sempre em unidades de semínima.)
+  1_         colcheia = 1/2
+  1__        semicolcheia = 1/4
+  1'         semínima pontuada = 1 1/2
+  1_'        colcheia pontuada = 3/4
+  1-         mínima = 2 (Cada - acrescenta a duração de uma semínima.)
+  1--        mínima pontuada = 3
+  1---       semibreve = 4
+  (1_2_3_)   tercina: três colcheias no tempo de uma semínima = 1
 - As pausas usam as mesmas marcas: 0 0_ 0- 0---.
 - Ligadura de prolongamento: Coloque ~ na SEGUNDA nota, que repete a mesma altura: 5- 5_~ (uma mínima ligada a uma colcheia).
 - Vigas: notas escritas juntas compartilham uma viga (1_2_3_4_); um espaço inicia um novo grupo ( 1_2_ 3_4_ ).
@@ -60,7 +69,7 @@ As marcas de duração vêm depois da altura musical e suas marcas acidentais e 
 - Conte cada compasso de cada pauta musical antes de responder. Exemplo em 4/4:
     4_ 3_ 2 1-   = 1/2 + 1/2 + 1 + 2 = 4   correto
     3- 2 1-      = 2 + 1 + 2 = 5           ERRADO (uma batida a mais)
-- Uma medida de anacruse é a exceção: <m0> contém apenas as notas de anacruse (seção 9).
+- O compasso de anacruse é a exceção: <m0> contém apenas as notas da anacruse (seção 9).
 
 === 5. pautas musicais ===
 Cada etiqueta de pauta musical inicia uma linha. pautas musicais nunca fecham: nunca escreva </s>, </rh> ou </d>.
@@ -103,20 +112,20 @@ Cada etiqueta de pauta musical inicia uma linha. pautas musicais nunca fecham: n
 - Segundo verso: <ly2:s>. Letra acima da pauta musical: <ly^:s>.
 - Uma longa linha de letra pode envolver várias linhas se for fechada: <ly:s> ... </ly:s>
 
-=== 8. CHORD LABELS, TEXT, PEDAL (linhas silenciosas) ===
+=== 8. SÍMBOLOS DE ACORDE, TEXTO E PEDAL (linhas silenciosas) ===
 - Rótulos de acordes acima de uma pauta musical: <ch:s> [C] | [F] [C] | [G7] - - [C] | Acordes sozinhos em um compasso dividem-no igualmente ([F] [C] em batidas de 4/4 = 1 e 3). Com - ou marcas de ritmo eles usam ritmo de nota (cada acorde uma semínima, cada - segura mais uma semínima). Uma linha <ch> é silenciosa: para ouvir acordes, escreva-os em uma pauta musical.
 - Texto na partitura: <tx> rit. </tx> em sua própria linha logo abaixo de uma linha da pauta musical (vai no primeiro compasso dessa linha) ou <tx> <m5> um andamento </tx> (no compasso 5).
 - Pedal de sustentação: <pd:rh> P - - * | uma marca por nota: P pressione, * solte após essa nota, - sem alteração.
 
-=== 9. FORMA: anacruse, REPETIÇÕES, FINS ===
-- anacruse: <m0> mantém apenas as notas de anacruse (por exemplo, uma batida), então <m1> inicia o primeiro compasso completo.
+=== 9. FORMA: ANACRUSE, REPETIÇÕES E CASAS ===
+- Anacruse: <m0> contém apenas as notas da anacruse. <m1> inicia o primeiro compasso completo.
 - Repita: |: no início, :| no final. Três passagens: :|*3. Medida dupla: || (também no final).
 - Primeira e segunda terminações: escreva |> onde começa a primeira terminação (substitui as linhas de compasso) e termine a primeira terminação com :|. O segundo final começa logo após :| SEM marca extra. Um segundo final de um compasso não precisa de mais nada; um segundo final mais longo termina com >|. Uma nota amarrada ~ na primeira nota da segunda finalização continua a nota escrita antes de |>.
 - % sozinho em um compasso repete o compasso anterior.
 - Sinal de oitava para uma passagem: <+8> (8va) ou <-8> (8vb) antes das notas, <+0> para retornar.
 
 === 10. EXPRESSÃO ===
-- insulto de fraseado: estrelas únicas em torno de duas ou mais notas: * 1_2_ 3 *.
+- Ligadura de fraseado: estrelas únicas em torno de duas ou mais notas: * 1_2_ 3 *.
 - Os prefixos ficam diretamente antes da nota, acorde ou função que marcam, sem espaço:
     {st} staccato   Tenuto {te}   Acento {ac}   Marcador {ma}   {fe} fechado
     Dinâmica {pp} {p} {mp} {mf} {f} {ff}   Dinâmica editorial {(p)} entre parênteses
@@ -200,7 +209,7 @@ Banda em E menor: melodia cantada, guitarra TAB, bateria:
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ | [kx]_ x_ [sx]_ x_ [cx]_ x_ [sx]_ x_ |
 
-anacrusis, repetição, primeira e segunda terminações:
+Anacruse, repetição, primeira e segunda casas:
 <tempo=100> <4/4> <1=C>
 <m0>
 <1> 5 |
