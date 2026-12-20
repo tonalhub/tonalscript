@@ -48,8 +48,8 @@ A file is a list of lines, in this order:
 
 === 3. PITCH: NUMBERS ARE SCALE DEGREES ===
 - 1 2 3 4 5 6 7 are the degrees of the MAJOR scale on the key's root. 0 is a rest.
-- The plain numbers 1-7 always lie in ONE octave: it starts on the key's root at or above middle C (C4)
-  and below C5.
+- The plain numbers 1-7 always lie in ONE octave: it starts on the key's root, which lies at or above
+  middle C (C4) and below C5.
     key C : 1=C4 2=D4 3=E4 4=F4 5=G4 6=A4 7=B4
     key G : 1=G4 2=A4 3=B4 4=C5 5=D5 6=E5 7=F#5
     key F : 1=F4 2=G4 3=A4 4=Bb4 5=C5 6=D5 7=E5
@@ -281,7 +281,7 @@ Expression in 6/8 (B-flat major; each bar = two dotted quarters):
 
 - Ask for **one thing at a time** for longer pieces: melody first, then chords, then accompaniment.
 - Name the key, meter and length: *"8 bars in 3/4, D major"*.
-- Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in <b>"*.
+- Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in `<b>`"*.
 - If the editor reports a line, paste the message back to the assistant and ask it to fix only that line.
 - The prompt writes numbers (scale degrees). To read or edit the result with note names, switch the editor to
   **cde** (`c d e f g a h`, with `h` for B); the music stays the same.

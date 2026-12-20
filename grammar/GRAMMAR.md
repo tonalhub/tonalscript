@@ -57,7 +57,7 @@ begins at measure 5. Between the rows of one passage it only changes the setting
 ### Pickup
 
 `<m0>` is a pickup bar with its actual length. `<m1>` follows it.
-A drum row starts at `<m1>`. It may write the pickup as a rest of the same length, for example
+A drum row starts at `<m1>`, or writes the pickup as a rest of the same length, for example
 `<d> 0_ | x x x x |`. Drum hits in the pickup are not supported.
 
 ```tonalscript
@@ -178,8 +178,8 @@ The bracket takes rhythm marks after it: `[531]-` is a half note.
 
 An uppercase letter after `[` is a sounding chord symbol: `[C] [Dm7] [G7] [Cmaj7] [F#m] [Bbmaj7] [C/E]`.
 Use international roots (B is B natural, Bb is B♭). Lowercase letters in brackets are literal notes only in the editor's cde view; in a file write them as numbers
-(`[531]`). A major chord with an added sixth is written as its minor seventh over the same bass, `[Am7/C]`, not
-`[C6]`. Common spellings such as `CM7`, `C^7`, `Cmin7`, `Cø7` and `C°7` are accepted.
+(`[531]`). A major chord with an added sixth is written as the minor seventh chord over the same bass, `[Am7/C]`,
+not `[C6]`. Common spellings such as `CM7`, `C^7`, `Cmin7`, `Cø7` and `C°7` are accepted.
 
 ```tonalscript
 <4/4> <1=C>
@@ -601,7 +601,7 @@ On a guitar staff, finger and string numbers (section 9) guide the automatic TAB
 | `<temperament=just>` | Playback tuning: `equal` (default), `just`, `pythagorean`, `meantone`, `meantone8`, `vallotti` |
 | `<concert-pitch=415>` | A4 in Hz, 380–480 (default 440) |
 
-Without these tone tags, Full voicing keeps complete chords. Once you write one of them, write both `fifth` and
+Without the fifth, doubling and third tags, Full voicing keeps complete chords. Once you write one of them, write both `fifth` and
 `doubling` so the result is explicit.
 
 ## 13. Typed and displayed forms
@@ -631,8 +631,8 @@ This section collects the mistakes people and AI assistants make most often, wit
 
 ### Which octave a number is in
 
-The plain numbers `1`–`7` lie in one octave: it starts on the key's root at or above middle C (C4) and stays
-below C5. `8` and `9` after a number move it down or up an octave; they are never degrees.
+The plain numbers `1`–`7` lie in one octave. It starts on the key's root, which lies at or above middle C (C4)
+and below C5. `8` and `9` after a number move it down or up an octave; they are never degrees.
 
 | Key | `1` | `5` | `7` | `18` | `58` | `188` |
 | --- | --- | --- | --- | --- | --- | --- |

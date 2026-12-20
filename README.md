@@ -27,9 +27,16 @@ Numbers are degrees of the key, so the same text plays in any key; `_` halves a 
 To play TonalScript chords live, try [TonalPad](https://github.com/tonalhub/tonal-pad)
 ([open it](https://tonalhub.github.io/tonal-pad/)).
 
-Auf Deutsch · [Vollständige Grammatik](grammar/GRAMMAR.de.md) · [Vollständiger KI-Prompt](ai/AI_PROMPT.de.md)
+## Languages
 
-한국어로 읽기 · [문법 전문](grammar/GRAMMAR.ko.md) · [AI 프롬프트 전문](ai/AI_PROMPT.ko.md)
+- **Grammar**: [English](grammar/GRAMMAR.md) · [한국어](grammar/GRAMMAR.ko.md) · [Deutsch](grammar/GRAMMAR.de.md) · [Español](grammar/GRAMMAR.es.md) ·
+  [日本語](grammar/GRAMMAR.ja.md) · [Français](grammar/GRAMMAR.fr.md) · [Português](grammar/GRAMMAR.pt.md) · [Italiano](grammar/GRAMMAR.it.md) ·
+  [中文](grammar/GRAMMAR.zh.md) · [Polski](grammar/GRAMMAR.pl.md) · [Türkçe](grammar/GRAMMAR.tr.md) · [Русский](grammar/GRAMMAR.ru.md)
+- **AI prompt**: [English](ai/AI_PROMPT.md) · [한국어](ai/AI_PROMPT.ko.md) · [Deutsch](ai/AI_PROMPT.de.md) · [Español](ai/AI_PROMPT.es.md) ·
+  [日本語](ai/AI_PROMPT.ja.md) · [Français](ai/AI_PROMPT.fr.md) · [Português](ai/AI_PROMPT.pt.md) · [Italiano](ai/AI_PROMPT.it.md) ·
+  [中文](ai/AI_PROMPT.zh.md) · [Polski](ai/AI_PROMPT.pl.md) · [Türkçe](ai/AI_PROMPT.tr.md) · [Русский](ai/AI_PROMPT.ru.md)
+
+The English files come first; the translations follow them. The examples are the same in every language.
 
 ## Licenses
 
