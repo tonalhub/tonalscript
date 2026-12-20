@@ -4,8 +4,9 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This guide describes **Grammar 1.0** as implemented in TonalScript 0.20 (December 2026). Every complete example
-in a `tonalscript` block was checked with the TonalScript engine.
+This is the current grammar, as of TonalScript 0.23.12 (December 2026), and the only one: a form that is not
+described here is not TonalScript. Every complete example in a `tonalscript` block was checked with the
+TonalScript engine.
 
 ```tonalscript
 # Morning Light
@@ -21,8 +22,7 @@ Contents: [Document](#1-document) · [Pitch](#2-pitch) · [Rhythm](#3-rhythm) ·
 [Staves](#5-staves-and-layers) · [Lyrics, chords and text](#6-lyrics-chord-charts-and-score-text) ·
 [Form](#7-form-and-repeats) · [Octave signs](#8-octave-signs) · [Expression](#9-articulation-and-expression) ·
 [Drums](#10-drums-and-percussion) · [Guitar TAB](#11-guitar-tab) · [Options](#12-document-options) ·
-[Displayed forms](#13-typed-and-displayed-forms) · [Retired spellings](#14-retired-spellings) ·
-[Writing a correct script](#15-writing-a-correct-script)
+[Displayed forms](#13-typed-and-displayed-forms) · [Writing a correct script](#14-writing-a-correct-script)
 
 ## 1. Document
 
@@ -45,7 +45,8 @@ blank line. Start every music line with its staff tag, and keep notes out of pro
   `<tempo=Allegro 120>` prints bold *Allegro* with ♩ = 120, and `<tempo=Andante mosso>` prints the words and
   keeps the tempo already running (60 when it opens the piece). Words start with a letter; a final number is
   always the tempo, so write "Tempo I", not "Tempo 1".
-- **Meter** `<3/4>`, `<6/8>`: numerator 1–16, denominator 2, 4, 8 or 16.
+- **Meter** `<3/4>`, `<6/8>`: numerator 1–16, denominator 2, 4, 8 or 16. `<4/4=C>` prints common time as the
+  C sign and `<2/2=C/>` prints cut time as ¢; the sign changes only what is printed.
 - **Key** `<1=C>`, `<1=F#>`, `<1=Bb>`; minor keys end in `m`: `<1=Am>`, `<1=C#m>`.
 
 A setting placed after a measure tag changes from that measure on, for all staves:
@@ -56,6 +57,8 @@ begins at measure 5. Between the rows of one passage it only changes the setting
 ### Pickup
 
 `<m0>` is a pickup bar with its actual length. `<m1>` follows it.
+A drum row starts at `<m1>`. It may write the pickup as a rest of the same length, for example
+`<d> 0_ | x x x x |`. Drum hits in the pickup are not supported.
 
 ```tonalscript
 <tempo=96> <3/4> <1=G>
@@ -64,6 +67,48 @@ begins at measure 5. Between the rows of one passage it only changes the setting
 <m1>
 <1> 1 2 3 | 5-- |
 ```
+
+### Page breaks
+
+`<page>` starts a new page at the first bar written after it. Write it on its own line above the bar's `<mN>`,
+or inside a row before the bar. It only places the page in Paper View, print and PDF: notes, timing, measure
+numbers and playback stay the same. A page always starts a new line too. A `<page>` before the first bar or
+after the last one does nothing.
+
+```tonalscript
+<tempo=80> <4/4> <1=C>
+<m1>
+<s> 1 2 3 4 | 5 6 7 19 |
+<page>
+<m3>
+<s> 19 7 6 5 | 4 3 2 1 |
+```
+
+### Several songs in one script
+
+A `# Title` written below music starts another song when its music starts over: the lines under the title set
+a meter, tempo or key, or a staff that already has music is written again without a measure number or from an
+earlier one.
+
+```tonalscript
+# First song
+<tempo=80> <4/4> <1=C>
+<s> 1 2 3 4 | 5 6 7 19 |
+
+# Second song
+### Composer
+<m3><3/4> <1=G>
+<s> 1 2 3 | 4 5 6 |
+```
+
+The song above ends with a final barline. The new song starts a new line with its own `#`–`#####` names and
+shows its key, meter and tempo again; the `######` copyright line belongs to the whole script. Write `<page>`
+above the title for a new page. A `<mN>` names one bar of the whole script, so the numbers count on: the editor
+writes `<mN>` under the later title and renumbers that song when the music above grows or shrinks, and the
+printed score counts each song from 1 again. Key, meter and tempo carry over until the new song writes its own.
+Repeats, D.C. and D.S., and dynamics never reach into another song. All songs share the staves of the script.
+
+A `# ` line is always a name, never a remark. Write remarks as plain lines of words without `#`.
 
 ## 2. Pitch
 
@@ -240,46 +285,14 @@ A number after the letter names another staff of that kind (`<s2>`, `<rh2>`). A 
 <lh> 18 58 18 58 | 18--- |
 ```
 
-### Continuo layers
+### Two hands
 
-A layer can take its bass from another layer: write `bass=` and the layer's name in the layer tag. Each function
-written without a top note, bass or figure then stands over the note sounding in that bass layer when it starts,
-and that bass note chooses the inversion (root, third, fifth or seventh; any other note keeps root position). The
-layer plays three upper voices in close position from F3 upward; the bass layer alone plays the bass.
+The two hands of a keyboard staff (`<rh>` and `<lh>`) pair by themselves. This is the same for every two-hand
+instrument: piano, electric piano, organ, harpsichord and the others. Write notes in one hand and bare functions
+in the other. A bare function has no written top note and no written bass.
 
-```tonalscript
-<4/4> <1=C>
-<p>
-<rh> 5 4 3 2 | 3 2 2 1 |
-<rh.2 bass=lh> T-- T | S D T- |
-<lh> 18 18 18 38 | 48 58 18- |
-```
-
-Here the second `T` sits over E3 and becomes `T,`. A `D` over the seventh (F under G) reads V⁴₂. Functions with
-written numbers or a figure keep them exactly. Write `bass=` once; later lines may use the plain `<rh.2>`. Smart
-voicing (`<voicing=full>`) still chooses among the voicings over that bass. With Smart voicing and
-`<doubling=omit>` the upper voices do not repeat the bass note's pitch class, so they never move in octaves with
-the bass: a triad keeps its two other tones (over a root bass, third and fifth). `<fifth=omit>` then drops the
-fifth only where two upper tones remain, as in a seventh chord (third and seventh).
-
-Chord labels follow the same rule everywhere: when another staff's bass is the seventh of a written chord, the
-analysis reads the seventh chord. This also holds when Smart voicing leaves out the chord's fifth.
-
-### Top layers and piano hand pairing
-
-A top layer is the mirror of a continuo layer: write `top=` and a layer's name. Each function written without its
-own top note then stands under the note sounding in that layer when it starts. The named layer plays that top note;
-the top layer plays a chord a hand can reach below it: the bass in the bass range (about E2–D3) and two inner notes
-close above the bass, all below the top note. A function without a figure is in root position; figures and written
-bass numbers still choose the bass. A top note that is not a chord tone (a passing note) only sets the register.
-Where the named layer rests, the chord stays low and plays every chord tone itself. A layer takes either `bass=` or
-`top=`.
-
-In a piano grand staff (`<p>`) the two hands pair without an attribute. A bare function in `<lh>` stands under the
-right hand's note exactly as with `top=`, and a bare function in `<rh>` stands over the left hand's note exactly as
-with `bass=`. Layers pair by number (`<rh.2>` with `<lh.2>`). Where both hands write functions, nothing pairs.
-Written top notes, written basses and bracket chords stay exactly as written. Write `top=` or `bass=` for another
-layer, or for organ, harpsichord and choir parts, which never pair automatically.
+A function in the left hand stands under the right hand's note. The left hand plays a chord a hand can reach:
+the bass in the bass range (about E2–D3) and two inner notes close above it, all below the right hand's note.
 
 ```tonalscript
 <4/4> <1=G>
@@ -290,6 +303,58 @@ layer, or for organ, harpsichord and choir parts, which never pair automatically
 
 Here the left hand plays G2 D3 G3 under B4, C3 E3 G3 under A4, D3 F♯3 A3 under G4, and G2 D3 B3 under the
 F♯4, which is a passing note: the chord stays a plain tonic.
+
+A function in the right hand stands over the left hand's note. That bass note chooses the inversion (root,
+third, fifth or seventh; any other note keeps root position), the right hand plays three upper voices in close
+position from F3 upward, and the left hand alone plays the bass.
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> 5 4 3 2 | 3 2 2 1 |
+<rh.2> T-- T | S D T- |
+<lh> 18 18 18 38 | 48 58 18- |
+```
+
+Here the second `T` sits over E3 and becomes `T,`. A `D` over the seventh (F under G) reads V⁴₂.
+
+- Under a top note, a function without a figure is in root position; a figure or a written bass number still
+  chooses the bass. A top note that is not a chord tone (a passing note) only sets the register.
+- Where the other hand rests, the chord stays low and plays every chord tone itself.
+- Layers pair by number (`<rh.2>` with `<lh.2>`); where the other hand has no layer of that number, its first
+  layer is used. Where both hands write functions, nothing pairs.
+- Written top notes, written basses, figures and bracket chords stay exactly as written.
+
+Smart voicing (`<voicing=full>`) still chooses among the voicings over a bass. With Smart voicing and
+`<doubling=omit>` the upper voices do not repeat the bass note's pitch class, so they never move in octaves with
+the bass: a triad keeps its two other tones (over a root bass, third and fifth). `<fifth=omit>` then drops the
+fifth only where two upper tones remain, as in a seventh chord (third and seventh).
+
+Chord labels follow the same rule everywhere: when another staff's bass is the seventh of a written chord, the
+analysis reads the seventh chord. This also holds when Smart voicing leaves out the chord's fifth.
+
+### Other staves: `bass=` and `top=`
+
+Staves that are not the two hands of one instrument never pair by themselves: choir voices, numbered staves,
+guitar layers. There, name the layer to follow in the tag. `bass=` puts each bare function over the note
+sounding in the named layer, as a right hand stands over the left; `top=` puts it under the note sounding in
+the named layer, as a left hand stands under the right.
+
+```tonalscript
+<4/4> <1=C>
+<1> 5 4 3 2 | 3 2 2 1 |
+<2 bass=b> T-- T | S D T- |
+<b> 18 18 18 38 | 48 58 18- |
+```
+
+```tonalscript
+<4/4> <1=C>
+<s> 5 4 3 2 | 1--- |
+<a top=s> T S D D | T--- |
+```
+
+Write the attribute once; later lines of that layer use the plain tag. A layer takes either `bass=` or `top=`.
+Between two hands the attribute is only needed for a pairing other than the automatic one.
 
 Each staff keeps its own timeline. Measure tags line staves up: write `<m2>` before the second measure of each
 staff, or put a standalone `<m2>` line before the staves of that system.
@@ -560,21 +625,7 @@ An accidental is stored as one combining stroke in the accidental position, what
 for the stroke (U+0338 sharp, U+0336 flat). Text pasted in composed Unicode form, such as `ḃ` or `ḅ`, reads as
 `b` with the combining octave dot.
 
-## 14. Retired spellings
-
-These older forms are not grammar; do not write them. The editor converts them once when an old file opens.
-
-| Old | Current |
-| --- | --- |
-| `<title="…">`, `<composer="…">` | `# Title`, `### Composer` |
-| `<tab> … </tab>` | `<tb:g1> …` |
-| `<C:s1>`, `<L>`, `<s1-ly>` | `<ch:s1>`, `<ly>`, `<ly:s1>` |
-| `</+8>`, `</-8>` | `<+0>` |
-| `**…**`, `***…***` | `{ac}`, `{st}` before each note (old star runs are removed with a notice) |
-| `:\|x3`, `:\|×3` | `:\|*3` (the old form still plays but is not rewritten) |
-| `#` comment lines | plain text lines |
-
-## 15. Writing a correct script
+## 14. Writing a correct script
 
 This section collects the mistakes people and AI assistants make most often, with the rule that avoids each.
 
@@ -644,7 +695,6 @@ again in a `<g>` staff line, or the guitar plays them twice. In a shape, `-` is 
 4. Bass and left hand use `8` or `88`; voices keep their order and range.
 5. In minor keys, `3b`, `6b` and `7b` for the natural minor; `7` only for the leading tone.
 6. Lyrics fit the notes bar by bar.
-7. Nothing from section 14.
 
 ---
 

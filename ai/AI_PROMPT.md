@@ -9,7 +9,7 @@ The prompt is written for small models as well as large ones: every rule is stat
 checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
 mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
 
-This prompt targets TonalScript 0.20.0.
+This prompt targets TonalScript 0.23.12.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent
@@ -36,11 +36,15 @@ A file is a list of lines, in this order:
 - Other name lines, each optional and alone on its line: "## Subtitle", "#### Lyricist", "##### Arranger",
   "###### Copyright". Write the name only: "#### Mina Kim", not "#### Lyrics: Mina Kim".
 - Tempo = quarter notes per minute, 30-240. Words may come first: <tempo=Allegro 120>.
-- Meter: <4/4> <3/4> <2/4> <6/8> <2/2> and so on.
+- Meter: <4/4> <3/4> <2/4> <6/8> <2/2> and so on. <4/4=C> prints the C sign, <2/2=C/> the cut-time sign.
 - Key: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Minor keys end in m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - A change from a measure on goes right after the measure tag: <m9><tempo=Allegro 132> or <m17><1=D>.
 - Start every line of music with its staff tag. A line of notes WITHOUT a tag joins the staff above.
-- A line of words with no tag is a silent note to the reader. It never plays and is not printed.
+- A line of words with no tag is a silent note to the reader. It never plays and is not printed. Never start
+  such a line with #: a # line is always a name.
+- One song per answer unless I ask for more. A second song goes below the first: its "# Title", then one line
+  with the next bar number and its settings (after a 16-bar song: <m17><tempo=90><3/4><1=G>), then its staves.
+- <page> alone on a line above a measure tag starts a new printed page there.
 
 === 3. PITCH: NUMBERS ARE SCALE DEGREES ===
 - 1 2 3 4 5 6 7 are the degrees of the MAJOR scale on the key's root. 0 is a rest.
@@ -105,9 +109,11 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
   between soprano and alto and between alto and tenor.
 - Chord symbols in a staff ([C], [Am], section 6) always sound around middle C. Do not use them in <lh> or
   <b>: write the left hand and the bass with numbers and 8 marks.
-- Piano accompaniment from functions: under <p>, a left hand of bare functions (<lh> T S D T |) is voiced
-  automatically under the right-hand melody, in the bass range, with no 8 marks needed. Write the melody
-  in <rh> with numbers; do not write functions in both hands.
+- Accompaniment from functions (piano, organ, harpsichord): the two hands <rh> and <lh> pair by themselves.
+  Melody in <rh> with numbers, bare functions in <lh> (<lh> T S D T |): the chords are voiced under the
+  melody, in the bass range, with no 8 marks needed. Or a bass line in <lh> with numbers, bare functions in
+  <rh>: the chords stand above the bass, and the bass note chooses the inversion. Never write functions in
+  both hands.
 
 === 6. CHORDS THAT SOUND (inside a staff line) ===
 - Notes together: [531] = G4 E4 C4 in C. Rhythm after the bracket: [531]- is a half-note chord.
@@ -150,6 +156,7 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
 
 === 9. FORM: PICKUP, REPEATS, ENDINGS ===
 - Pickup: <m0> holds only the pickup notes (for example one beat), then <m1> starts the first full bar.
+  A drum line has no pickup hits: start it at <m1>.
 - Repeat: |: at the start, :| at the end. Three passes: :|*3 . Double bar: || (also at the very end).
 - First and second endings: write |> where the first ending begins (it replaces the barline) and end the
   first ending with :| . The second ending starts right after :| with NO extra mark. A one-bar second ending
@@ -191,8 +198,8 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
 
 === 13. NEVER WRITE ===
-<title="..."> <composer="..."> <tab> </+8> **...** :|x3 # comments <C:s1> <L> </s> </1> </d>
-{<} {>} {/p} {/f}, note letters for pitches, a music line without a staff tag.
+Closing tags for staves or octave signs (</s> </1> </d>), {<} {>} {/p} {/f}, remarks that start with #,
+note letters for pitches, a music line without a staff tag, any tag or mark that is not in this prompt.
 
 === 14. CHECKLIST (do this before answering) ===
 1. Settings line present: tempo, meter, key; a minor key is written with m.
@@ -255,11 +262,11 @@ Pickup, repeat, first and second ending:
 <m1>
 <1> |: 1 2 3 4 | 5- 3 1 | 4 3 2 1 |> 2 3 2 5 :| 2 3 1- ||
 
-Baroque continuo (functions over a written bass):
+Baroque continuo (right-hand functions over a written bass):
 <tempo=72> <4/4> <1=C>
 <p>
 <rh> 5 4 3 2 | 3 2 2 1 |
-<rh.2 bass=lh> T-- T | S D T- |
+<rh.2> T-- T | S D T- |
 <lh> 18 18 18 38 | 48 58 18- |
 
 Expression in 6/8 (B-flat major; each bar = two dotted quarters):
