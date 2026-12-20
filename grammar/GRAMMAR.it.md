@@ -112,7 +112,7 @@ Lo stesso numero indica la stessa altezza ovunque compaia: in una melodia, come 
 
 ### Lettere: nomi delle note
 
-L’editor può mostrare e modificare la stessa musica con i nomi delle note al posto dei numeri (vista **cde**). Le lettere sono `c d e f g a h`; `h` è B (si) e `hb` è B♭ (si bemolle), come in Germania e in gran parte d’Europa. Le lettere senza segni seguono l’armatura di chiave: in la maggiore `a h c d e f g` corrisponde a A B C♯ D E F♯ G♯. Scrivi `♮` per un bequadro, `#` e `b` per un diesis o un bemolle assoluto. I segni d’ottava `9`/`8` e tutti i segni di ritmo funzionano come con i numeri.
+L’editor può mostrare e modificare la stessa musica con i nomi delle note al posto dei numeri (vista **cde**). Le lettere minuscole si scrivono alla tedesca, `c d e f g a h`: `h` è B (si) e `hb` è B♭ (si bemolle). Le sigle degli accordi in maiuscolo restano internazionali: `[B]` è si maggiore e `[Bb]` si bemolle maggiore. Le lettere senza segni seguono l’armatura di chiave: in la maggiore `a h c d e f g` corrisponde a A B C♯ D E F♯ G♯. Scrivi `♮` per un bequadro, `#` e `b` per un diesis o un bemolle assoluto. I segni d’ottava `9`/`8` e tutti i segni di ritmo funzionano come con i numeri.
 
 Un file TonalScript viene salvato in numeri; l’editor converte da una vista all’altra e il passaggio non cambia mai la musica. Sullo schermo scegli la vista che leggi più facilmente, ma scrivi in numeri i file e le risposte dell’IA: un file di testo scritto in lettere non suona (una semplice `d` verrebbe perfino letta come l’accordo d). Fanno eccezione le lettere dei tasti nella tablatura, come `{-dcaba}`, che in un file si leggono allo stesso modo.
 
@@ -159,16 +159,16 @@ Una maiuscola dopo `[` è la sigla di un accordo che suona: `[C] [Dm7] [G7] [Cma
 
 ### Funzioni armoniche
 
-Una funzione indica un accordo in base al suo ruolo nella tonalità. Le maiuscole sono accordi maggiori, le minuscole minori.
+Una funzione indica un accordo in base al suo ruolo nella tonalità. Le maiuscole sono accordi maggiori, le minuscole minori. Le lettere seguono la teoria funzionale tedesca.
 
 | Scrivi | In do maggiore |
 | --- | --- |
 | `T` `S` `D` | Tonica C, sottodominante F, dominante G (accordi maggiori) |
 | `t` `s` `d` | Do minore, fa minore, sol minore |
 | `DD` / `SS` | Dominante della dominante (re maggiore) / sottodominante della sottodominante (si bemolle maggiore) |
-| `Tp` `Sp` `Dp` | Accordi relativi minori: la minore, re minore, mi minore |
+| `Tp` `Sp` `Dp` | Accordi relativi (*Parallelklang*) minori: la minore, re minore, mi minore |
 | `TP` | La maggiore |
-| `Tg` `Dg` | Accordi controrelativi: mi minore, si minore |
+| `Tg` `Dg` | Accordi controrelativi (*Gegenklang*): mi minore, si minore |
 | `N` / `n` | Un semitono sopra: re bemolle maggiore / re bemolle minore |
 | `Dv` | Accordo diminuito: B D F |
 | `Dvv` | Settima diminuita: B D F A♭. `DV` è lo stesso accordo. |

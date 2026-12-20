@@ -125,7 +125,7 @@ Her porte etiketi satır başındadır. Porteler asla kapatılmaz: </s>, </rh> v
 - Armonik işlevler (isteğe bağlı, işlevsel armoni için) yalın yazılır, asla ayraç içine alınmaz:
     T S D      majör tonik, subdominant, dominant (C tonunda: C, F, G)
     t s d      minör tonik, subdominant, dominant
-    Tp Sp Dp   ilgili minör akorlar (C tonunda: Am, Dm, Em)
+    Tp Sp Dp   ilgili minör akorlar, Parallelklang (C tonunda: Am, Dm, Em)
     DD         dominantın dominantı (C tonunda: D majör); SS = C tonunda Bb majör
     D'         dominant yedili (G7);  T" majör yedili (Cmaj7);  Dvv eksilmiş yedili;  T~ sus4
   İşlevden ÖNCEKİ sayı en üst sestir: 5T = üstte G bulunan C akoru. SONRAKİ sayı bastır: 5T18. = üstte G,

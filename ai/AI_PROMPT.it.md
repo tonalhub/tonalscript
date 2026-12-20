@@ -134,7 +134,7 @@ Ogni tag di pentagramma inizia una riga. I pentagrammi non si chiudono mai: non 
 - Le funzioni armoniche (facoltative, per l’armonia funzionale) si scrivono da sole, mai tra parentesi:
     T S D      tonica, sottodominante, dominante maggiori (in C: C, F, G)
     t s d      tonica, sottodominante, dominante minori
-    Tp Sp Dp   accordi relativi minori (in C: Am, Dm, Em)
+    Tp Sp Dp   accordi relativi (Parallelklang) minori (in C: Am, Dm, Em)
     DD         dominante della dominante (in C: re maggiore, D); SS = si bemolle maggiore (Bb) in C
     D'         settima di dominante (G7);  T" settima maggiore (Cmaj7);  Dvv settima diminuita;  T~ sus4
   Un numero PRIMA della funzione è la nota più acuta: 5T = accordo di C con G in alto. Un numero DOPO è il

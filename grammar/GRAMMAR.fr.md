@@ -112,7 +112,7 @@ Un même chiffre désigne la même hauteur partout où il apparaît : dans une 
 
 ### Lettres : noms des notes
 
-L’éditeur peut afficher et modifier la même musique avec des noms de notes à la place des chiffres (affichage **cde**). Les lettres sont `c d e f g a h` ; `h` est B (si) et `hb` est B♭ (si bémol), comme en Allemagne et dans une grande partie de l’Europe. Les lettres seules suivent l’armure : en la majeur, `a h c d e f g` donne A B C♯ D E F♯ G♯. Écrivez `♮` pour un bécarre, `#` et `b` pour un dièse ou un bémol absolu. Les signes d’octave `9`/`8` et tous les signes de rythme fonctionnent comme avec les chiffres.
+L’éditeur peut afficher et modifier la même musique avec des noms de notes à la place des chiffres (affichage **cde**). Les lettres minuscules s’écrivent à l’allemande, `c d e f g a h` : `h` est B (si) et `hb` est B♭ (si bémol). Les noms d’accords en majuscules restent internationaux : `[B]` est si majeur et `[Bb]` si bémol majeur. Les lettres seules suivent l’armure : en la majeur, `a h c d e f g` donne A B C♯ D E F♯ G♯. Écrivez `♮` pour un bécarre, `#` et `b` pour un dièse ou un bémol absolu. Les signes d’octave `9`/`8` et tous les signes de rythme fonctionnent comme avec les chiffres.
 
 Un fichier TonalScript est enregistré en chiffres ; l’éditeur convertit d’un affichage à l’autre et ce changement ne modifie jamais la musique. Choisissez à l’écran celui que vous lisez le plus facilement, mais écrivez les fichiers, et les réponses d’une IA, en chiffres : un fichier texte écrit en lettres n’est pas joué (un `d` seul serait même lu comme l’accord d). Les lettres qui indiquent les cases d’une tablature, comme `{-dcaba}`, sont l’exception : elles se lisent de la même façon dans un fichier.
 
@@ -159,16 +159,16 @@ Une majuscule après `[` est un symbole d’accord qui sonne : `[C] [Dm7] [G7] 
 
 ### Fonctions harmoniques
 
-Une fonction nomme un accord d’après son rôle dans la tonalité. Une majuscule indique un accord majeur, une minuscule un accord mineur.
+Une fonction nomme un accord d’après son rôle dans la tonalité. Une majuscule indique un accord majeur, une minuscule un accord mineur. Les lettres suivent la théorie fonctionnelle allemande.
 
 | Écrivez | En do majeur |
 | --- | --- |
 | `T` `S` `D` | Tonique C, sous-dominante F, dominante G (accords majeurs) |
 | `t` `s` `d` | Do mineur, fa mineur, sol mineur |
 | `DD` / `SS` | Dominante de la dominante (ré majeur) / sous-dominante de la sous-dominante (si bémol majeur) |
-| `Tp` `Sp` `Dp` | Accords relatifs mineurs : la mineur, ré mineur, mi mineur |
+| `Tp` `Sp` `Dp` | Accords relatifs (*Parallelklang*) mineurs : la mineur, ré mineur, mi mineur |
 | `TP` | La majeur |
-| `Tg` `Dg` | Accords contre-relatifs : mi mineur, si mineur |
+| `Tg` `Dg` | Accords contre-relatifs (*Gegenklang*) : mi mineur, si mineur |
 | `N` / `n` | Un demi-ton plus haut : ré bémol majeur / ré bémol mineur |
 | `Dv` | Accord diminué : B D F |
 | `Dvv` | Septième diminuée : B D F A♭. `DV` est le même accord. |

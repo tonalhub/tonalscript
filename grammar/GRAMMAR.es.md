@@ -112,7 +112,7 @@ El mismo número significa la misma altura en todas partes: en una melodía, com
 
 ### Letras: nombres de las notas
 
-El editor puede mostrar y editar la misma música con nombres de notas en lugar de números (vista **cde**). Las letras son `c d e f g a h`; `h` es B (si) y `hb` es B♭ (si bemol), como en Alemania y en gran parte de Europa. Las letras sin alteración siguen la armadura: en La mayor (A), `a h c d e f g` es A B C♯ D E F♯ G♯. Escribe `♮` para un becuadro, y `#` y `b` para un sostenido o un bemol absolutos. Las marcas de octava `9`/`8` y todas las marcas de ritmo funcionan igual que con los números.
+El editor puede mostrar y editar la misma música con nombres de notas en lugar de números (vista **cde**). Las letras minúsculas se escriben a la manera alemana, `c d e f g a h`: `h` es B (si) y `hb` es B♭ (si bemol). El cifrado con mayúsculas sigue siendo internacional: `[B]` es Si mayor y `[Bb]` es Si♭ mayor. Las letras sin alteración siguen la armadura: en La mayor (A), `a h c d e f g` es A B C♯ D E F♯ G♯. Escribe `♮` para un becuadro, y `#` y `b` para un sostenido o un bemol absolutos. Las marcas de octava `9`/`8` y todas las marcas de ritmo funcionan igual que con los números.
 
 Los archivos de TonalScript se guardan en números; el editor traduce entre las dos vistas, y cambiar de vista nunca cambia la música. Elige en pantalla la que leas con más facilidad, pero escribe en números los archivos y las respuestas de una IA: un archivo de texto escrito con letras no suena (una `d` suelta se leería incluso como el acorde d). La excepción son los trastes con letras de la tablatura, como `{-dcaba}`, que se leen igual en un archivo.
 
@@ -159,16 +159,16 @@ Una letra mayúscula después de `[` es el cifrado de un acorde que suena: `[C] 
 
 ### Funciones armónicas
 
-Una función nombra un acorde por su papel en la tonalidad. La mayúscula indica un acorde mayor y la minúscula, uno menor.
+Una función nombra un acorde por su papel en la tonalidad. La mayúscula indica un acorde mayor y la minúscula, uno menor. Las letras siguen la teoría funcional alemana.
 
 | Escribe | En Do mayor (C) |
 | --- | --- |
 | `T` `S` `D` | Tónica C, subdominante F, dominante G (mayores) |
 | `t` `s` `d` | Do menor, Fa menor, Sol menor |
 | `DD` / `SS` | Dominante de la dominante (Re mayor) / subdominante de la subdominante (Si♭ mayor) |
-| `Tp` `Sp` `Dp` | Acordes relativos menores: La menor, Re menor, Mi menor |
+| `Tp` `Sp` `Dp` | Acordes relativos (*Parallelklang*) menores: La menor, Re menor, Mi menor |
 | `TP` | La mayor |
-| `Tg` `Dg` | Acordes contrarrelativos: Mi menor, Si menor |
+| `Tg` `Dg` | Acordes contrarrelativos (*Gegenklang*): Mi menor, Si menor |
 | `N` / `n` | Un semitono por encima: Re♭ mayor / Re♭ menor |
 | `Dv` | Disminuido: B D F |
 | `Dvv` | Séptima disminuida: B D F A♭. `DV` es el mismo acorde. |

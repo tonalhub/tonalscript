@@ -112,7 +112,7 @@ Aynı sayı nerede yazılırsa yazılsın aynı ses yüksekliğini gösterir: me
 
 ### Harfler: nota adları
 
-Düzenleyici aynı müziği sayılar yerine nota adlarıyla da gösterebilir ve bu görünümde düzenlemenize olanak verir (**cde** görünümü). Harfler `c d e f g a h` biçimindedir. Almancada ve Avrupa’nın büyük bölümünde olduğu gibi `h` B (si), `hb` ise B♭ (si bemol) demektir. İşaretsiz harfler donanıma uyar: La majörde `a h c d e f g`, A B C♯ D E F♯ G♯ seslerini verir. Natürel için `♮`, donanımdan bağımsız diyez veya bemol için `#` ve `b` yazın. `9`/`8` oktav işaretleri ve bütün ritim işaretleri sayılardaki gibi çalışır.
+Düzenleyici aynı müziği sayılar yerine nota adlarıyla da gösterebilir ve bu görünümde düzenlemenize olanak verir (**cde** görünümü). Küçük harfler Alman usulüyle yazılır, `c d e f g a h`: `h` B (si), `hb` ise B♭ (si bemol) demektir. Büyük harfli akor adları uluslararası yazımı korur: `[B]` si majör, `[Bb]` si bemol majördür. İşaretsiz harfler donanıma uyar: La majörde `a h c d e f g`, A B C♯ D E F♯ G♯ seslerini verir. Natürel için `♮`, donanımdan bağımsız diyez veya bemol için `#` ve `b` yazın. `9`/`8` oktav işaretleri ve bütün ritim işaretleri sayılardaki gibi çalışır.
 
 TonalScript dosyaları sayılarla saklanır. Düzenleyici iki görünüm arasında çeviri yapar; görünümü değiştirmek müziği asla değiştirmez. Ekranda hangisini daha kolay okuyorsanız onu seçin, ama dosyaları ve yapay zekâ yanıtlarını sayılarla yazın: Harflerle yazılmış bir düz metin dosyası çalmaz (tek başına `d`, d akoru olarak bile okunur). `{-dcaba}` gibi harfli TAB perdeleri bunun istisnasıdır ve dosyada da aynı biçimde okunur.
 
@@ -159,16 +159,16 @@ Köşeli ayraç içindeki notalar birlikte tınlar. Yukarıdan aşağıya veya i
 
 ### Armonik işlevler
 
-İşlev, bir akoru ton içindeki görevine göre adlandırır. Büyük harf majör, küçük harf minördür.
+İşlev, bir akoru ton içindeki görevine göre adlandırır. Büyük harf majör, küçük harf minördür. Harfler Alman işlevsel armoni kuramından gelir.
 
 | Yazım | Do majörde (C) |
 | --- | --- |
 | `T` `S` `D` | Tonik C, subdominant F, dominant G (majör) |
 | `t` `s` `d` | Do minör, fa minör, sol minör (Cm, Fm, Gm) |
 | `DD` / `SS` | Dominantın dominantı (re majör, D) / subdominantın subdominantı (si bemol majör, B♭) |
-| `Tp` `Sp` `Dp` | İlgili minör akorlar: la minör, re minör, mi minör (Am, Dm, Em) |
+| `Tp` `Sp` `Dp` | İlgili minör akorlar (*Parallelklang*): la minör, re minör, mi minör (Am, Dm, Em) |
 | `TP` | La majör (A) |
-| `Tg` `Dg` | Karşıt akorlar (Almanca Gegenklang): mi minör, si minör (Em, Bm) |
+| `Tg` `Dg` | Karşıt akorlar (*Gegenklang*): mi minör, si minör (Em, Bm) |
 | `N` / `n` | Yarım ses yukarısı: re bemol majör / re bemol minör (D♭ / D♭m) |
 | `Dv` | Eksilmiş: B D F |
 | `Dvv` | Eksilmiş yedili: B D F A♭. `DV` aynı akordur. |

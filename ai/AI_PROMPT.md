@@ -123,7 +123,7 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
 - Harmonic functions (optional, for functional harmony) are written bare, never in brackets:
     T S D      major tonic, subdominant, dominant (in C: C, F, G)
     t s d      minor tonic, subdominant, dominant
-    Tp Sp Dp   relative minor chords (in C: Am, Dm, Em)
+    Tp Sp Dp   relative chords, German Parallelklang, minor (in C: Am, Dm, Em)
     DD         dominant of the dominant (in C: D major); SS = Bb major in C
     D'         dominant seventh (G7);  T" major seventh (Cmaj7);  Dvv diminished seventh;  T~ sus4
   A number BEFORE the function is the top note: 5T = C chord with G on top. A number AFTER it is the bass:

@@ -123,7 +123,7 @@ Każdy znacznik pięciolinii zaczyna linię. Pięciolinii nigdy się nie zamyka:
 - Funkcje harmoniczne (opcjonalnie, w harmonii funkcyjnej) pisz bez nawiasów, nigdy w nawiasach:
     T S D      durowa tonika, subdominanta, dominanta (w C: C, F, G)
     t s d      molowa tonika, subdominanta, dominanta
-    Tp Sp Dp   molowe akordy paralelne (w C: Am, Dm, Em)
+    Tp Sp Dp   molowe akordy paralelne, Parallelklang (w C: Am, Dm, Em)
     DD         dominanta dominanty (w C: D-dur); SS = Bb-dur w C
     D'         dominanta septymowa (G7);  T" z septymą wielką (Cmaj7);  Dvv septymowy zmniejszony;  T~ sus4
   Cyfra PRZED funkcją to górny dźwięk: 5T = akord C-dur z G na górze. Cyfra PO funkcji to bas:

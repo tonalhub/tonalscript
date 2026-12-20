@@ -112,7 +112,7 @@ Dieselbe Zahl bezeichnet überall dieselbe Tonhöhe: in einer Melodie, als obers
 
 ### Buchstaben: Tonnamen
 
-Der Editor kann dieselbe Musik auch mit Tonnamen statt Zahlen anzeigen und bearbeiten (Ansicht **cde**). Die Buchstaben sind `c d e f g a h`. `h` ist der Ton H (international B) und `hb` der Ton B (B♭), wie im Deutschen und in weiten Teilen Europas üblich. Buchstaben ohne Vorzeichen folgen der Tonart: In A-Dur ergibt `a h c d e f g` die Töne A H C♯ D E F♯ G♯. Schreibe `♮` für ein Auflösungszeichen, `#` und `b` für ein absolutes Kreuz oder Be. Die Oktavzeichen `9`/`8` und alle Rhythmuszeichen funktionieren wie bei Zahlen.
+Der Editor kann dieselbe Musik auch mit Tonnamen statt Zahlen anzeigen und bearbeiten (Ansicht **cde**). Kleine Buchstaben gibst du nach deutscher Schreibweise ein, `c d e f g a h`: `h` ist der Ton H (international B) und `hb` der Ton B (B♭). Akkordsymbole mit Großbuchstaben bleiben international: `[B]` ist H-Dur und `[Bb]` B-Dur. Buchstaben ohne Vorzeichen folgen der Tonart: In A-Dur ergibt `a h c d e f g` die Töne A H C♯ D E F♯ G♯. Schreibe `♮` für ein Auflösungszeichen, `#` und `b` für ein absolutes Kreuz oder Be. Die Oktavzeichen `9`/`8` und alle Rhythmuszeichen funktionieren wie bei Zahlen.
 
 Gespeichert wird eine TonalScript-Datei immer mit Zahlen. Der Editor übersetzt zwischen beiden Ansichten, und das Umschalten ändert die Musik nie. Wähle am Bildschirm, was du leichter liest, aber schreibe Dateien und KI-Antworten mit Zahlen: Eine Klartextdatei mit Buchstaben spielt nicht (ein einzelnes `d` würde sogar als Akkord d gelesen). Bünde als Buchstaben in der Tabulatur wie `{-dcaba}` sind die Ausnahme und werden auch in einer Datei so gelesen.
 
@@ -159,14 +159,14 @@ Ein Großbuchstabe nach `[` ist ein klingendes Akkordsymbol: `[C] [Dm7] [G7] [Cm
 
 ### Harmonische Funktionen
 
-Eine Funktion benennt einen Akkord nach seiner Rolle in der Tonart. Großbuchstaben stehen für Dur, Kleinbuchstaben für Moll.
+Eine Funktion benennt einen Akkord nach seiner Rolle in der Tonart. Großbuchstaben stehen für Dur, Kleinbuchstaben für Moll. Die Buchstaben folgen der deutschen Funktionstheorie.
 
 | Eingabe | In C-Dur |
 | --- | --- |
 | `T` `S` `D` | Tonika C, Subdominante F, Dominante G (Dur) |
 | `t` `s` `d` | c-Moll, f-Moll, g-Moll |
 | `DD` / `SS` | Doppeldominante (D-Dur) / Doppelsubdominante (B♭-Dur) |
-| `Tp` `Sp` `Dp` | Mollparallelen: a-Moll, d-Moll, e-Moll |
+| `Tp` `Sp` `Dp` | Parallelklänge in Moll (Mollparallelen): a-Moll, d-Moll, e-Moll |
 | `TP` | A-Dur |
 | `Tg` `Dg` | Gegenklänge: e-Moll, h-Moll |
 | `N` / `n` | Einen Halbton höher: Des-Dur (D♭) / des-Moll |

@@ -127,7 +127,7 @@ Jedes Systemtag steht am Zeilenanfang. Systeme werden nie geschlossen: Schreibe 
 - Harmonische Funktionen (optional, für funktionale Harmonik) schreibst du ohne Klammern, nie in Klammern:
     T S D      Tonika, Subdominante, Dominante in Dur (in C: C, F, G)
     t s d      Tonika, Subdominante, Dominante in Moll
-    Tp Sp Dp   Mollparallelen (in C: Am, Dm, Em)
+    Tp Sp Dp   Parallelklänge in Moll (in C: Am, Dm, Em)
     DD         Doppeldominante (in C: D-Dur); SS = Bb-Dur in C
     D'         Dominantseptakkord (G7);  T" großer Septakkord (Cmaj7);  Dvv verminderter Septakkord;  T~ sus4
   Eine Zahl VOR der Funktion ist der oberste Ton: 5T = C-Akkord mit G oben. Eine Zahl DAHINTER ist der Bass:

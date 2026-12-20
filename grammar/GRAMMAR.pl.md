@@ -112,7 +112,7 @@ Ta sama cyfra oznacza tę samą wysokość wszędzie: w melodii, jako górny dź
 
 ### Litery: nazwy dźwięków
 
-Edytor może pokazać tę samą muzykę z nazwami dźwięków zamiast cyfr i tak też można ją edytować (widok **cde**). Litery to `c d e f g a h`; `h` to B, a `hb` to B♭, jak w Niemczech i w dużej części Europy. Litery bez znaku stosują się do znaków przykluczowych: w A-dur `a h c d e f g` to A B C♯ D E F♯ G♯. Kasownik zapisz jako `♮`, a krzyżyk i bemol niezależne od znaków przykluczowych jako `#` i `b`. Znaki oktawy `9`/`8` i wszystkie znaki rytmiczne działają tak samo jak przy cyfrach.
+Edytor może pokazać tę samą muzykę z nazwami dźwięków zamiast cyfr i tak też można ją edytować (widok **cde**). Małe litery wpisuje się według zapisu niemieckiego, `c d e f g a h`: `h` to międzynarodowe B, a `hb` to B♭. Symbole akordów pisane wielką literą pozostają międzynarodowe: `[B]` to H-dur, a `[Bb]` to B-dur. Litery bez znaku stosują się do znaków przykluczowych: w A-dur `a h c d e f g` to A B C♯ D E F♯ G♯. Kasownik zapisz jako `♮`, a krzyżyk i bemol niezależne od znaków przykluczowych jako `#` i `b`. Znaki oktawy `9`/`8` i wszystkie znaki rytmiczne działają tak samo jak przy cyfrach.
 
 W pliku TonalScript muzyka jest zapisana cyframi. Edytor przelicza jeden widok na drugi, a przełączanie nigdy nie zmienia muzyki. Na ekranie wybierz to, co łatwiej ci się czyta, ale pliki i odpowiedzi AI zapisuj cyframi: plik tekstowy zapisany literami nie zagra (samo `d` zostałoby nawet odczytane jako akord d). Wyjątkiem są progi zapisane w tabulaturze literami, na przykład `{-dcaba}`: w pliku czyta się je tak samo.
 
@@ -159,16 +159,16 @@ Wielka litera po `[` to brzmiący symbol akordu: `[C] [Dm7] [G7] [Cmaj7] [F#m] [
 
 ### Funkcje harmoniczne
 
-Funkcja nazywa akord według jego roli w tonacji. Wielka litera oznacza akord durowy, a mała molowy.
+Funkcja nazywa akord według jego roli w tonacji. Wielka litera oznacza akord durowy, a mała molowy. Litery pochodzą z niemieckiej teorii funkcji.
 
 | Zapis | W C-dur |
 | --- | --- |
 | `T` `S` `D` | Tonika C, subdominanta F, dominanta G (durowe) |
 | `t` `s` `d` | c-moll, f-moll, g-moll |
 | `DD` / `SS` | Dominanta dominanty (D-dur) / subdominanta subdominanty (B♭-dur) |
-| `Tp` `Sp` `Dp` | Molowe akordy paralelne (z tonacji równoległej): a-moll, d-moll, e-moll |
+| `Tp` `Sp` `Dp` | Molowe akordy paralelne (*Parallelklang*, z tonacji równoległej): a-moll, d-moll, e-moll |
 | `TP` | A-dur |
-| `Tg` `Dg` | Kontrparalele: e-moll, h-moll (Bm) |
+| `Tg` `Dg` | Kontrparalele (*Gegenklang*): e-moll, h-moll (Bm) |
 | `N` / `n` | Półton wyżej: D♭-dur / d♭-moll |
 | `Dv` | Akord zmniejszony: B D F |
 | `Dvv` | Akord septymowy zmniejszony: B D F A♭. `DV` to ten sam akord. |

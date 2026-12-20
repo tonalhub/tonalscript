@@ -135,8 +135,9 @@ The same number means the same pitch wherever it appears: in a melody, as the to
 
 ### Letters: note names
 
-The editor can show and edit the same music with note names instead of numbers (**cde** view). Letters are
-`c d e f g a h`; `h` is B and `hb` is B♭, as in German and much of Europe. Bare letters follow the key signature:
+The editor can show and edit the same music with note names instead of numbers (**cde** view). Type
+lowercase letters the German way, `c d e f g a h`: `h` is B and `hb` is B♭. Uppercase chord names stay international:
+`[B]` is B major and `[Bb]` is B♭ major. Bare letters follow the key signature:
 in A major, `a h c d e f g` is A B C♯ D E F♯ G♯. Write `♮` for a natural, `#` and `b` for an absolute sharp or
 flat. Octave marks `9`/`8` and every rhythm mark work as with numbers.
 
@@ -188,16 +189,17 @@ not `[C6]`. Common spellings such as `CM7`, `C^7`, `Cmin7`, `Cø7` and `C°7` ar
 
 ### Harmonic functions
 
-A function names a chord by its role in the key. Uppercase is major, lowercase minor.
+A function names a chord by its role in the key. Uppercase is major, lowercase minor. The
+letters follow German function theory.
 
 | Write | In C major |
 | --- | --- |
 | `T` `S` `D` | Tonic C, subdominant F, dominant G (major) |
 | `t` `s` `d` | C minor, F minor, G minor |
 | `DD` / `SS` | Dominant of the dominant (D major) / subdominant of the subdominant (B♭ major) |
-| `Tp` `Sp` `Dp` | Relative minor chords: A minor, D minor, E minor |
+| `Tp` `Sp` `Dp` | Relative chords (*Parallelklang*), minor: A minor, D minor, E minor |
 | `TP` | A major |
-| `Tg` `Dg` | Counter-relative chords: E minor, B minor |
+| `Tg` `Dg` | Counter-relative chords (*Gegenklang*): E minor, B minor |
 | `N` / `n` | A semitone up: D♭ major / D♭ minor |
 | `Dv` | Diminished: B D F |
 | `Dvv` | Diminished seventh: B D F A♭. `DV` is the same chord. |

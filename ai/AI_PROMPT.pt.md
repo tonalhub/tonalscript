@@ -126,7 +126,7 @@ Cada tag de pauta começa uma linha. As pautas nunca são fechadas: nunca escrev
 - As funções harmônicas (opcionais, para harmonia funcional) são escritas sozinhas, nunca entre colchetes:
     T S D      tônica, subdominante, dominante maiores (em C: C, F, G)
     t s d      tônica, subdominante, dominante menores
-    Tp Sp Dp   acordes relativos menores (em C: Am, Dm, Em)
+    Tp Sp Dp   acordes relativos (Parallelklang) menores (em C: Am, Dm, Em)
     DD         dominante da dominante (em C: D maior); SS = Bb maior em C
     D'         sétima da dominante (G7);  T" sétima maior (Cmaj7);  Dvv sétima diminuta;  T~ sus4
   Um número ANTES da função é a nota superior: 5T = acorde de C com G em cima. Um número DEPOIS é o baixo:

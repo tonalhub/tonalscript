@@ -133,7 +133,7 @@ ou </d>.
   crochets :
     T S D      tonique, sous-dominante, dominante majeures (en C : C, F, G)
     t s d      tonique, sous-dominante, dominante mineures
-    Tp Sp Dp   accords relatifs mineurs (en C : Am, Dm, Em)
+    Tp Sp Dp   accords relatifs (Parallelklang) mineurs (en C : Am, Dm, Em)
     DD         dominante de la dominante (en C : ré majeur, D) ; SS = si bémol majeur (Bb) en C
     D'         septième de dominante (G7) ;  T" septième majeure (Cmaj7) ;  Dvv septième diminuée ;  T~ sus4
   Un chiffre AVANT la fonction est la note supérieure : 5T = accord de C avec G en haut. Un chiffre APRÈS est

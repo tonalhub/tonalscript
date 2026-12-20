@@ -127,7 +127,7 @@ Cada etiqueta de pentagrama empieza una línea. Los pentagramas nunca se cierran
 - Las funciones armónicas (opcionales, para armonía funcional) se escriben solas, nunca entre corchetes:
     T S D      tónica, subdominante, dominante mayores (en C: C, F, G)
     t s d      tónica, subdominante, dominante menores
-    Tp Sp Dp   acordes relativos menores (en C: Am, Dm, Em)
+    Tp Sp Dp   acordes relativos (Parallelklang) menores (en C: Am, Dm, Em)
     DD         dominante de la dominante (en C: D mayor); SS = Bb mayor en C
     D'         séptima de dominante (G7);  T" séptima mayor (Cmaj7);  Dvv séptima disminuida;  T~ sus4
   Un número ANTES de la función es la nota superior: 5T = acorde de C con G arriba. Un número DESPUÉS es el bajo:
