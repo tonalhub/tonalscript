@@ -29,7 +29,7 @@ To play TonalScript chords live, try [TonalPad](https://github.com/tonalhub/tona
 
 Auf Deutsch · [Vollständige Grammatik](grammar/GRAMMAR.de.md) · [Vollständiger KI-Prompt](ai/AI_PROMPT.de.md)
 
-한국어로 읽기 · [문법 전문](grammar/GRAMMAR.ko.md) · [AI 프롬포트 전문](ai/AI_PROMPT.ko.md)
+한국어로 읽기 · [문법 전문](grammar/GRAMMAR.ko.md) · [AI 프롬프트 전문](ai/AI_PROMPT.ko.md)
 
 ## Licenses
 
