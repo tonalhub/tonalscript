@@ -5,7 +5,7 @@ Level 2 · Mixed · Unit H5
 
 A pentatonic melody over T, S and D. The left hand walks root–fifth–octave–fifth in quarter notes under half-note chords.
 
-Source: Scottish traditional, words Robert Burns (1788). Public domain. Typed from memory of the common version and not yet proofread against a printed edition.
+Source: Melody as in The Riverside Song Book, ed. W. M. Lawrence and O. Blackman (Boston: Houghton, Mifflin, 1893), p. 64 ("Scotch Air", set there to other words), read from the Wikisource transcription; transposed from F to G. Checked against the page scan. Editorial: the fit of Burns's verse 1 and chorus to the notes, and the chords and accompaniment The printed source is in the public domain..
 
 Chords: G, D, C, D7 (functions T, D, S, D').
 
@@ -18,7 +18,7 @@ Chords: G, D, C, D7 (functions T, D, S, D').
 <lh> 0 |
 
 <m1>
-<s> 1' 1_ 1 3 | 2' 1_ 2 3 | 1' 1_ 3 5 | 6-- 6 |
+<s> 1' 1_ 1 3 | 2' 1_ 2 3 | 1' 1_ 3 5 | 6-- 19 |
 <ly> auld ac- quain- tance | be for- got, and | ne- ver brought to | mind? Should |
 <ch> [G] | [D] | [G] | [C] |
 <rh> [5813]- [5813]- | [58782]- [58782]- | [5813]- [5813]- | [48681]- [48681]- |

@@ -5,7 +5,7 @@ Level 2 · Mixed · Unit H7
 
 A pentatonic melody (1 2 3 5 6) harmonised with T, Tp and S only: the plagal close S–T suits a melody without a leading tone. The harmonisation is an editorial suggestion.
 
-Source: Korean traditional. Public domain. Typed from memory of the common version and not yet proofread against a printed edition.
+Source: Common version (본조 아리랑, the form sung since the 1926 film Arirang), typed from the common version. No public-domain print of this form could be read, so it is not proofread against a printed edition. The 1896 Hulbert transcription in The Korean Repository is an older, different Arirang.
 
 Chords: G, Em, C (functions T, Tp, S).
 
