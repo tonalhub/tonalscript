@@ -4,7 +4,7 @@
 
 TonalScript zapisuje muzykę zwykłym tekstem: melodię, rytm, harmonię, słowa piosenki, rozpiski akordów, tabulaturę gitarową i perkusję. Plik TonalScript przeczytasz w każdym edytorze tekstu. Możesz go napisać ręcznie albo poprosić o to asystenta AI, a [edytor TonalScript](https://app.tonalscript.com/?lang=pl) pokaże go jako nuty i odtworzy.
 
-To aktualna gramatyka, zgodna z TonalScript 0.23.12 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
+To aktualna gramatyka, zgodna z TonalScript 0.25.0 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
 
 ```tonalscript
 # Morning Light

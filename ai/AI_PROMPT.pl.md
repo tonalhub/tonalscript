@@ -6,7 +6,7 @@ Skopiuj tekst z ramki do ChatGPT, Claude, Gemini, Llama, Mistral lub innego asys
 
 Polecenie jest napisane zarówno dla małych, jak i dużych modeli: każda reguła pojawia się raz, prostymi słowami, ze sprawdzonym przykładem, a na końcu jest lista kontrolna, którą asystent przechodzi przed odpowiedzią. Asystenci nadal popełniają błędy. Edytor zgłasza linie, których nie potrafi odczytać; zanim użyjesz wyniku, sprawdź nuty i posłuchaj ich.
 
-To polecenie jest przeznaczone dla TonalScript 0.23.12.
+To polecenie jest przeznaczone dla TonalScript 0.25.0.
 
 ~~~text
 Piszesz muzykę w TonalScript, języku muzycznym opartym na zwykłym tekście. Stosuj dokładnie każdą z poniższych

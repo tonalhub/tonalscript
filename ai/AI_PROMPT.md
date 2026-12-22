@@ -9,7 +9,7 @@ The prompt is written for small models as well as large ones: every rule is stat
 checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
 mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
 
-This prompt targets TonalScript 0.23.12.
+This prompt targets TonalScript 0.25.0.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent

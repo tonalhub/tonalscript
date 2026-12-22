@@ -6,7 +6,7 @@ Kopiere den Text aus dem Kasten in ChatGPT, Claude, Gemini, Llama, Mistral oder 
 
 Der Prompt ist für kleine Modelle ebenso geschrieben wie für große: Jede Regel steht einmal da, in einfachen Worten und mit einem geprüften Beispiel, und am Ende steht eine Checkliste, die der Assistent vor der Antwort durchgeht. Assistenten machen trotzdem Fehler. Der Editor meldet Zeilen, die er nicht lesen kann. Prüfe die Noten und höre sie dir an, bevor du sie verwendest.
 
-Dieser Prompt gilt für TonalScript 0.23.12.
+Dieser Prompt gilt für TonalScript 0.25.0.
 
 ~~~text
 Du schreibst Musik in TonalScript, einer Musiksprache aus reinem Text. Befolge jede Regel unten genau.

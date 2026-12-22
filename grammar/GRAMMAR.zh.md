@@ -4,7 +4,7 @@
 
 TonalScript 用纯文本写音乐：旋律、节奏、和声、歌词、和弦谱、吉他六线谱和鼓谱。TonalScript 文件可以用任何文本编辑器阅读，可以自己手写，也可以让 AI 助手来写。在 [TonalScript 编辑器](https://app.tonalscript.com/?lang=zh)中打开，就能看到乐谱、听到声音。
 
-本文是 TonalScript 0.23.12（2026 年 12 月）的现行语法，也是唯一有效的语法：这里没有说明的写法都不是 TonalScript。`tonalscript` 代码块中的每个完整示例都经过 TonalScript 引擎检查。
+本文是 TonalScript 0.25.0（2026 年 12 月）的现行语法，也是唯一有效的语法：这里没有说明的写法都不是 TonalScript。`tonalscript` 代码块中的每个完整示例都经过 TonalScript 引擎检查。
 
 ```tonalscript
 # Morning Light

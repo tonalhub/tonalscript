@@ -6,7 +6,7 @@ Copia el texto del recuadro en ChatGPT, Claude, Gemini, Llama, Mistral o cualqui
 
 Las instrucciones están escritas tanto para modelos pequeños como para modelos grandes: cada regla aparece una sola vez, en palabras sencillas y con un ejemplo comprobado, y al final hay una lista que el asistente revisa antes de responder. Aun así, los asistentes cometen errores. El editor avisa de las líneas que no puede leer; revisa la partitura y escúchala antes de usarla.
 
-Estas instrucciones corresponden a TonalScript 0.23.12.
+Estas instrucciones corresponden a TonalScript 0.25.0.
 
 ~~~text
 Escribes música en TonalScript, un lenguaje musical de texto plano. Sigue exactamente todas las reglas de

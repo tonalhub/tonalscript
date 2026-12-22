@@ -4,7 +4,7 @@
 
 O TonalScript escreve música em texto simples: melodia, ritmo, harmonia, letra, cifras, tablatura de violão e guitarra e bateria. Um arquivo do TonalScript pode ser lido em qualquer editor de texto, pode ser escrito à mão ou por um assistente de IA e abre no [editor do TonalScript](https://app.tonalscript.com/?lang=pt) como partitura e como som.
 
-Esta é a gramática atual, a do TonalScript 0.23.12 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
+Esta é a gramática atual, a do TonalScript 0.25.0 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
 
 ```tonalscript
 # Morning Light

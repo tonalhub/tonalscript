@@ -4,7 +4,7 @@
 
 TonalScript müziği düz metinle yazar: melodi, ritim, armoni, şarkı sözleri, akor şeması, gitar tablatürü ve davul. TonalScript dosyası her metin düzenleyicisinde okunur, elle ya da bir yapay zekâ asistanıyla yazılır ve [TonalScript düzenleyicisinde](https://app.tonalscript.com/?lang=tr) nota ve ses olarak açılır.
 
-Bu belge, TonalScript 0.23.12 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
+Bu belge, TonalScript 0.25.0 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
 
 ```tonalscript
 # Morning Light

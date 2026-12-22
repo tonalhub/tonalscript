@@ -4,7 +4,7 @@
 
 TonalScriptは、音楽をプレーンテキストで書くための言語です。旋律、リズム、和声、歌詞、コード譜、ギターのタブ譜、ドラムを書くことができます。TonalScriptのファイルはどのテキストエディターでも読めます。手で書いても、AIアシスタントに書かせてもかまいません。[TonalScriptエディター](https://app.tonalscript.com/?lang=ja)で開くと、楽譜として表示され、音も出ます。
 
-この文書は、TonalScript 0.23.12（2026年12月）時点の現行の文法です。有効な文法はこれだけで、ここに説明のない書き方はTonalScriptではありません。`tonalscript`ブロックの完全な例は、すべてTonalScriptエンジンで確認済みです。
+この文書は、TonalScript 0.25.0（2026年12月）時点の現行の文法です。有効な文法はこれだけで、ここに説明のない書き方はTonalScriptではありません。`tonalscript`ブロックの完全な例は、すべてTonalScriptエンジンで確認済みです。
 
 ```tonalscript
 # Morning Light

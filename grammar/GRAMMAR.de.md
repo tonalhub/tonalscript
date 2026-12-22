@@ -4,7 +4,7 @@
 
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen und von Hand oder mit einem KI-Assistenten schreiben. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) öffnet sie als Noten und als Klang.
 
-Dies ist die aktuelle Grammatik, Stand TonalScript 0.23.12 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
+Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.0 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
 
 ```tonalscript
 # Morning Light

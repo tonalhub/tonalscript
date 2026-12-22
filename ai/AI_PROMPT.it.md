@@ -6,7 +6,7 @@ Copia il testo del riquadro in ChatGPT, Claude, Gemini, Llama, Mistral o in un a
 
 Il prompt è scritto per i modelli piccoli come per quelli grandi: ogni regola compare una sola volta, in parole semplici, con un esempio verificato, e alla fine c’è una lista di controllo che l’assistente segue prima di rispondere. Gli assistenti sbagliano comunque. L’editor segnala le righe che non riesce a leggere; controlla la partitura e ascoltala prima di usarla.
 
-Questo prompt si riferisce a TonalScript 0.23.12.
+Questo prompt si riferisce a TonalScript 0.25.0.
 
 ~~~text
 Scrivi musica in TonalScript, un linguaggio musicale in testo semplice. Segui esattamente tutte le regole

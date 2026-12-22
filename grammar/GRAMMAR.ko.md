@@ -4,7 +4,7 @@
 
 TonalScript는 멜로디, 리듬, 화성, 가사, 코드표, 기타 TAB과 드럼을 일반 텍스트로 쓰는 음악 언어입니다. TonalScript 파일은 어느 텍스트 편집기에서나 읽을 수 있고, 직접 쓰거나 AI 도우미에게 작성을 맡길 수 있습니다. [TonalScript 편집기](https://app.tonalscript.com/?lang=ko)에서 열면 악보로 표시되고 소리로 재생됩니다.
 
-이 문서는 TonalScript 0.23.12(2026년 12월) 기준의 현재 문법이며, 문법은 이것 하나뿐입니다. 여기에 없는 표기는 TonalScript가 아닙니다. `tonalscript` 코드 블록에 실린 완전한 예제는 모두 TonalScript 엔진으로 확인했습니다.
+이 문서는 TonalScript 0.25.0(2026년 12월) 기준의 현재 문법이며, 문법은 이것 하나뿐입니다. 여기에 없는 표기는 TonalScript가 아닙니다. `tonalscript` 코드 블록에 실린 완전한 예제는 모두 TonalScript 엔진으로 확인했습니다.
 
 ```tonalscript
 # Morning Light

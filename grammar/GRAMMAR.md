@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This is the current grammar, as of TonalScript 0.23.12 (December 2026), and the only one: a form that is not
+This is the current grammar, as of TonalScript 0.25.0 (December 2026), and the only one: a form that is not
 described here is not TonalScript. Every complete example in a `tonalscript` block was checked with the
 TonalScript engine.
 

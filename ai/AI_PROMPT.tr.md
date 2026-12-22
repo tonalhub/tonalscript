@@ -6,7 +6,7 @@ Kutudaki metni ChatGPT, Claude, Gemini, Llama, Mistral veya başka bir asistana 
 
 İstem, büyük modeller kadar küçük modeller için de yazılmıştır: Her kural bir kez, yalın sözcüklerle ve denetlenmiş bir örnekle verilir. Sonunda, asistanın yanıt vermeden önce uyguladığı bir denetim listesi vardır. Asistanlar yine de hata yapar. Düzenleyici okuyamadığı satırları bildirir; kullanmadan önce partisyonu denetleyin ve dinleyin.
 
-Bu istem TonalScript 0.23.12 içindir.
+Bu istem TonalScript 0.25.0 içindir.
 
 ~~~text
 Müziği, düz metinle yazılan bir müzik dili olan TonalScript ile yazıyorsunuz. Aşağıdaki her kurala tam olarak
