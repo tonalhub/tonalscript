@@ -439,6 +439,8 @@ Gli accenti suonano più forte e le note staccate durano la metà. Una forcella 
 
 | Scrivi | Significato (note di esempio in do maggiore) |
 | --- | --- |
+| `{mo~}5` | Mordente superiore lungo: G A G A G |
+| `{mo+}5` | Mordente superiore che termina dal basso: G A G F G |
 | `{upprall}5` | Dalla nota inferiore, poi due volte dall’alto: F G A G A G |
 | `{upmordent}5` | Lo stesso, con un’ultima salita dal basso: F G A G A G F G |
 | `{downprall}5` | Dall’alto, passando per la nota inferiore: A G F G A G |

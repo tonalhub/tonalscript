@@ -510,6 +510,8 @@ fit inside the written note.
 
 | Write | Meaning (example notes in C) |
 | --- | --- |
+| `{mo~}5` | A longer upper mordent: G A G A G |
+| `{mo+}5` | An upper mordent that ends from below: G A G F G |
 | `{upprall}5` | From the lower neighbour, then twice from above: F G A G A G |
 | `{upmordent}5` | The same with one more rise from below: F G A G A G F G |
 | `{downprall}5` | From above, through the lower neighbour: A G F G A G |

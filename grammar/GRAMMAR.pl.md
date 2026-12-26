@@ -439,6 +439,8 @@ Akcenty brzmią głośniej, a nuty staccato trwają o połowę krócej. Widełki
 
 | Zapis | Znaczenie (przykładowe dźwięki w C-dur) |
 | --- | --- |
+| `{mo~}5` | Długi mordent górny: G A G A G |
+| `{mo+}5` | Mordent górny zakończony od dołu: G A G F G |
 | `{upprall}5` | Od dolnej sekundy, potem dwa razy od góry: F G A G A G |
 | `{upmordent}5` | Tak samo, z jeszcze jednym wejściem od dołu na końcu: F G A G A G F G |
 | `{downprall}5` | Od góry, przez dolną sekundę: A G F G A G |

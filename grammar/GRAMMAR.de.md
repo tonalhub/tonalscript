@@ -439,6 +439,8 @@ Akzente klingen lauter, Staccato-Noten halb so lang. Eine Gabel endet auch vor d
 
 | Eingabe | Bedeutung (Beispieltöne in C-Dur) |
 | --- | --- |
+| `{mo~}5` | Langer Pralltriller: G A G A G |
+| `{mo+}5` | Pralltriller, der von unten endet: G A G F G |
 | `{upprall}5` | Von der unteren Nebennote aus, dann zweimal von oben: F G A G A G |
 | `{upmordent}5` | Ebenso, mit einem weiteren Anstieg von unten am Ende: F G A G A G F G |
 | `{downprall}5` | Von oben, über die untere Nebennote: A G F G A G |

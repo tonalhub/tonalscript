@@ -439,6 +439,8 @@ Les accents se jouent plus fort et les notes staccato durent moitié moins. Un s
 
 | Écrivez | Signification (notes d’exemple en do majeur) |
 | --- | --- |
+| `{mo~}5` | Mordant supérieur long : G A G A G |
+| `{mo+}5` | Mordant supérieur qui se termine par le bas : G A G F G |
 | `{upprall}5` | Depuis la note inférieure, puis deux fois depuis le haut : F G A G A G |
 | `{upmordent}5` | De même, avec une dernière montée depuis le bas : F G A G A G F G |
 | `{downprall}5` | Depuis le haut, en passant par la note inférieure : A G F G A G |

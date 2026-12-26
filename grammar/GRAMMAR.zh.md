@@ -440,6 +440,8 @@ shine on | ev- er bright and | </ly:1>
 
 | 写法 | 含义（音名以 C 大调为例） |
 | --- | --- |
+| `{mo~}5` | 长的上波音：G A G A G |
+| `{mo+}5` | 从下方邻音结束的上波音：G A G F G |
 | `{upprall}5` | 从下方邻音开始，再从上方邻音进入两次：F G A G A G |
 | `{upmordent}5` | 同上，结尾再从下方邻音进入一次：F G A G A G F G |
 | `{downprall}5` | 从上方邻音开始，经过下方邻音：A G F G A G |

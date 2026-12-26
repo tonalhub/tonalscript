@@ -440,6 +440,8 @@ shine on | ev- er bright and | </ly:1>
 
 | 書き方 | 意味（音名はハ長調の例） |
 | --- | --- |
+| `{mo~}5` | 長い上方モルデント: G A G A G |
+| `{mo+}5` | 下の音を通って終わる上方モルデント: G A G F G |
 | `{upprall}5` | 下の音から始め、上の音を2回通ります: F G A G A G |
 | `{upmordent}5` | 同じ形の最後に、下の音をもう1回加えます: F G A G A G F G |
 | `{downprall}5` | 上の音から始め、下の音を通ります: A G F G A G |

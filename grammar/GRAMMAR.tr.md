@@ -439,6 +439,8 @@ Aksanlı notalar daha güçlü, staccato notalar yarı uzunlukta çalınır. Ça
 
 | Yazım | Anlamı (örnek sesler Do majörde) |
 | --- | --- |
+| `{mo~}5` | Uzun üst mordan: G A G A G |
+| `{mo+}5` | Aşağıdan biten üst mordan: G A G F G |
 | `{upprall}5` | Alt komşu sesten başlar, sonra iki kez yukarıdan gelir: F G A G A G |
 | `{upmordent}5` | Aynısı, sonunda aşağıdan bir çıkış daha: F G A G A G F G |
 | `{downprall}5` | Yukarıdan başlar, alt komşu sesten geçer: A G F G A G |

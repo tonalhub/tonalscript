@@ -439,6 +439,8 @@ Las notas acentuadas suenan más fuerte y las notas en staccato duran la mitad. 
 
 | Escribe | Significado (notas de ejemplo en do mayor) |
 | --- | --- |
+| `{mo~}5` | Mordente superior largo: G A G A G |
+| `{mo+}5` | Mordente superior que termina desde abajo: G A G F G |
 | `{upprall}5` | Desde la nota inferior y luego dos veces desde arriba: F G A G A G |
 | `{upmordent}5` | Igual, con una subida más desde abajo al final: F G A G A G F G |
 | `{downprall}5` | Desde arriba, pasando por la nota inferior: A G F G A G |
