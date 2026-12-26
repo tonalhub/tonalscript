@@ -4,7 +4,7 @@
 
 TonalScript müziği düz metinle yazar: melodi, ritim, armoni, şarkı sözleri, akor şeması, gitar tablatürü ve davul. TonalScript dosyası her metin düzenleyicisinde okunur, elle ya da bir yapay zekâ asistanıyla yazılır ve [TonalScript düzenleyicisinde](https://app.tonalscript.com/?lang=tr) nota ve ses olarak açılır.
 
-Bu belge, TonalScript 0.25.0 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
+Bu belge, TonalScript 0.25.16 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ TonalScript dosyaları sayılarla saklanır. Düzenleyici iki görünüm arasın
 | `1-` `1--` `1---` | Her `-` bir dörtlük ekler: ikilik, noktalı ikilik, birlik. |
 | `1_ 1_~` | Uzatma bağı: `~`, aynı sesi yineleyen ikinci notaya yazılır. |
 | `(1_2_3_)` | Üçleme: iki nota süresinde üç eşit nota. |
+| `(!1_2_3_)` | Aynı üçleme, köşeli ayraç ve rakam olmadan basılır. `!` bütün düzensiz bölünmelerde kullanılabilir. |
 | `0` `0_` `0-` | Suslar aynı işaretleri alır. |
 | `\|` | Ölçü çizgisi. `\|\|` çift çizgidir. |
 
@@ -241,7 +242,7 @@ Armoni ilk üst ses kadar sürer; üst ses yoksa ilk bas sesi kadar, o da yoksa 
 | `<g>` | TAB’lı gitar portesi |
 | `<d>` / `<r>` | Davul seti / tek çizgili vurmalı portesi |
 
-Harften sonraki sayı aynı türden başka bir porteyi gösterir (`<s2>`, `<rh2>`). Nokta, aynı porteye bağımsız bir ses (parti) ekler: `<s.2>`, `<rh.2>`. Ayrı bir satıra yazılan çalgı etiketleri tınıyı seçer: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` ve başkaları.
+Harften sonraki sayı aynı türden başka bir porteyi gösterir (`<s2>`, `<rh2>`). Nokta, aynı porteye bağımsız bir ses (parti) ekler: `<s.2>`, `<rh.2>`. Ayrı bir satıra yazılan çalgı etiketleri tınıyı seçer: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` ve başkaları. `<g>` portesinde çalgı; adı, anahtarı, TAB akordunu ve TAB biçimini de belirler: `<g> <lute>` Fransız harflerini, `<g> <theorbo>` İtalyan rakamlarını gösterir; `<g> <cello>` gibi bir ezgi çalgısında TAB yoktur.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Legato bağı, iki veya daha çok notayı tek yıldızlar arasına alır. Öteki
 | `3 {cs}4` | 3’ten sonra sezür (caesura), aynı biçimde yazılır |
 | `{ap}[531]` | Arpejlenen akor |
 | `{2}1` `{32}1` | Notadan önce çarpma notaları |
+| `*{2}3*` | Çarpma notasından ana notaya bağ; yıldızlar yalnızca bu iki notayı içine alır |
 | `{tr}3` | Dizideki üst komşu sesle tril; `{tr#}` / `{trb}` bu sesi değiştirir |
 | `{mo}` / `{mo/}` | Üst / alt mordan |
 | `{tm}` `{tm/}` `{tm//}` | Otuz ikilik, sekizlik, onaltılık tremolo |
@@ -431,6 +433,30 @@ Aksanlı notalar daha güçlü, staccato notalar yarı uzunlukta çalınır. Ça
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Klavye için diğer işaretler.** Bu işaretler basılı klavye notalarından gelir. Süslemeler tonun seslerini kullanır ve yazılan notanın süresine sığar.
+
+| Yazım | Anlamı (örnek sesler Do majörde) |
+| --- | --- |
+| `{upprall}5` | Alt komşu sesten başlar, sonra iki kez yukarıdan gelir: F G A G A G |
+| `{upmordent}5` | Aynısı, sonunda aşağıdan bir çıkış daha: F G A G A G F G |
+| `{downprall}5` | Yukarıdan başlar, alt komşu sesten geçer: A G F G A G |
+| `{downmordent}5` | Aynısı, sonunda aşağıdan bir çıkış daha: A G F G A G F G |
+| `{prallmordent}5` | İki kez yukarıdan, sonra bir kez aşağıdan: A G A G F G |
+| `{downprall+}5` | Alt komşu sesi yarım ses tizleştirilmiş `{downprall}`: A G F♯ G A G |
+| `{prallmordent+}5` | İki komşu sesi de yarım ses tizleştirilmiş `{prallmordent}`: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Alt mordan, ardından gecikmeli grupetto |
+| `5 {lateturn+}5~` | Uzatma bağıyla bağlı notada grupetto: nota sürenin ilk üçte birinde tutulur, sonra iki komşu ses de yarım ses tizleştirilerek grupetto çalınır |
+| `{ap+}[531]` | İki el boyunca en pes sesten en tiz sese tek bir arpej; her iki elin akoruna da yazılır |
+| `{lowerstaff}58` | `<rh>` içinde: notayı sol el portesine basar. Notayı yine sağ el çalar. |
+| `:\|{fe}` | Klavye partisinde tekrar çizgisinin üstüne ve altına puandorg basar. Yalnızca basılır; hiçbir nota uzamaz. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Aralıklar.** Son notadan sonra konan kapanış işareti `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` veya `{fe}` işaretini, oraya kadarki bütün notaları kapsayan bir aralığa dönüştürür: `{st}1 2 3 4{/st}`. Kendi kapanışı olmayan ön işaret yine tek notayı işaretler. Aralıklar ölçü çizgisini aşabilir ve üst üste gelebilir: `{st}{ac}1 2{/ac} 3{/st}`. Nüansların aralık biçimi yoktur, çünkü bir nüans bir sonrakine kadar sürer.

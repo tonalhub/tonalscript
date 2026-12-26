@@ -4,7 +4,7 @@
 
 O TonalScript escreve música em texto simples: melodia, ritmo, harmonia, letra, cifras, tablatura de violão e guitarra e bateria. Um arquivo do TonalScript pode ser lido em qualquer editor de texto, pode ser escrito à mão ou por um assistente de IA e abre no [editor do TonalScript](https://app.tonalscript.com/?lang=pt) como partitura e como som.
 
-Esta é a gramática atual, a do TonalScript 0.25.0 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
+Esta é a gramática atual, a do TonalScript 0.25.16 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Uma nota sem marca é uma semínima. As marcas vêm depois da altura.
 | `1-` `1--` `1---` | Cada `-` soma uma semínima: mínima, mínima pontuada, semibreve. |
 | `1_ 1_~` | Ligadura de prolongamento: `~` fica na segunda nota, que repete a mesma altura. |
 | `(1_2_3_)` | Tercina: três notas iguais no tempo de duas. |
+| `(!1_2_3_)` | A mesma tercina, impressa sem colchete nem número. `!` vale para todas as quiálteras. |
 | `0` `0_` `0-` | As pausas recebem as mesmas marcas. |
 | `\|` | Barra de compasso. `\|\|` é uma barra dupla. |
 
@@ -241,7 +242,7 @@ A harmonia dura o mesmo que a primeira nota superior; se ela não existir, o mes
 | `<g>` | Pauta de violão com tablatura |
 | `<d>` / `<r>` | Bateria / percussão em uma só linha |
 
-Um número depois da letra indica outra pauta do mesmo tipo (`<s2>`, `<rh2>`). Um ponto acrescenta uma camada (voz) independente na mesma pauta: `<s.2>`, `<rh.2>`. As tags de instrumento, sozinhas em uma linha, escolhem o som: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` e outras.
+Um número depois da letra indica outra pauta do mesmo tipo (`<s2>`, `<rh2>`). Um ponto acrescenta uma camada (voz) independente na mesma pauta: `<s.2>`, `<rh.2>`. As tags de instrumento, sozinhas em uma linha, escolhem o som: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` e outras. Em uma pauta `<g>`, o instrumento também define o nome, a clave, a afinação e o estilo da tablatura: `<g> <lute>` mostra letras francesas, `<g> <theorbo>` números italianos, e um instrumento melódico como `<g> <cello>` não tem tablatura.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Uma ligadura de expressão envolve duas ou mais notas entre asteriscos simples. 
 | `3 {cs}4` | Cesura depois do 3, escrita do mesmo modo |
 | `{ap}[531]` | Acorde arpejado |
 | `{2}1` `{32}1` | Apojaturas antes da nota |
+| `*{2}3*` | Ligadura da apojatura à nota principal; os asteriscos envolvem só esse par |
 | `{tr}3` | Trinado com a nota superior da escala; `{tr#}` / `{trb}` a alteram |
 | `{mo}` / `{mo/}` | Mordente superior / inferior |
 | `{tm}` `{tm/}` `{tm//}` | Trêmolo em fusas, colcheias, semicolcheias |
@@ -431,6 +433,30 @@ Notas acentuadas soam mais fortes e notas em staccato duram a metade. Um sinal d
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Mais sinais para teclado.** Estes sinais vêm de edições impressas para teclado. Os ornamentos usam as notas da tonalidade e cabem dentro da nota escrita.
+
+| Escreva | Significado (notas de exemplo em dó maior) |
+| --- | --- |
+| `{upprall}5` | A partir da nota inferior e depois duas vezes de cima: F G A G A G |
+| `{upmordent}5` | O mesmo, com mais uma subida a partir de baixo no fim: F G A G A G F G |
+| `{downprall}5` | De cima, passando pela nota inferior: A G F G A G |
+| `{downmordent}5` | O mesmo, com mais uma subida a partir de baixo no fim: A G F G A G F G |
+| `{prallmordent}5` | Duas vezes de cima e depois uma de baixo: A G A G F G |
+| `{downprall+}5` | `{downprall}` com a nota inferior um semitom acima: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` com as duas notas vizinhas um semitom acima: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Um mordente inferior e depois um grupeto retardado |
+| `5 {lateturn+}5~` | Grupeto em uma nota unida por ligadura de prolongamento: a nota é mantida durante o primeiro terço e depois vem o grupeto com as duas notas vizinhas um semitom acima |
+| `{ap+}[531]` | Um único arpejo da nota mais grave à mais aguda pelas duas mãos; escreva-o no acorde de cada mão |
+| `{lowerstaff}58` | Em `<rh>`: imprime a nota na pauta da mão esquerda. A mão direita continua a tocá-la. |
+| `:\|{fe}` | Fermata acima e abaixo da barra de repetição de uma parte de teclado. É apenas impressa; nenhuma nota fica mais longa. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Trechos inteiros.** Uma marca de fechamento depois da última nota faz `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` ou `{fe}` valer para todas as notas até o fechamento: `{st}1 2 3 4{/st}`. Um prefixo sem a sua própria marca de fechamento continua valendo para uma só nota. Esses trechos podem atravessar barras de compasso e se combinar: `{st}{ac}1 2{/ac} 3{/st}`. A dinâmica não tem essa forma, porque cada dinâmica vale até a próxima.

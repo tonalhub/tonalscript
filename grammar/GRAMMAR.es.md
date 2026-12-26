@@ -4,7 +4,7 @@
 
 TonalScript escribe música en texto plano: melodía, ritmo, armonía, letra, cifrado de acordes, tablatura de guitarra y batería. Un archivo de TonalScript se puede leer en cualquier editor de texto, lo puedes escribir a mano o pedírselo a un asistente de IA, y se abre en el [editor de TonalScript](https://app.tonalscript.com/?lang=es) como partitura y como sonido.
 
-Esta es la gramática actual, la de TonalScript 0.25.0 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
+Esta es la gramática actual, la de TonalScript 0.25.16 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Una nota sin marcas es una negra. Las marcas van después de la altura.
 | `1-` `1--` `1---` | Cada `-` añade una negra: blanca, blanca con puntillo, redonda. |
 | `1_ 1_~` | Ligadura de prolongación: `~` va en la segunda nota, que repite la misma altura. |
 | `(1_2_3_)` | Tresillo: tres notas iguales en el tiempo de dos. |
+| `(!1_2_3_)` | El mismo tresillo, impreso sin corchete ni número. `!` sirve para todos los grupos irregulares. |
 | `0` `0_` `0-` | Los silencios llevan las mismas marcas. |
 | `\|` | Barra de compás. `\|\|` es una doble barra. |
 
@@ -241,7 +242,7 @@ La armonía dura lo mismo que la primera nota superior; si no la hay, lo mismo q
 | `<g>` | Pentagrama de guitarra con tablatura |
 | `<d>` / `<r>` | Batería / percusión en una sola línea |
 
-Un número después de la letra nombra otro pentagrama del mismo tipo (`<s2>`, `<rh2>`). Un punto añade una capa (voz) independiente en el mismo pentagrama: `<s.2>`, `<rh.2>`. Las etiquetas de instrumento, solas en una línea, eligen el sonido: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` y otras.
+Un número después de la letra nombra otro pentagrama del mismo tipo (`<s2>`, `<rh2>`). Un punto añade una capa (voz) independiente en el mismo pentagrama: `<s.2>`, `<rh.2>`. Las etiquetas de instrumento, solas en una línea, eligen el sonido: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` y otras. En un pentagrama `<g>`, el instrumento fija también el nombre, la clave, la afinación y el estilo de la tablatura: `<g> <lute>` muestra letras francesas, `<g> <theorbo>` cifras italianas, y un instrumento melódico como `<g> <cello>` no lleva tablatura.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Una ligadura de expresión encierra dos o más notas entre asteriscos simples. T
 | `3 {cs}4` | Cesura después del 3, escrita de la misma manera |
 | `{ap}[531]` | Acorde arpegiado |
 | `{2}1` `{32}1` | Notas de adorno antes de la nota |
+| `*{2}3*` | Ligadura de la nota de adorno a su nota principal; los asteriscos encierran solo este par |
 | `{tr}3` | Trino con la nota superior de la escala; `{tr#}` / `{trb}` la alteran |
 | `{mo}` / `{mo/}` | Mordente superior / inferior |
 | `{tm}` `{tm/}` `{tm//}` | Trémolo en fusas, corcheas, semicorcheas |
@@ -431,6 +433,30 @@ Las notas acentuadas suenan más fuerte y las notas en staccato duran la mitad. 
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Más signos para teclado.** Estos signos proceden de ediciones impresas para teclado. Los adornos usan las notas de la tonalidad y caben dentro de la nota escrita.
+
+| Escribe | Significado (notas de ejemplo en do mayor) |
+| --- | --- |
+| `{upprall}5` | Desde la nota inferior y luego dos veces desde arriba: F G A G A G |
+| `{upmordent}5` | Igual, con una subida más desde abajo al final: F G A G A G F G |
+| `{downprall}5` | Desde arriba, pasando por la nota inferior: A G F G A G |
+| `{downmordent}5` | Igual, con una subida más desde abajo al final: A G F G A G F G |
+| `{prallmordent}5` | Dos veces desde arriba y luego una desde abajo: A G A G F G |
+| `{downprall+}5` | `{downprall}` con la nota inferior un semitono más alta: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` con las dos notas vecinas un semitono más altas: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Un mordente inferior y después un grupeto retardado |
+| `5 {lateturn+}5~` | Grupeto en una nota unida por ligadura de prolongación: la nota se mantiene durante el primer tercio y después viene el grupeto con las dos notas vecinas un semitono más altas |
+| `{ap+}[531]` | Un solo arpegio de la nota más grave a la más aguda a través de las dos manos; se escribe en el acorde de cada mano |
+| `{lowerstaff}58` | En `<rh>`: imprime la nota en el pentagrama de la mano izquierda. La sigue tocando la mano derecha. |
+| `:\|{fe}` | Calderón encima y debajo de la barra de repetición de una parte de teclado. Solo se imprime; ninguna nota se alarga. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Rangos.** Una marca de cierre después de la última nota convierte `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` o `{fe}` en un rango que abarca todas las notas hasta el cierre: `{st}1 2 3 4{/st}`. Un prefijo sin su propia marca de cierre sigue afectando a una sola nota. Los rangos pueden cruzar las barras de compás y combinarse: `{st}{ac}1 2{/ac} 3{/st}`. Los matices dinámicos no tienen forma de rango, porque un matiz dura hasta el siguiente.

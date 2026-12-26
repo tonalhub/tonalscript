@@ -4,7 +4,7 @@
 
 TonalScript permet d’écrire la musique en texte brut : mélodie, rythme, harmonie, paroles, grilles d’accords, tablature de guitare et batterie. Un fichier TonalScript se lit dans n’importe quel éditeur de texte, s’écrit à la main ou avec un assistant IA, et s’ouvre dans l'[éditeur TonalScript](https://app.tonalscript.com/?lang=fr), qui en donne la partition et le son.
 
-Voici la grammaire actuelle, celle de TonalScript 0.25.0 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
+Voici la grammaire actuelle, celle de TonalScript 0.25.16 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Une note sans signe est une noire. Les signes suivent la hauteur.
 | `1-` `1--` `1---` | Chaque `-` ajoute une noire : blanche, blanche pointée, ronde. |
 | `1_ 1_~` | Liaison de prolongation : `~` marque la note d’arrivée, qui répète la même hauteur. |
 | `(1_2_3_)` | Triolet : trois notes égales dans la durée de deux. |
+| `(!1_2_3_)` | Le même triolet, imprimé sans crochet ni chiffre. `!` convient à tous les n-olets. |
 | `0` `0_` `0-` | Les silences prennent les mêmes signes. |
 | `\|` | Barre de mesure. `\|\|` est une double barre. |
 
@@ -241,7 +242,7 @@ L’harmonie dure aussi longtemps que la première note supérieure ; à défa
 | `<g>` | Portée de guitare avec tablature |
 | `<d>` / `<r>` | Batterie / percussion sur une ligne |
 
-Un numéro après la lettre désigne une autre portée du même type (`<s2>`, `<rh2>`). Un point ajoute une voix indépendante sur la même portée : `<s.2>`, `<rh.2>`. Les balises d’instrument, seules sur leur ligne, choisissent le son : `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` et d’autres.
+Un numéro après la lettre désigne une autre portée du même type (`<s2>`, `<rh2>`). Un point ajoute une voix indépendante sur la même portée : `<s.2>`, `<rh.2>`. Les balises d’instrument, seules sur leur ligne, choisissent le son : `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` et d’autres. Sur une portée `<g>`, l’instrument fixe aussi le nom, la clé, l’accord et le style de la tablature : `<g> <lute>` affiche des lettres françaises, `<g> <theorbo>` des chiffres italiens, et un instrument mélodique comme `<g> <cello>` n’a pas de tablature.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Une liaison d’expression entoure deux notes ou plus d’astérisques simples. 
 | `3 {cs}4` | Césure après 3, écrite de la même façon |
 | `{ap}[531]` | Accord arpégé |
 | `{2}1` `{32}1` | Petites notes d’ornement avant la note |
+| `*{2}3*` | Liaison de la petite note à sa note principale ; les étoiles n’entourent que ces deux notes |
 | `{tr}3` | Trille avec la note supérieure de la gamme ; `{tr#}` / `{trb}` altèrent celle-ci |
 | `{mo}` / `{mo/}` | Mordant supérieur / inférieur |
 | `{tm}` `{tm/}` `{tm//}` | Trémolo en triples croches, en croches, en doubles croches |
@@ -431,6 +433,30 @@ Les accents se jouent plus fort et les notes staccato durent moitié moins. Un s
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Autres signes pour clavier.** Ces signes viennent des éditions imprimées pour clavier. Les ornements emploient les notes de la tonalité et tiennent dans la durée de la note écrite.
+
+| Écrivez | Signification (notes d’exemple en do majeur) |
+| --- | --- |
+| `{upprall}5` | Depuis la note inférieure, puis deux fois depuis le haut : F G A G A G |
+| `{upmordent}5` | De même, avec une dernière montée depuis le bas : F G A G A G F G |
+| `{downprall}5` | Depuis le haut, en passant par la note inférieure : A G F G A G |
+| `{downmordent}5` | De même, avec une dernière montée depuis le bas : A G F G A G F G |
+| `{prallmordent}5` | Deux fois depuis le haut, puis une fois depuis le bas : A G A G F G |
+| `{downprall+}5` | `{downprall}` avec la note inférieure haussée d’un demi-ton : A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` avec les deux notes voisines haussées d’un demi-ton : A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Un mordant inférieur, puis un gruppetto retardé |
+| `5 {lateturn+}5~` | Gruppetto sur une note reliée par une liaison de prolongation : la note est tenue pendant le premier tiers, puis vient le gruppetto avec les deux notes voisines haussées d’un demi-ton |
+| `{ap+}[531]` | Un seul arpège, de la note la plus grave à la plus aiguë, à travers les deux mains ; à écrire devant l’accord de chaque main |
+| `{lowerstaff}58` | Dans `<rh>` : imprime la note sur la portée de la main gauche. La main droite la joue toujours. |
+| `:\|{fe}` | Point d’orgue au-dessus et au-dessous de la barre de reprise d’une partie de clavier. Il est seulement imprimé ; aucune note n’est allongée. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Plages.** Une balise de fin après la dernière note étend `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` ou `{fe}` à toutes les notes jusqu’à cette balise : `{st}1 2 3 4{/st}`. Un préfixe sans balise de fin ne concerne toujours qu’une seule note. Les plages peuvent traverser les barres de mesure et se cumuler : `{st}{ac}1 2{/ac} 3{/st}`. Les nuances n’ont pas de plage, car une nuance dure jusqu’à la suivante.

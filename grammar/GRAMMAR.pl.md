@@ -4,7 +4,7 @@
 
 TonalScript zapisuje muzykę zwykłym tekstem: melodię, rytm, harmonię, słowa piosenki, rozpiski akordów, tabulaturę gitarową i perkusję. Plik TonalScript przeczytasz w każdym edytorze tekstu. Możesz go napisać ręcznie albo poprosić o to asystenta AI, a [edytor TonalScript](https://app.tonalscript.com/?lang=pl) pokaże go jako nuty i odtworzy.
 
-To aktualna gramatyka, zgodna z TonalScript 0.25.0 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
+To aktualna gramatyka, zgodna z TonalScript 0.25.16 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Nuta bez oznaczenia jest ćwierćnutą. Znaki rytmiczne stoją po wysokości dź
 | `1-` `1--` `1---` | Każdy `-` dodaje ćwierćnutę: półnuta, półnuta z kropką, cała nuta. |
 | `1_ 1_~` | Łuk przedłużający: `~` stoi przy drugiej nucie, która powtarza tę samą wysokość. |
 | `(1_2_3_)` | Triola: trzy równe nuty w czasie dwóch. |
+| `(!1_2_3_)` | Ta sama triola, drukowana bez klamry i cyfry. `!` działa we wszystkich grupach nieregularnych. |
 | `0` `0_` `0-` | Pauzy mają te same znaki. |
 | `\|` | Kreska taktowa. `\|\|` to podwójna kreska taktowa. |
 
@@ -241,7 +242,7 @@ Harmonia trwa tyle, ile pierwszy górny dźwięk; jeśli go nie ma, tyle, ile pi
 | `<g>` | Pięciolinia gitary z tabulaturą |
 | `<d>` / `<r>` | Zestaw perkusyjny / perkusja na jednej linii |
 
-Cyfra po literze wskazuje kolejną pięciolinię tego samego rodzaju (`<s2>`, `<rh2>`). Kropka dodaje niezależną warstwę (głos) na tej samej pięciolinii: `<s.2>`, `<rh.2>`. Brzmienie wybierają znaczniki instrumentów w osobnej linii: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` i inne.
+Cyfra po literze wskazuje kolejną pięciolinię tego samego rodzaju (`<s2>`, `<rh2>`). Kropka dodaje niezależną warstwę (głos) na tej samej pięciolinii: `<s.2>`, `<rh.2>`. Brzmienie wybierają znaczniki instrumentów w osobnej linii: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` i inne. Na pięciolinii `<g>` instrument określa też nazwę, klucz, strój i styl tabulatury: `<g> <lute>` pokazuje litery francuskie, `<g> <theorbo>` cyfry włoskie, a instrument melodyczny, np. `<g> <cello>`, nie ma tabulatury.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Po `<+8>` dalsza muzyka tej pięciolinii brzmi oktawę wyżej, a w nutach pojawi
 | `3 {cs}4` | Cezura po 3, zapisywana tak samo |
 | `{ap}[531]` | Akord arpeggio |
 | `{2}1` `{32}1` | Przednutki |
+| `*{2}3*` | Łuk od przednutki do nuty głównej; gwiazdki obejmują tylko tę parę |
 | `{tr}3` | Tryl z górną sekundą z gamy; `{tr#}` / `{trb}` zmieniają ją chromatycznie |
 | `{mo}` / `{mo/}` | Mordent górny / dolny |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo trzydziestodwójkami, ósemkami, szesnastkami |
@@ -431,6 +433,30 @@ Akcenty brzmią głośniej, a nuty staccato trwają o połowę krócej. Widełki
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Więcej znaków dla instrumentów klawiszowych.** Te znaki pochodzą z drukowanych wydań na instrumenty klawiszowe. Ozdobniki używają dźwięków tonacji i mieszczą się w zapisanej wartości nuty.
+
+| Zapis | Znaczenie (przykładowe dźwięki w C-dur) |
+| --- | --- |
+| `{upprall}5` | Od dolnej sekundy, potem dwa razy od góry: F G A G A G |
+| `{upmordent}5` | Tak samo, z jeszcze jednym wejściem od dołu na końcu: F G A G A G F G |
+| `{downprall}5` | Od góry, przez dolną sekundę: A G F G A G |
+| `{downmordent}5` | Tak samo, z jeszcze jednym wejściem od dołu na końcu: A G F G A G F G |
+| `{prallmordent}5` | Dwa razy od góry, potem raz od dołu: A G A G F G |
+| `{downprall+}5` | `{downprall}` z dolną sekundą podwyższoną o półton: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` z obiema sekundami podwyższonymi o półton: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Mordent dolny, a po nim opóźniony obiegnik |
+| `5 {lateturn+}5~` | Obiegnik na nucie z łukiem przedłużającym: przez pierwszą jedną trzecią wartości dźwięk trwa, potem następuje obiegnik z obiema sekundami podwyższonymi o półton |
+| `{ap+}[531]` | Jedno arpeggio od najniższego do najwyższego dźwięku przez obie ręce; zapisz je przy akordzie każdej ręki |
+| `{lowerstaff}58` | W `<rh>`: drukuje nutę na pięciolinii lewej ręki. Nadal gra ją prawa ręka. |
+| `:\|{fe}` | Fermata nad i pod znakiem repetycji w partii klawiszowej. Jest tylko drukowana; żadna nuta się nie wydłuża. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Zakresy.** Znacznik zamykający po ostatniej nucie rozciąga `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` lub `{fe}` na wszystkie nuty aż do tego miejsca: `{st}1 2 3 4{/st}`. Przedrostek bez własnego zamknięcia nadal dotyczy jednej nuty. Zakresy mogą przekraczać kreski taktowe i nakładać się na siebie: `{st}{ac}1 2{/ac} 3{/st}`. Dynamika nie ma zakresów, bo obowiązuje do następnego oznaczenia.

@@ -4,7 +4,7 @@
 
 Con TonalScript si scrive la musica come testo semplice: melodia, ritmo, armonia, testo cantato, griglie di accordi, tablatura per chitarra e batteria. Un file TonalScript si legge in qualsiasi editor di testo, si può scrivere a mano o con un assistente IA e si apre nell'[editor di TonalScript](https://app.tonalscript.com/?lang=it) come partitura e come suono.
 
-Questa è la grammatica attuale, quella di TonalScript 0.25.0 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
+Questa è la grammatica attuale, quella di TonalScript 0.25.16 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Una nota senza segni è una semiminima. I segni seguono l’altezza.
 | `1-` `1--` `1---` | Ogni `-` aggiunge una semiminima: minima, minima puntata, semibreve. |
 | `1_ 1_~` | Legatura di valore: `~` segna la nota d’arrivo, che ripete la stessa altezza. |
 | `(1_2_3_)` | Terzina: tre note uguali nel tempo di due. |
+| `(!1_2_3_)` | La stessa terzina, stampata senza parentesi né numero. `!` vale per tutti i gruppi irregolari. |
 | `0` `0_` `0-` | Le pause usano gli stessi segni. |
 | `\|` | Stanghetta. `\|\|` è una doppia stanghetta. |
 
@@ -241,7 +242,7 @@ L’armonia dura quanto la prima nota acuta scritta; se manca, quanto la prima n
 | `<g>` | Pentagramma della chitarra con tablatura |
 | `<d>` / `<r>` | Batteria / percussioni su una linea |
 
-Un numero dopo la lettera indica un altro pentagramma dello stesso tipo (`<s2>`, `<rh2>`). Un punto aggiunge una voce indipendente sullo stesso pentagramma: `<s.2>`, `<rh.2>`. I tag di strumento, da soli su una riga, scelgono il suono: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` e altri.
+Un numero dopo la lettera indica un altro pentagramma dello stesso tipo (`<s2>`, `<rh2>`). Un punto aggiunge una voce indipendente sullo stesso pentagramma: `<s.2>`, `<rh.2>`. I tag di strumento, da soli su una riga, scelgono il suono: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` e altri. Su un pentagramma `<g>` lo strumento stabilisce anche il nome, la chiave, l’accordatura e lo stile della tablatura: `<g> <lute>` mostra lettere francesi, `<g> <theorbo>` cifre italiane, e uno strumento melodico come `<g> <cello>` non ha tablatura.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Una legatura di portamento racchiude due o più note tra asterischi singoli. Ogn
 | `3 {cs}4` | Cesura dopo 3, scritta allo stesso modo |
 | `{ap}[531]` | Accordo arpeggiato |
 | `{2}1` `{32}1` | Note di abbellimento (acciaccature) prima della nota |
+| `*{2}3*` | Legatura dalla nota di abbellimento alla nota principale; gli asterischi racchiudono solo questa coppia |
 | `{tr}3` | Trillo con la nota superiore della scala; `{tr#}` / `{trb}` la alterano |
 | `{mo}` / `{mo/}` | Mordente superiore / inferiore |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in biscrome, crome, semicrome |
@@ -431,6 +433,30 @@ Gli accenti suonano più forte e le note staccate durano la metà. Una forcella 
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Altri segni per tastiera.** Questi segni provengono dalle edizioni a stampa per tastiera. Gli abbellimenti usano le note della tonalità e stanno dentro la durata della nota scritta.
+
+| Scrivi | Significato (note di esempio in do maggiore) |
+| --- | --- |
+| `{upprall}5` | Dalla nota inferiore, poi due volte dall’alto: F G A G A G |
+| `{upmordent}5` | Lo stesso, con un’ultima salita dal basso: F G A G A G F G |
+| `{downprall}5` | Dall’alto, passando per la nota inferiore: A G F G A G |
+| `{downmordent}5` | Lo stesso, con un’ultima salita dal basso: A G F G A G F G |
+| `{prallmordent}5` | Due volte dall’alto, poi una volta dal basso: A G A G F G |
+| `{downprall+}5` | `{downprall}` con la nota inferiore alzata di un semitono: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` con entrambe le note vicine alzate di un semitono: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Un mordente inferiore, poi un gruppetto ritardato |
+| `5 {lateturn+}5~` | Gruppetto su una nota con legatura di valore: la nota è tenuta per il primo terzo, poi segue il gruppetto con entrambe le note vicine alzate di un semitono |
+| `{ap+}[531]` | Un unico arpeggio dalla nota più grave alla più acuta attraverso le due mani; si scrive sull’accordo di ciascuna mano |
+| `{lowerstaff}58` | In `<rh>`: stampa la nota sul pentagramma della mano sinistra. La suona sempre la mano destra. |
+| `:\|{fe}` | Corona sopra e sotto la stanghetta di ritornello di una parte per tastiera. È solo stampata; nessuna nota si allunga. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Segni estesi a più note.** Un segno di chiusura dopo l’ultima nota estende `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` o `{fe}` a tutte le note fino alla chiusura: `{st}1 2 3 4{/st}`. Un prefisso senza la propria chiusura vale sempre per una sola nota. I segni estesi possono attraversare le stanghette e sommarsi: `{st}{ac}1 2{/ac} 3{/st}`. Le dinamiche non hanno chiusura, perché un’indicazione dinamica dura fino alla successiva.

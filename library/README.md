@@ -6,7 +6,7 @@ Finished pieces to read and hear are in [TonalLibrary](https://library.tonalscri
 
 ## How the files were made
 
-The TonalScript project generated these files from its own rules and read every one with the TonalScript engine (last check: 0.25.0), with no warnings. The four-part models are checked for parallel fifths and octaves, voice crossing, wide spacing, voice ranges and doubled leading tones; every chord symbol is checked against the chord its function plays.
+The TonalScript project generated these files from its own rules and read every one with the TonalScript engine (last check: 0.25.16), with no warnings. The four-part models are checked for parallel fifths and octaves, voice crossing, wide spacing, voice ranges and doubled leading tones; every chord symbol is checked against the chord its function plays.
 
 They are drafts: nobody has reviewed them by ear yet. The song melodies follow the printed editions named in each Source line; Arirang follows the common version, as its Source line explains. Corrections are welcome as [GitHub issues](https://github.com/tonalhub/tonalscript/issues).
 

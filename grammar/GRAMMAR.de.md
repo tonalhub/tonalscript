@@ -4,7 +4,7 @@
 
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen und von Hand oder mit einem KI-Assistenten schreiben. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) öffnet sie als Noten und als Klang.
 
-Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.0 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
+Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.16 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
 
 ```tonalscript
 # Morning Light
@@ -130,6 +130,7 @@ Eine Note ohne Zeichen ist eine Viertelnote. Die Zeichen folgen auf die Tonhöhe
 | `1-` `1--` `1---` | Jedes `-` fügt eine Viertel hinzu: Halbe, punktierte Halbe, Ganze. |
 | `1_ 1_~` | Haltebogen: `~` steht an der zweiten Note, die dieselbe Tonhöhe wiederholt. |
 | `(1_2_3_)` | Triole: drei gleich lange Noten in der Zeit von zwei. |
+| `(!1_2_3_)` | Dieselbe Triole, ohne Klammer und Zahl gedruckt. `!` gilt für alle Triolen und anderen N-tolen. |
 | `0` `0_` `0-` | Pausen erhalten dieselben Zeichen. |
 | `\|` | Taktstrich. `\|\|` ist ein Doppelstrich. |
 
@@ -241,7 +242,7 @@ Die Harmonie dauert so lange wie der erste oberste Ton, sonst wie der erste Bass
 | `<g>` | Gitarrensystem mit Tabulatur |
 | `<d>` / `<r>` | Schlagzeug / einzeiliges Perkussionssystem |
 
-Eine Zahl hinter dem Buchstaben bezeichnet ein weiteres System derselben Art (`<s2>`, `<rh2>`). Ein Punkt fügt im selben System eine unabhängige Stimme hinzu: `<s.2>`, `<rh.2>`. Instrumententags auf einer eigenen Zeile wählen den Klang: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` und andere.
+Eine Zahl hinter dem Buchstaben bezeichnet ein weiteres System derselben Art (`<s2>`, `<rh2>`). Ein Punkt fügt im selben System eine unabhängige Stimme hinzu: `<s.2>`, `<rh.2>`. Instrumententags auf einer eigenen Zeile wählen den Klang: `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` und andere. In einem `<g>`-System bestimmt das Instrument auch Namen, Schlüssel, Stimmung und Art der Tabulatur: `<g> <lute>` zeigt französische Buchstaben, `<g> <theorbo>` italienische Ziffern, und ein Melodieinstrument wie `<g> <cello>` hat keine Tabulatur.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -407,6 +408,7 @@ Ein Bindebogen umschließt zwei oder mehr Noten mit einfachen Sternen. Jedes and
 | `3 {cs}4` | Zäsur nach 3, genauso geschrieben |
 | `{ap}[531]` | Arpeggierter Akkord |
 | `{2}1` `{32}1` | Vorschlagsnoten vor der Note |
+| `*{2}3*` | Bindebogen von der Vorschlagsnote zur Hauptnote. Die Sterne umschließen nur dieses Paar. |
 | `{tr}3` | Triller mit der oberen Nebennote der Tonleiter. `{tr#}` / `{trb}` verändern sie. |
 | `{mo}` / `{mo/}` | Pralltriller (oberer Mordent) / Mordent (unterer Mordent) |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in Zweiunddreißigsteln, Achteln, Sechzehnteln |
@@ -431,6 +433,30 @@ Akzente klingen lauter, Staccato-Noten halb so lang. Eine Gabel endet auch vor d
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**Weitere Zeichen für Tasteninstrumente.** Diese Zeichen stammen aus gedruckten Ausgaben für Tasteninstrumente. Die Verzierungen verwenden die Töne der Tonart und passen in den notierten Notenwert.
+
+| Eingabe | Bedeutung (Beispieltöne in C-Dur) |
+| --- | --- |
+| `{upprall}5` | Von der unteren Nebennote aus, dann zweimal von oben: F G A G A G |
+| `{upmordent}5` | Ebenso, mit einem weiteren Anstieg von unten am Ende: F G A G A G F G |
+| `{downprall}5` | Von oben, über die untere Nebennote: A G F G A G |
+| `{downmordent}5` | Ebenso, mit einem weiteren Anstieg von unten am Ende: A G F G A G F G |
+| `{prallmordent}5` | Zweimal von oben, dann einmal von unten: A G A G F G |
+| `{downprall+}5` | `{downprall}` mit einer um einen Halbton erhöhten unteren Nebennote: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` mit zwei um einen Halbton erhöhten Nebennoten: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | Ein Mordent von unten, danach ein verzögerter Doppelschlag |
+| `5 {lateturn+}5~` | Doppelschlag auf einer angebundenen Note: Die Note klingt im ersten Drittel weiter, dann folgt der Doppelschlag mit zwei um einen Halbton erhöhten Nebennoten. |
+| `{ap+}[531]` | Ein durchgehendes Arpeggio vom tiefsten bis zum höchsten Ton durch beide Hände. Es steht vor dem Akkord jeder Hand. |
+| `{lowerstaff}58` | In `<rh>`: druckt die Note im System der linken Hand. Gespielt wird sie weiterhin mit der rechten Hand. |
+| `:\|{fe}` | Fermate über und unter dem Wiederholungszeichen einer Tastenstimme. Sie wird nur gedruckt, keine Note wird länger. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Bereiche.** Ein schließendes Zeichen nach der letzten Note macht aus `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` oder `{fe}` einen Bereich über alle Noten bis dorthin: `{st}1 2 3 4{/st}`. Ein Vorsatz ohne eigenes schließendes Zeichen bezeichnet weiterhin eine einzige Note. Bereiche dürfen über Taktstriche reichen und sich überlagern: `{st}{ac}1 2{/ac} 3{/st}`. Für Dynamik gibt es keine Bereichsform, denn eine Dynamikangabe gilt bis zur nächsten.

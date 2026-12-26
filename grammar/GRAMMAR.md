@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This is the current grammar, as of TonalScript 0.25.0 (December 2026), and the only one: a form that is not
+This is the current grammar, as of TonalScript 0.25.16 (December 2026), and the only one: a form that is not
 described here is not TonalScript. Every complete example in a `tonalscript` block was checked with the
 TonalScript engine.
 
@@ -158,6 +158,7 @@ An unmarked note is a quarter note. Marks follow the pitch.
 | `1-` `1--` `1---` | Each `-` adds a quarter: half, dotted half, whole. |
 | `1_ 1_~` | Tie: `~` marks the receiving note, which repeats the pitch. |
 | `(1_2_3_)` | Triplet: three equal notes in the time of two. |
+| `(!1_2_3_)` | The same triplet, printed without its bracket and number. `!` works in every tuplet. |
 | `0` `0_` `0-` | Rests take the same marks. |
 | `\|` | Barline. `\|\|` is a double bar. |
 
@@ -277,6 +278,8 @@ rhythm (a quarter by default).
 A number after the letter names another staff of that kind (`<s2>`, `<rh2>`). A dot adds an independent layer
 (voice) on the same staff: `<s.2>`, `<rh.2>`. Instrument tags on their own line choose the sound:
 `<piano>`, `<organ>`, `<harpsichord>`, `<guitar>`, `<lute>`, `<drum>`, `<vocal>` and others.
+On a `<g>` staff the instrument also sets the name, the clef, the TAB tuning and the TAB style: `<g> <lute>` shows French
+letters, `<g> <theorbo>` Italian figures, and a melody instrument such as `<g> <cello>` no TAB.
 
 ```tonalscript
 <tempo=90> <4/4> <1=C>
@@ -472,6 +475,7 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `3 {cs}4` | Caesura after 3, written the same way |
 | `{ap}[531]` | Arpeggiated chord |
 | `{2}1` `{32}1` | Grace notes before the note |
+| `*{2}3*` | Slur from the grace note to its main note; the stars enclose just this pair |
 | `{tr}3` | Trill with the scale's upper neighbour; `{tr#}` / `{trb}` alter it |
 | `{mo}` / `{mo/}` | Upper / lower mordent |
 | `{tm}` `{tm/}` `{tm//}` | Tremolo in 32nds, eighths, sixteenths |
@@ -499,6 +503,31 @@ starts on an off-beat eighth, also after a dotted note, a tie or a rest.
 <3/4> <1=G>
 <1> {p}1 {cr}3 5 | {/cr}{f}19' {tn}7_ 19 | {dim}5 4 3 | {/dim}{p}2- {fe}0 |
 <1.2> 1- · | {sfz}5- · | 1 {ca}4 5 | {fp}5- 0 |
+```
+
+**More keyboard marks.** These signs come from printed keyboard editions. The ornaments use the notes of the key and
+fit inside the written note.
+
+| Write | Meaning (example notes in C) |
+| --- | --- |
+| `{upprall}5` | From the lower neighbour, then twice from above: F G A G A G |
+| `{upmordent}5` | The same with one more rise from below: F G A G A G F G |
+| `{downprall}5` | From above, through the lower neighbour: A G F G A G |
+| `{downmordent}5` | The same with one more rise from below: A G F G A G F G |
+| `{prallmordent}5` | Twice from above, then once from below: A G A G F G |
+| `{downprall+}5` | `{downprall}` with the lower neighbour a semitone higher: A G F♯ G A G |
+| `{prallmordent+}5` | `{prallmordent}` with both neighbours a semitone higher: A♯ G A♯ G F♯ G |
+| `{mordentturn}5` | A lower mordent, then a delayed turn |
+| `5 {lateturn+}5~` | A turn on a tied note: the note is held for the first third, then turns with both neighbours a semitone higher |
+| `{ap+}[531]` | One roll from the lowest to the highest note through both hands; write it on the chord of each hand |
+| `{lowerstaff}58` | In `<rh>`: prints the note on the left-hand staff. The right hand still plays it. |
+| `:\|{fe}` | A fermata above and below the repeat barline of a keyboard part. It is only printed; no note gets longer. |
+
+```tonalscript
+<4/4> <1=C>
+<p>
+<rh> |: {upprall}5 {downmordent}5 {prallmordent}5- | *{2}3* 5 {lateturn+}5~ {lowerstaff}58 | {ap+}[531]--- :|{fe}
+<lh> |: 18- 38- | 18- 58- | {ap+}[188588]--- :|{fe}
 ```
 
 **Ranges.** A closer after the last note turns `{st}`, `{te}`, `{ac}`, `{ma}`, `{ap}` or `{fe}` into a range over
