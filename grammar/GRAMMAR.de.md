@@ -4,7 +4,7 @@
 
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen und von Hand oder mit einem KI-Assistenten schreiben. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) öffnet sie als Noten und als Klang.
 
-Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.17 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
+Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.18 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ Ein Großbuchstabe setzt einen Akzent (`S`). `[kx]` schlägt beides zusammen, `(
 
 ## 11. Gitarrentabulatur
 
-Eine Tabulaturzeile enthält genaue Saiten und Bünde. Ein Griff in geschweiften Klammern nennt die Saiten von der tiefsten (6. Saite) zur höchsten (1. Saite). `-` lässt eine Saite aus, `x` ist ein abgedämpfter Anschlag. Die Bünde 0–11 heißen `0123456789AB`, ein Punkt darüber addiert 12. Die Dauer folgt auf die Klammer.
+Eine Tabulaturzeile enthält genaue Saiten und Bünde. Ein Griff in geschweiften Klammern nennt die Saiten von der tiefsten (6. Saite) zur höchsten (1. Saite). `-` lässt eine Saite aus, `x` ist ein abgedämpfter Anschlag. Die Bünde 0–11 heißen `0123456789AB`, ein Punkt darüber addiert 12.
+
+Tippe `_` oder `__` nach dem Griff. Script setzt eine oder zwei Linien unter jeden gespielten Bund und jedes abgedämpfte `x`. So wird `{-3----}_` zu `{-3̲----}` und `{0--23-}__` zu `{0̳--2̳3̳-}`. Eine punktierte Achtel tippst du mit `_'`. Der Apostroph steht einmal nach der schließenden Klammer, wie in `{-3̲----}'` oder `{-3̲2̲0̲1̲0̲}'`. Eine punktierte Viertel schreibst du als `{x32010}'`. Ein verlängerndes `-` steht zuletzt, wie in `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ Der Editor zeigt einige Zeichen als kombinierende Schriftzeichen an. Beide Schre
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

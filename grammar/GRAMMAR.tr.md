@@ -4,7 +4,7 @@
 
 TonalScript müziği düz metinle yazar: melodi, ritim, armoni, şarkı sözleri, akor şeması, gitar tablatürü ve davul. TonalScript dosyası her metin düzenleyicisinde okunur, elle ya da bir yapay zekâ asistanıyla yazılır ve [TonalScript düzenleyicisinde](https://app.tonalscript.com/?lang=tr) nota ve ses olarak açılır.
 
-Bu belge, TonalScript 0.25.17 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
+Bu belge, TonalScript 0.25.18 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ Büyük harf aksan ekler (`S`). `[kx]` birlikte vuruştur, `(k_s_x_)` üçleme, 
 
 ## 11. Gitar TAB
 
-TAB satırı kesin tel ve perdeleri içerir. Süslü ayraç içindeki kalıp, telleri en pesten (6. tel) en tize (1. tel) sıralar. `-` teli sessiz bırakır, `x` susturulmuş vuruştur. 0–11 arasındaki perdeler `0123456789AB` ile yazılır; üstteki nokta 12 ekler. Süre ayraçtan sonra gelir.
+TAB satırı kesin tel ve perdeleri içerir. Süslü ayraç içindeki kalıp, telleri en pesten (6. tel) en tize (1. tel) sıralar. `-` teli sessiz bırakır, `x` susturulmuş vuruştur. 0–11 arasındaki perdeler `0123456789AB` ile yazılır; üstteki nokta 12 ekler.
+
+Kalıptan sonra `_` veya `__` yazın. Script, çalınan her perdenin ve susturulmuş her `x` işaretinin altına bir veya iki çizgi koyar. Örneğin `{-3----}_`, `{-3̲----}` olur; `{0--23-}__` ise `{0̳--2̳3̳-}` olur. Noktalı sekizlik için `_'` yazın. Kesme işareti, `{-3̲----}'` veya `{-3̲2̲0̲1̲0̲}'` örneğindeki gibi kapanış ayracından sonra bir kez yazılır. Noktalı dörtlük `{x32010}'` biçiminde yazılır. Süreyi uzatan `-`, `{x32010}'-` örneğindeki gibi en sonda durur.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ Düzenleyici bazı işaretleri birleşen simgeler olarak gösterir. İki yazım 
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

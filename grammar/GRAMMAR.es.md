@@ -4,7 +4,7 @@
 
 TonalScript escribe música en texto plano: melodía, ritmo, armonía, letra, cifrado de acordes, tablatura de guitarra y batería. Un archivo de TonalScript se puede leer en cualquier editor de texto, lo puedes escribir a mano o pedírselo a un asistente de IA, y se abre en el [editor de TonalScript](https://app.tonalscript.com/?lang=es) como partitura y como sonido.
 
-Esta es la gramática actual, la de TonalScript 0.25.17 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
+Esta es la gramática actual, la de TonalScript 0.25.18 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ La mayúscula añade un acento (`S`). `[kx]` suenan a la vez, `(k_s_x_)` es un t
 
 ## 11. Tablatura de guitarra
 
-Una fila de tablatura fija las cuerdas y los trastes exactos. Una posición entre llaves recorre las cuerdas de la más grave (cuerda 6) a la más aguda (cuerda 1); `-` deja una cuerda sin tocar y `x` es un ataque con la cuerda apagada. Los trastes del 0 al 11 son `0123456789AB`; un punto encima suma 12. La duración va después de las llaves.
+Una fila de tablatura fija las cuerdas y los trastes exactos. Una posición entre llaves recorre las cuerdas de la más grave (cuerda 6) a la más aguda (cuerda 1); `-` deja una cuerda sin tocar y `x` es un ataque con la cuerda apagada. Los trastes del 0 al 11 son `0123456789AB`; un punto encima suma 12.
+
+Escribe `_` o `__` después de la posición. Script pone una o dos líneas debajo de cada traste tocado y de cada `x` apagada. Por ejemplo, `{-3----}_` se convierte en `{-3̲----}` y `{0--23-}__` en `{0̳--2̳3̳-}`. Para una corchea con puntillo, escribe `_'`. El apóstrofo va una sola vez, después de la llave de cierre, como en `{-3̲----}'` o `{-3̲2̲0̲1̲0̲}'`. Una negra con puntillo se escribe `{x32010}'`. El `-` que alarga la duración va al final, como en `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ El editor muestra algunas marcas como símbolos combinados. Las dos grafías sig
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

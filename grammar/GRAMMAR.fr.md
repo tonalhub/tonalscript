@@ -4,7 +4,7 @@
 
 TonalScript permet d’écrire la musique en texte brut : mélodie, rythme, harmonie, paroles, grilles d’accords, tablature de guitare et batterie. Un fichier TonalScript se lit dans n’importe quel éditeur de texte, s’écrit à la main ou avec un assistant IA, et s’ouvre dans l'[éditeur TonalScript](https://app.tonalscript.com/?lang=fr), qui en donne la partition et le son.
 
-Voici la grammaire actuelle, celle de TonalScript 0.25.17 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
+Voici la grammaire actuelle, celle de TonalScript 0.25.18 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ Une majuscule ajoute un accent (`S`). `[kx]` fait sonner les deux ensemble, `(k_
 
 ## 11. Tablature de guitare
 
-Une ligne de tablature donne les cordes et les cases exactes. Un diagramme entre accolades énumère les cordes de la plus grave (corde 6) à la plus aiguë (corde 1) ; `-` laisse une corde muette, `x` est une attaque étouffée. Les cases 0 à 11 s’écrivent `0123456789AB` ; un point au-dessus ajoute 12. La durée suit les accolades.
+Une ligne de tablature donne les cordes et les cases exactes. Un diagramme entre accolades énumère les cordes de la plus grave (corde 6) à la plus aiguë (corde 1) ; `-` laisse une corde muette, `x` est une attaque étouffée. Les cases 0 à 11 s’écrivent `0123456789AB` ; un point au-dessus ajoute 12.
+
+Tapez `_` ou `__` après le diagramme. Script place une ou deux lignes sous chaque case jouée et sous chaque `x` étouffé. Par exemple, `{-3----}_` devient `{-3̲----}` et `{0--23-}__` devient `{0̳--2̳3̳-}`. Pour une croche pointée, tapez `_'`. L’apostrophe s’écrit une seule fois, après l’accolade fermante, comme dans `{-3̲----}'` ou `{-3̲2̲0̲1̲0̲}'`. Une noire pointée s’écrit `{x32010}'`. Le `-` qui prolonge la durée vient en dernier, comme dans `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ L’éditeur affiche certains signes sous forme de symboles combinés. Les deux 
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

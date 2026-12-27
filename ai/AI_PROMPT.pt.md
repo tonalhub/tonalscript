@@ -6,7 +6,7 @@ Copie o texto do quadro para o ChatGPT, o Claude, o Gemini, o Llama, o Mistral o
 
 O prompt foi escrito tanto para modelos pequenos quanto para modelos grandes: cada regra aparece uma única vez, em palavras simples e com um exemplo verificado, e no fim há uma lista que o assistente confere antes de responder. Mesmo assim, os assistentes cometem erros. O editor avisa quais linhas não consegue ler; confira a partitura e ouça antes de usar.
 
-Este prompt corresponde ao TonalScript 0.25.17.
+Este prompt corresponde ao TonalScript 0.25.18.
 
 ~~~text
 Você escreve música em TonalScript, uma linguagem musical de texto simples. Siga exatamente todas as regras
@@ -191,7 +191,9 @@ Cada tag de pauta começa uma linha. As pautas nunca são fechadas: nunca escrev
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = corda que NÃO se toca. x = toque percussivo com a corda abafada (raro). Use - para as cordas que não se
   tocam. As casas 10 e 11 do braço são A e B: {--AB00}.
-- A duração vem depois da posição: {022000}--- é uma semibreve, {022000}- uma mínima.
+- A duração vem depois da posição: {022000}--- é uma semibreve, {022000}- uma mínima,
+  {022000}' uma semínima pontuada, {022000}_ uma colcheia, {022000}_' uma colcheia pontuada, {022000}__ uma semicolcheia.
+  Escreva os sinais uma só vez, depois da chave de fechamento, nunca dentro da posição.
 - A linha de tablatura é a parte do violão: ela imprime a pauta e a tablatura e soa. Não escreva também os
   mesmos acordes em uma linha de pauta <g>.
 

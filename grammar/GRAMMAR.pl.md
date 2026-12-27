@@ -4,7 +4,7 @@
 
 TonalScript zapisuje muzykę zwykłym tekstem: melodię, rytm, harmonię, słowa piosenki, rozpiski akordów, tabulaturę gitarową i perkusję. Plik TonalScript przeczytasz w każdym edytorze tekstu. Możesz go napisać ręcznie albo poprosić o to asystenta AI, a [edytor TonalScript](https://app.tonalscript.com/?lang=pl) pokaże go jako nuty i odtworzy.
 
-To aktualna gramatyka, zgodna z TonalScript 0.25.17 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
+To aktualna gramatyka, zgodna z TonalScript 0.25.18 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ Wielka litera dodaje akcent (`S`). `[kx]` to uderzenie jednoczesne, `(k_s_x_)` t
 
 ## 11. Tabulatura gitarowa
 
-Wiersz tabulatury podaje dokładne struny i progi. Chwyt w nawiasie klamrowym wymienia struny od najniższej (struna 6) do najwyższej (struna 1); `-` oznacza strunę, której się nie gra, a `x` uderzenie stłumione. Progi 0–11 to `0123456789AB`; kropka nad znakiem dodaje 12. Czas trwania stoi za nawiasem.
+Wiersz tabulatury podaje dokładne struny i progi. Chwyt w nawiasie klamrowym wymienia struny od najniższej (struna 6) do najwyższej (struna 1); `-` oznacza strunę, której się nie gra, a `x` uderzenie stłumione. Progi 0–11 to `0123456789AB`; kropka nad znakiem dodaje 12.
+
+Po chwycie wpisz `_` lub `__`. Script umieszcza jedną lub dwie kreski pod każdym granym progiem i każdym stłumionym `x`. Na przykład `{-3----}_` zmienia się w `{-3̲----}`, a `{0--23-}__` w `{0̳--2̳3̳-}`. Ósemkę z kropką wpisz jako `_'`. Apostrof stoi tylko raz, za nawiasem zamykającym, jak w `{-3̲----}'` lub `{-3̲2̲0̲1̲0̲}'`. Ćwierćnutę z kropką zapisz jako `{x32010}'`. Znak `-`, który przedłuża dźwięk, stoi na końcu, jak w `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ Edytor pokazuje niektóre znaki jako symbole łączone. Obie pisownie znaczą to
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

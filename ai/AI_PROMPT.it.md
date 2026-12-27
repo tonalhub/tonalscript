@@ -6,7 +6,7 @@ Copia il testo del riquadro in ChatGPT, Claude, Gemini, Llama, Mistral o in un a
 
 Il prompt è scritto per i modelli piccoli come per quelli grandi: ogni regola compare una sola volta, in parole semplici, con un esempio verificato, e alla fine c’è una lista di controllo che l’assistente segue prima di rispondere. Gli assistenti sbagliano comunque. L’editor segnala le righe che non riesce a leggere; controlla la partitura e ascoltala prima di usarla.
 
-Questo prompt si riferisce a TonalScript 0.25.17.
+Questo prompt si riferisce a TonalScript 0.25.18.
 
 ~~~text
 Scrivi musica in TonalScript, un linguaggio musicale in testo semplice. Segui esattamente tutte le regole
@@ -201,7 +201,9 @@ Ogni tag di pentagramma inizia una riga. I pentagrammi non si chiudono mai: non 
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = corda NON suonata. x = colpo stoppato e percussivo su quella corda (raro). Usa - per le corde non
   suonate. I tasti 10 e 11 si scrivono A e B: {--AB00}.
-- La durata segue il diagramma: {022000}--- è una semibreve, {022000}- una minima.
+- La durata segue il diagramma: {022000}--- è una semibreve, {022000}- una minima,
+  {022000}' una semiminima puntata, {022000}_ una croma, {022000}_' una croma puntata, {022000}__ una semicroma.
+  Scrivi i segni una sola volta, dopo la parentesi di chiusura, mai dentro il diagramma.
 - La riga di tablatura È la parte di chitarra: stampa notazione e tablatura, e suona. Non scrivere anche gli
   stessi accordi in una riga di pentagramma <g>.
 

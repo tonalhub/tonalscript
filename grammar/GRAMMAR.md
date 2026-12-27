@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This is the current grammar, as of TonalScript 0.25.17 (December 2026), and the only one: a form that is not
+This is the current grammar, as of TonalScript 0.25.18 (December 2026), and the only one: a form that is not
 described here is not TonalScript. Every complete example in a `tonalscript` block was checked with the
 TonalScript engine.
 
@@ -594,7 +594,12 @@ ride bell.
 
 A TAB row holds exact strings and frets. A shape in braces lists the strings from the lowest (string 6) to the
 highest (string 1); `-` leaves a string silent, `x` is a muted attack. Frets 0–11 are `0123456789AB`; a dot above
-adds 12. The duration follows the braces.
+adds 12.
+
+Type `_` or `__` after a TAB shape. Script puts one or two lines under each played fret or muted `x`.
+For example, `{-3----}_` becomes `{-3̲----}` and `{0--23-}__` becomes `{0̳--2̳3̳-}`.
+Type `_'` for a dotted eighth. One apostrophe follows the closing brace, as in `{-3̲----}'` or `{-3̲2̲0̲1̲0̲}'`.
+For a dotted quarter, write `{x32010}'`. A hold comes last, as in `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -646,6 +651,7 @@ The editor shows some marks as combining symbols. Both spellings mean the same t
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

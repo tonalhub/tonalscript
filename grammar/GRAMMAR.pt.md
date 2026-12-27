@@ -4,7 +4,7 @@
 
 O TonalScript escreve música em texto simples: melodia, ritmo, harmonia, letra, cifras, tablatura de violão e guitarra e bateria. Um arquivo do TonalScript pode ser lido em qualquer editor de texto, pode ser escrito à mão ou por um assistente de IA e abre no [editor do TonalScript](https://app.tonalscript.com/?lang=pt) como partitura e como som.
 
-Esta é a gramática atual, a do TonalScript 0.25.17 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
+Esta é a gramática atual, a do TonalScript 0.25.18 (dezembro de 2026), e a única: uma forma que não está descrita aqui não é TonalScript. Todos os exemplos completos que aparecem em um bloco `tonalscript` foram verificados com o motor do TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ A maiúscula acrescenta um acento (`S`). `[kx]` soam juntos, `(k_s_x_)` é uma t
 
 ## 11. Tablatura de violão e guitarra
 
-Uma linha de tablatura fixa as cordas e as casas exatas. Uma posição entre chaves percorre as cordas da mais grave (corda 6) à mais aguda (corda 1); `-` deixa uma corda sem tocar e `x` é um ataque com a corda abafada. As casas de 0 a 11 são `0123456789AB`; um ponto em cima soma 12. A duração vem depois das chaves.
+Uma linha de tablatura fixa as cordas e as casas exatas. Uma posição entre chaves percorre as cordas da mais grave (corda 6) à mais aguda (corda 1); `-` deixa uma corda sem tocar e `x` é um ataque com a corda abafada. As casas de 0 a 11 são `0123456789AB`; um ponto em cima soma 12.
+
+Digite `_` ou `__` depois da posição. O Script coloca uma ou duas linhas embaixo de cada casa tocada e de cada `x` abafado. Por exemplo, `{-3----}_` vira `{-3̲----}` e `{0--23-}__` vira `{0̳--2̳3̳-}`. Para uma colcheia pontuada, digite `_'`. O apóstrofo aparece uma só vez, depois da chave de fechamento, como em `{-3̲----}'` ou `{-3̲2̲0̲1̲0̲}'`. Uma semínima pontuada se escreve `{x32010}'`. O `-` que prolonga a duração vem por último, como em `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ O editor mostra algumas marcas como símbolos combinados. As duas grafias signif
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |

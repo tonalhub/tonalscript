@@ -6,7 +6,7 @@ Kopiere den Text aus dem Kasten in ChatGPT, Claude, Gemini, Llama, Mistral oder 
 
 Der Prompt ist für kleine Modelle ebenso geschrieben wie für große: Jede Regel steht einmal da, in einfachen Worten und mit einem geprüften Beispiel, und am Ende steht eine Checkliste, die der Assistent vor der Antwort durchgeht. Assistenten machen trotzdem Fehler. Der Editor meldet Zeilen, die er nicht lesen kann. Prüfe die Noten und höre sie dir an, bevor du sie verwendest.
 
-Dieser Prompt gilt für TonalScript 0.25.17.
+Dieser Prompt gilt für TonalScript 0.25.18.
 
 ~~~text
 Du schreibst Musik in TonalScript, einer Musiksprache aus reinem Text. Befolge jede Regel unten genau.
@@ -194,7 +194,9 @@ Jedes Systemtag steht am Zeilenanfang. Systeme werden nie geschlossen: Schreibe 
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = Saite wird NICHT gespielt. x = abgedämpfter, perkussiver Schlag auf dieser Saite (selten). Verwende -
   für Saiten, die nicht gespielt werden. Bund 10 und 11 heißen A und B: {--AB00}.
-- Die Dauer folgt auf den Griff: {022000}--- ist eine Ganze, {022000}- eine Halbe.
+- Die Dauer folgt auf den Griff: {022000}--- ist eine Ganze, {022000}- eine Halbe,
+  {022000}' eine punktierte Viertel, {022000}_ eine Achtel, {022000}_' eine punktierte Achtel, {022000}__ eine Sechzehntel.
+  Schreibe die Zeichen einmal nach der schließenden Klammer, nie in den Griff.
 - Die Tabulaturzeile ist die Gitarrenstimme: Sie druckt Noten und Tabulatur, und sie klingt. Schreibe
   dieselben Akkorde nicht zusätzlich in eine <g>-Zeile.
 

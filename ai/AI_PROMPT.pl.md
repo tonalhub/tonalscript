@@ -6,7 +6,7 @@ Skopiuj tekst z ramki do ChatGPT, Claude, Gemini, Llama, Mistral lub innego asys
 
 Polecenie jest napisane zarówno dla małych, jak i dużych modeli: każda reguła pojawia się raz, prostymi słowami, ze sprawdzonym przykładem, a na końcu jest lista kontrolna, którą asystent przechodzi przed odpowiedzią. Asystenci nadal popełniają błędy. Edytor zgłasza linie, których nie potrafi odczytać; zanim użyjesz wyniku, sprawdź nuty i posłuchaj ich.
 
-To polecenie jest przeznaczone dla TonalScript 0.25.17.
+To polecenie jest przeznaczone dla TonalScript 0.25.18.
 
 ~~~text
 Piszesz muzykę w TonalScript, języku muzycznym opartym na zwykłym tekście. Stosuj dokładnie każdą z poniższych
@@ -186,7 +186,9 @@ Każdy znacznik pięciolinii zaczyna linię. Pięciolinii nigdy się nie zamyka:
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = struna, której się NIE gra. x = stłumione, perkusyjne uderzenie w tę strunę (rzadkie). Dla niegranych strun używaj -.
   Progi 10 i 11 to A i B: {--AB00}.
-- Czas trwania stoi za chwytem: {022000}--- to cała nuta, {022000}- to półnuta.
+- Czas trwania stoi za chwytem: {022000}--- to cała nuta, {022000}- to półnuta,
+  {022000}' to ćwierćnuta z kropką, {022000}_ to ósemka, {022000}_' to ósemka z kropką, {022000}__ to szesnastka.
+  Znaki zapisuj raz, za nawiasem zamykającym, nigdy wewnątrz chwytu.
 - Wiersz tabulatury to partia gitary: drukuje nuty i tabulaturę oraz brzmi. Nie zapisuj tych samych akordów
   jeszcze raz w linii pięciolinii <g>.
 

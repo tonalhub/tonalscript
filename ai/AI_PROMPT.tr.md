@@ -6,7 +6,7 @@ Kutudaki metni ChatGPT, Claude, Gemini, Llama, Mistral veya başka bir asistana 
 
 İstem, büyük modeller kadar küçük modeller için de yazılmıştır: Her kural bir kez, yalın sözcüklerle ve denetlenmiş bir örnekle verilir. Sonunda, asistanın yanıt vermeden önce uyguladığı bir denetim listesi vardır. Asistanlar yine de hata yapar. Düzenleyici okuyamadığı satırları bildirir; kullanmadan önce partisyonu denetleyin ve dinleyin.
 
-Bu istem TonalScript 0.25.17 içindir.
+Bu istem TonalScript 0.25.18 içindir.
 
 ~~~text
 Müziği, düz metinle yazılan bir müzik dili olan TonalScript ile yazıyorsunuz. Aşağıdaki her kurala tam olarak
@@ -188,7 +188,9 @@ Her porte etiketi satır başındadır. Porteler asla kapatılmaz: </s>, </rh> v
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = ÇALINMAYAN tel. x = o telde susturulmuş, vurmalı bir vuruş (seyrek). Çalınmayan teller için - kullanın.
   10. ve 11. perde A ve B ile yazılır: {--AB00}.
-- Süre kalıptan sonra gelir: {022000}--- birlik, {022000}- ikilik notadır.
+- Süre kalıptan sonra gelir: {022000}--- birlik, {022000}- ikilik,
+  {022000}' noktalı dörtlük, {022000}_ sekizlik, {022000}_' noktalı sekizlik, {022000}__ onaltılık notadır.
+  İşaretleri kapanış ayracından sonra bir kez yazın, asla kalıbın içine yazmayın.
 - TAB satırı gitar partisinin kendisidir: Nota ve TAB basar, ayrıca çalınır. Aynı akorları ayrıca bir <g> porte
   satırına yazmayın.
 

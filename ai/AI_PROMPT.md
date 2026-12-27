@@ -9,7 +9,7 @@ The prompt is written for small models as well as large ones: every rule is stat
 checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
 mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
 
-This prompt targets TonalScript 0.25.17.
+This prompt targets TonalScript 0.25.18.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent
@@ -186,7 +186,9 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = string NOT played. x = a muted, percussive hit on that string (rare). Use - for unplayed strings.
   Frets 10 and 11 are A and B: {--AB00}.
-- The duration follows the shape: {022000}--- is a whole note, {022000}- a half note.
+- The duration follows the shape: {022000}--- is a whole note, {022000}- a half note,
+  {022000}' a dotted quarter, {022000}_ an eighth, {022000}_' a dotted eighth, {022000}__ a sixteenth.
+  Write the marks once, after the closing brace, never inside the shape.
 - The TAB row is the guitar part: it prints notation and TAB and it sounds. Do not also write the same
   chords in a <g> staff line.
 

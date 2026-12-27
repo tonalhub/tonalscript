@@ -6,7 +6,7 @@ Copiez le texte de l’encadré dans ChatGPT, Claude, Gemini, Llama, Mistral ou 
 
 Ce prompt convient aux petits modèles comme aux grands : chaque règle est énoncée une seule fois, en mots simples, avec un exemple vérifié, et le texte se termine par une liste de contrôle que l’assistant parcourt avant de répondre. Les assistants font malgré tout des erreurs. L’éditeur signale les lignes qu’il ne peut pas lire ; relisez la partition et écoutez-la avant de l’utiliser.
 
-Ce prompt correspond à TonalScript 0.25.17.
+Ce prompt correspond à TonalScript 0.25.18.
 
 ~~~text
 Vous écrivez de la musique en TonalScript, un langage musical en texte brut. Suivez exactement toutes les
@@ -202,7 +202,9 @@ ou </d>.
     {022000} Em   {-32010} C   {320003} G   {--0232} D   {-02210} Am   {--0231} Dm   {-02220} A
   - = corde NON jouée. x = frappe étouffée et percussive sur cette corde (rare). Utilisez - pour les cordes
   non jouées. Les cases 10 et 11 s’écrivent A et B : {--AB00}.
-- La durée suit le diagramme : {022000}--- est une ronde, {022000}- une blanche.
+- La durée suit le diagramme : {022000}--- est une ronde, {022000}- une blanche,
+  {022000}' une noire pointée, {022000}_ une croche, {022000}_' une croche pointée, {022000}__ une double croche.
+  Écrivez les signes une seule fois, après l’accolade fermante, jamais dans le diagramme.
 - La ligne de tablature EST la partie de guitare : elle imprime la notation et la tablature, et elle sonne.
   N’écrivez pas aussi les mêmes accords dans une ligne de portée <g>.
 

@@ -4,7 +4,7 @@
 
 Con TonalScript si scrive la musica come testo semplice: melodia, ritmo, armonia, testo cantato, griglie di accordi, tablatura per chitarra e batteria. Un file TonalScript si legge in qualsiasi editor di testo, si può scrivere a mano o con un assistente IA e si apre nell'[editor di TonalScript](https://app.tonalscript.com/?lang=it) come partitura e come suono.
 
-Questa è la grammatica attuale, quella di TonalScript 0.25.17 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
+Questa è la grammatica attuale, quella di TonalScript 0.25.18 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -515,7 +515,9 @@ La maiuscola aggiunge un accento (`S`). `[kx]` suona i due insieme, `(k_s_x_)` �
 
 ## 11. Tablatura per chitarra
 
-Una riga di tablatura indica corde e tasti esatti. Un diagramma tra parentesi graffe elenca le corde dalla più grave (corda 6) alla più acuta (corda 1); `-` lascia muta una corda, `x` è un attacco stoppato. I tasti 0–11 si scrivono `0123456789AB`; un punto sopra aggiunge 12. La durata segue le parentesi.
+Una riga di tablatura indica corde e tasti esatti. Un diagramma tra parentesi graffe elenca le corde dalla più grave (corda 6) alla più acuta (corda 1); `-` lascia muta una corda, `x` è un attacco stoppato. I tasti 0–11 si scrivono `0123456789AB`; un punto sopra aggiunge 12.
+
+Digita `_` o `__` dopo il diagramma. Script mette una o due linee sotto ogni tasto suonato e sotto ogni `x` stoppata. Per esempio, `{-3----}_` diventa `{-3̲----}` e `{0--23-}__` diventa `{0̳--2̳3̳-}`. Per una croma puntata digita `_'`. L’apostrofo si scrive una sola volta, dopo la parentesi di chiusura, come in `{-3̲----}'` o `{-3̲2̲0̲1̲0̲}'`. Una semiminima puntata si scrive `{x32010}'`. Il `-` che prolunga la durata viene per ultimo, come in `{x32010}'-`.
 
 ```tonalscript
 <tempo=80> <4/4> <1=C>
@@ -565,6 +567,7 @@ L’editor mostra alcuni segni come simboli combinati. Le due grafie hanno lo st
 | `19` / `18` | `1̇` / `1̣` |
 | `4#` / `7b` | `4̸` / `7̶` |
 | `1_` / `1__` | `1̲` / `1̳` |
+| `{-3----}_` / `{-32010}_'` | `{-3̲----}` / `{-3̲2̲0̲1̲0̲}'` |
 | `Dv` | `D̸` |
 | `T9` / `T99` | `Ṫ` / `T̈` |
 | `T8` / `T88` | `Ṭ` / `T̤` |
