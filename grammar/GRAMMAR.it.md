@@ -4,7 +4,7 @@
 
 Con TonalScript si scrive la musica come testo semplice: melodia, ritmo, armonia, testo cantato, griglie di accordi, tablatura per chitarra e batteria. Un file TonalScript si legge in qualsiasi editor di testo, si può scrivere a mano o con un assistente IA e si apre nell'[editor di TonalScript](https://app.tonalscript.com/?lang=it) come partitura e come suono.
 
-Questa è la grammatica attuale, quella di TonalScript 0.25.18 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
+Questa è la grammatica attuale, quella di TonalScript 0.25.19 (dicembre 2026), ed è l’unica: una scrittura che non è descritta qui non è TonalScript. Ogni esempio completo in un blocco `tonalscript` è stato verificato con il motore di TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Un documento è una sequenza di righe. I tag si scrivono tra parentesi angolari:
 | `<s> 1 2 3 5 \|` | Una riga di musica: un tag di pentagramma, poi le note. |
 | qualsiasi altra riga di parole | Testo semplice. Non viene mai suonato e non compare in partitura. |
 
-Una riga di note senza tag continua il pentagramma scritto sopra (il pentagramma 1 se non ce n’è nessuno), anche dopo una riga vuota. Inizia ogni riga di musica con il suo tag di pentagramma e non mettere note nei paragrafi di testo.
+Una riga di note senza tag continua il pentagramma della riga subito sopra. Dopo una riga vuota o una riga di parole è testo semplice, come le note scritte dopo un tag che sta da solo, per esempio `<drum>`. Una riga così non viene suonata e l’editor la segnala in un avviso. Inizia ogni riga di musica con il suo tag di pentagramma e non mettere note nei paragrafi di testo.
 
 ### Impostazioni
 
@@ -327,7 +327,11 @@ Le righe di dati seguono il pentagramma a cui si riferiscono. Un nome dopo `:` i
 
 **Testo cantato.** Separa le sillabe con spazi e mantieni le stanghette della musica. Un trattino finale unisce le sillabe di una parola (`Morn- ing`), `_` prolunga la sillaba precedente sulla nota successiva e `*` salta una nota. Un `^` dopo il numero della strofa (`<ly^:s>`, `<ly2^:s.2>`) stampa quella riga sopra il pentagramma, per esempio per un solo che condivide il pentagramma con il coro.
 
+**Più strofe.** `<ly2:s>` sotto `<ly:s>` è la seconda strofa, `<ly3:s>` la terza. Le note con più di una strofa si ripetono da sole (sezione 7). `<lyric-repeat=off>` nella riga delle impostazioni disattiva la ripetizione: tutte le strofe restano stampate e i ritornelli scritti mantengono il loro numero.
+
 **Griglie di accordi.** In una battuta che contiene solo accordi, questi si dividono la battuta in parti uguali: in 4/4 `[C] [G]` mette G sul movimento 3. Se la battuta contiene un prolungamento, una pausa o un segno di ritmo, gli accordi seguono il ritmo delle note: un accordo senza segni vale una semiminima, ogni `-` lo tiene per una semiminima in più e `0` è una pausa di semiminima, quindi `[C] - - [G]` mette G sul movimento 4. `·` nasconde un accordo sul suo movimento. Una riga `<ch>` è solo un’indicazione; per sentire gli accordi, scrivili in un pentagramma.
+
+**Stanghette nelle righe.** Le righe di testo cantato, accordi, funzioni e pedale riprendono le stanghette della loro musica. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` e `>|` valgono lì una stanghetta ciascuna, nel testo cantato anche attaccate a una parola. Solo la riga di musica stabilisce ritornelli e caselle. Per stampare una stanghetta dentro una parola, metti la parola tra virgolette: `"a|b"`. Una battuta vuota in una riga di testo cantato non salta note: scrivi `*` per ogni nota senza sillaba.
 
 **Funzioni in una griglia.** `<fn> T | D' T |` mostra I, V⁷, I in do maggiore. In una riga `<fn>` `D` indica la dominante; in una riga `<ch>` `D` è l’accordo di re maggiore. Una riga `<fn>` segue lo stesso ritmo di una riga di accordi: `<fn> T - - D |` mette I sul movimento 1 e V sul movimento 4, e `T_` o `D__` accorcia una funzione come in un pentagramma. Le parentesi quadre in una riga `<fn>` sono sigle di accordi letterali; scrivi le funzioni senza parentesi.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Ritornello semplice (il passo si suona due volte) |
 | `:\|*3` | Tre esecuzioni in tutto (2–16) |
 | `\|>` … `:\|` | Casella di prima volta. La casella di seconda volta segue il segno di ritornello; `>\|` chiude una seconda casella più lunga, `>\|\|` con la parentesi chiusa. |
-| `%` | Ripete la battuta precedente; da solo nella sua battuta |
+| `%` | Ripete la battuta precedente; da solo nella sua battuta, anche nelle righe di batteria |
 | `\|\|` | Doppia stanghetta |
+| `\|]` | Stanghetta finale |
 | `<m8><d.c. al fine>` | Rimandi a una battuta: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Sezione A dalla battuta 1. `@[>ABBA]` stabilisce l’ordine di esecuzione. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Ripetizione delle strofe.** In ogni voce di un canto la ripetizione automatica va dalla prima all’ultima battuta in cui una nota porta due o più strofe, con tutte le battute intermedie. Se questi passi si sovrappongono in voci diverse, condividono un solo ritornello. Il numero più alto di strofe su una singola nota stabilisce quante volte si suona, fino a 16. Un ritornello scritto ha la precedenza dove si sovrappone ad altre battute. Sulle stesse battute vale il numero più alto, ma con le caselle di prima e seconda volta resta il numero scritto. Qui la musica si suona due volte, una per strofa:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 Una legatura di valore (`~`) sulla prima nota della seconda casella prolunga la nota scritta prima della prima casella, non l’ultima nota della prima casella. Qui entrambe le caselle tengono il C della seconda battuta:
@@ -420,9 +434,11 @@ Una legatura di portamento racchiude due o più note tra asterischi singoli. Ogn
 | `{ca}4` / `{(ca)}4` | Alterazione di cortesia, semplice o tra parentesi; il suono non cambia |
 | `{f0}` … `{f5}` | Numero del dito (0 = corda a vuoto); su un accordo una cifra per nota a partire dal basso: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Numero di corda cerchiato; `{f2}{s3}5` combina i due segni |
-| `·` `·_` `·'` | Pausa invisibile: mantiene il tempo di una voce e non stampa nulla |
+| `·` `·_` `·'` | Pausa invisibile: mantiene il tempo di una voce e non stampa nulla, anche dentro un gruppo irregolare: `(1_·_3_)` |
 
-Gli accenti suonano più forte e le note staccate durano la metà. Una forcella finisce anche prima dell’indicazione dinamica o della forcella successiva della sua parte. Un’indicazione dinamica agisce nella propria voce; una voce senza dinamiche proprie segue quelle delle altre voci del suo pentagramma. `<groove=swing>` o `<groove=inegal>` cambia l’esecuzione, non la notazione. Lo swing ritarda ogni nota che inizia sulla seconda croma di un movimento, anche dopo una nota puntata, una legatura di valore o una pausa.
+Gli accenti suonano più forte e le note staccate durano la metà. Archi, legni e ottoni solisti li modellano come un vero esecutore: lo staccato scatta e si spegne subito, l’accento attacca con forza e poi si placa. Una forcella finisce anche prima dell’indicazione dinamica o della forcella successiva della sua parte. Un’indicazione dinamica agisce nella propria voce; una voce senza dinamiche proprie segue quelle delle altre voci del suo pentagramma. `<groove=swing>` o `<groove=inegal>` cambia l’esecuzione, non la notazione. Lo swing ritarda ogni nota che inizia sulla seconda croma di un movimento, anche dopo una nota puntata, una legatura di valore o una pausa.
+
+Nella vista cde un’indicazione completa ha la precedenza su un abbellimento: `{f}g` è un sol forte. L’acciaccatura fa si scrive `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Le **note guida** si suonano ma non si cantano, per esempio un’introduzione sc
 
 ## 10. Batteria e percussioni
 
-`<d>` è una batteria, `<r>` un pentagramma per percussioni a una linea. Ogni strumento è una lettera; i numeri 1–9 inseriscono le stesse lettere.
+`<d>` è una batteria, `<r>` un pentagramma per percussioni a una linea. Su `<d>` ogni strumento è una lettera; i numeri 1–9 inseriscono le stesse lettere.
 
 | Tasto | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Lettera | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Suono | cassa | rullante | charleston chiuso | tom basso | tom medio | tom alto | crash | ride | charleston aperto |
 
-La maiuscola aggiunge un accento (`S`). `[kx]` suona i due insieme, `(k_s_x_)` è una terzina, `{s}s` un colpo di abbellimento (flam), `{tm}s` un rullo e `0` una pausa. `·` lascia muto un movimento senza stampare una pausa. Su `<r>`, `t` è un tamburello. `<ly:d>` scrive l’alternanza delle mani, per esempio `R L R L`. Altri colpi: `sb` ghost note di rullante, `s#` cross-stick, `k̶` grancassa acustica, `x̶` charleston a pedale e `r̸` campana del ride.
+La maiuscola aggiunge un accento (`S`). `[kx]` suona i due insieme, `(k_s_x_)` è una terzina, `{s}s` un colpo di abbellimento (flam), `{tm}s` un rullo e `0` una pausa. `·` lascia muto un movimento senza stampare una pausa. `<ly:d>` scrive l’alternanza delle mani, per esempio `R L R L`. Altri colpi: `sb` ghost note di rullante, `s#` cross-stick, `kb` grancassa acustica, `xb` charleston a pedale, `r#` campana del ride, `c#` splash e `rb` piatto china.
+
+Su `<r>` i numeri sono strumenti a percussione. `b` o `#` dopo il numero dà un altro suono:
+
+| Numero | da solo | con `b` | con `#` |
+| --- | --- | --- | --- |
+| `1` | maracas | cabasa | vibraslap |
+| `2` | campanaccio | agogô grave | agogô acuto |
+| `3` | triangolo aperto | triangolo smorzato | conga grave |
+| `4` | bongo acuto | bongo grave | conga acuta aperta |
+| `5` | güiro breve | conga acuta smorzata | güiro lungo |
+| `6` | woodblock acuto | woodblock grave | timbale acuto |
+| `7` | battito di mani | fischietto breve | fischietto lungo |
+| `8` | claves | cuíca smorzata | timbale grave |
+| `9` | tamburello | tamburello smorzato | cuíca aperta |
+
+Le lettere della batteria valgono anche su `<r>`, dove `t` è un tamburello. Su `<d>` uno strumento a percussione si scrive con il suo nome tra parentesi graffe, per esempio `{claves}`, `{hi-bongo}` o `{hand-clap}`.
+
+**Segni di espressione.** Entrambe le righe accettano `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` e le dinamiche, le forcelle e gli intervalli di note della sezione 9: `{mf}c--- | {f}c--- |` o `{st}1 2{/st} {ac}8 {fe}0 |`. Un accento rende più forte lo stesso suono. Le legature di frase e gli abbellimenti di altezza come `{tr}` qui non si usano.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ Su un pentagramma di chitarra i numeri di dito e di corda (sezione 9) guidano la
 | Tag | Effetto |
 | --- | --- |
 | `<voicing=full>` | Smart voicing (disposizione intelligente degli accordi): le funzioni scelgono una condotta delle voci scorrevole lungo la frase. Le note acute e i bassi scritti restano fissi. |
-| `<voicing=off>` | Predefinito: ogni funzione usa la sua posizione stretta sotto la nota acuta. |
+| `<voicing=off>` | Predefinito: ogni funzione usa la sua posizione stretta sotto la nota acuta. Se quattro voci non possono contenere tutte le note, si omette prima la quinta giusta, poi la fondamentale di un accordo di settima. La terza e la settima restano, e un avviso segnala la nota mancante. |
 | `<fifth=omit>` / `<fifth=keep>` | Smart voicing può omettere la quinta giusta / la mantiene |
 | `<doubling=omit>` / `<doubling=allow>` | Nessuna nota raddoppiata nelle voci interne, in nessuna ottava / raddoppi ammessi |
 | `<third=omit>` | Disposizione a power chord |

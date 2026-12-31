@@ -4,7 +4,7 @@
 
 TonalScript permet d’écrire la musique en texte brut : mélodie, rythme, harmonie, paroles, grilles d’accords, tablature de guitare et batterie. Un fichier TonalScript se lit dans n’importe quel éditeur de texte, s’écrit à la main ou avec un assistant IA, et s’ouvre dans l'[éditeur TonalScript](https://app.tonalscript.com/?lang=fr), qui en donne la partition et le son.
 
-Voici la grammaire actuelle, celle de TonalScript 0.25.18 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
+Voici la grammaire actuelle, celle de TonalScript 0.25.19 (décembre 2026). C’est la seule : une écriture qui n’est pas décrite ici n’est pas du TonalScript. Chaque exemple complet présenté dans un bloc `tonalscript` a été vérifié avec le moteur TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Un document est une suite de lignes. Les balises s’écrivent entre chevrons :
 | `<s> 1 2 3 5 \|` | Une ligne de musique : une balise de portée, puis des notes. |
 | toute autre ligne de mots | Texte simple. Il n’est jamais joué et n’apparaît pas dans la partition. |
 
-Une ligne de notes sans balise continue la portée écrite au-dessus (la portée 1 s’il n’y en a pas), même après une ligne vide. Commencez chaque ligne de musique par sa balise de portée et ne mettez pas de notes dans les paragraphes de texte.
+Une ligne de notes sans balise continue la portée de la ligne placée juste au-dessus. Après une ligne vide ou une ligne de mots, c’est du texte simple, comme les notes écrites après une balise qui reste seule, par exemple `<drum>`. Une telle ligne n’est pas jouée et l’éditeur la signale dans un message. Commencez chaque ligne de musique par sa balise de portée et ne mettez pas de notes dans les paragraphes de texte.
 
 ### Réglages
 
@@ -327,7 +327,11 @@ Les lignes de données suivent la portée à laquelle elles se rapportent. Un no
 
 **Paroles.** Séparez les syllabes par des espaces et gardez les barres de mesure de la musique. Un trait d’union à la fin d’une syllabe la relie à la suite du mot (`Morn- ing`), `_` prolonge la syllabe précédente sur la note suivante et `*` saute une note. Un `^` après le numéro de couplet (`<ly^:s>`, `<ly2^:s.2>`) imprime cette ligne au-dessus de la portée, par exemple pour un solo qui partage une portée avec le chœur.
 
+**Plusieurs couplets.** `<ly2:s>` sous `<ly:s>` est le deuxième couplet, `<ly3:s>` le troisième. Les notes qui portent plusieurs couplets se répètent d’elles-mêmes (section 7). `<lyric-repeat=off>` dans la ligne de réglages désactive cette répétition : tous les couplets restent imprimés et les reprises écrites gardent leur nombre.
+
 **Grilles d’accords.** Dans une mesure qui ne contient que des accords, ceux-ci se partagent la mesure à parts égales : en 4/4, `[C] [G]` place G sur le temps 3. Si la mesure contient une tenue, un silence ou un signe de rythme, les accords suivent le rythme des notes : un accord sans signe vaut une noire, chaque `-` le tient une noire de plus et `0` est un soupir ; `[C] - - [G]` place donc G sur le temps 4. `·` masque un accord à son temps. Une ligne `<ch>` n’est qu’un affichage ; pour entendre des accords, écrivez-les sur une portée.
+
+**Barres de mesure dans les lignes.** Les lignes de paroles, d’accords, de fonctions et de pédale reprennent les barres de mesure de leur musique. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` et `>|` y comptent chacune pour une barre, même collées à un mot dans les paroles. Seule la ligne de musique fixe les reprises et les voltas. Pour imprimer une barre dans un mot, mettez le mot entre guillemets droits : `"a|b"`. Une mesure vide dans une ligne de paroles ne saute aucune note : écrivez `*` pour chaque note sans syllabe.
 
 **Fonctions dans une grille.** `<fn> T | D' T |` affiche I, V⁷, I en do majeur. Dans une ligne `<fn>`, `D` est la dominante ; dans une ligne `<ch>`, `D` est l’accord de ré majeur. Une ligne `<fn>` suit le même rythme qu’une ligne d’accords : `<fn> T - - D |` place I sur le temps 1 et V sur le temps 4, et `T_` ou `D__` abrège une fonction comme sur une portée. Les crochets dans une ligne `<fn>` sont des symboles d’accords littéraux ; écrivez les fonctions sans crochets.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Reprise simple (le passage est joué deux fois) |
 | `:\|*3` | Trois passages en tout (de 2 à 16) |
 | `\|>` … `:\|` | Première volta (1re fois). La seconde volta (2de fois) suit la barre de reprise ; `>\|` termine une seconde volta plus longue, `>\|\|` avec un crochet fermé. |
-| `%` | Répète la mesure précédente ; seul dans sa mesure |
+| `%` | Répète la mesure précédente ; seul dans sa mesure, aussi dans les lignes de batterie |
 | `\|\|` | Double barre |
+| `\|]` | Barre finale |
 | `<m8><d.c. al fine>` | Renvois à une mesure : `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Section A à partir de la mesure 1. `@[>ABBA]` fixe l’ordre d’exécution. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Reprise des couplets.** Dans chaque voix d’un chant, la reprise automatique va de la première à la dernière mesure où une note porte au moins deux couplets, avec toutes les mesures intermédiaires. Si de tels passages se chevauchent dans plusieurs voix, ils partagent une seule reprise. Le plus grand nombre de couplets sur une même note fixe le nombre de passages, jusqu’à 16. Une reprise écrite a la priorité lorsqu’elle chevauche d’autres mesures. Sur les mêmes mesures, le nombre le plus élevé s’applique, sauf avec une première et une seconde volta, qui gardent le nombre écrit. Ici, la musique est jouée deux fois, une par couplet :
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 Une liaison de prolongation (`~`) sur la première note de la seconde volta prolonge la note écrite avant la première volta, et non la dernière note de la première volta. Ici, les deux voltas tiennent le C de la deuxième mesure :
@@ -420,9 +434,11 @@ Une liaison d’expression entoure deux notes ou plus d’astérisques simples. 
 | `{ca}4` / `{(ca)}4` | Altération de précaution, simple ou entre parenthèses ; le son ne change pas |
 | `{f0}` … `{f5}` | Numéro de doigt (0 = corde à vide) ; sur un accord, un chiffre par note à partir du bas : `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Numéro de corde cerclé ; `{f2}{s3}5` combine les deux |
-| `·` `·_` `·'` | Silence invisible : garde le temps d’une voix et n’imprime rien |
+| `·` `·_` `·'` | Silence invisible : garde le temps d’une voix et n’imprime rien, aussi dans un n-olet : `(1_·_3_)` |
 
-Les accents se jouent plus fort et les notes staccato durent moitié moins. Un soufflet se termine aussi avant la nuance ou le soufflet suivant de sa partie. Une nuance agit dans sa propre voix ; une voix sans nuances propres suit celles des autres voix de sa portée. `<groove=swing>` ou `<groove=inegal>` change l’interprétation, pas la notation. Le swing retarde chaque note qui commence sur la seconde croche d’un temps, même après une note pointée, une liaison de prolongation ou un silence.
+Les accents se jouent plus fort et les notes staccato durent moitié moins. Les cordes, bois et cuivres solistes leur donnent la forme d’un vrai jeu : une note staccato jaillit et retombe aussitôt, un accent attaque avec force puis s’apaise. Un soufflet se termine aussi avant la nuance ou le soufflet suivant de sa partie. Une nuance agit dans sa propre voix ; une voix sans nuances propres suit celles des autres voix de sa portée. `<groove=swing>` ou `<groove=inegal>` change l’interprétation, pas la notation. Le swing retarde chaque note qui commence sur la seconde croche d’un temps, même après une note pointée, une liaison de prolongation ou un silence.
+
+Dans l’affichage cde, un signe complet passe avant une petite note : `{f}g` est un sol forte. La petite note fa s’écrit `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Les **notes de réplique** sont jouées mais pas chantées, par exemple une intr
 
 ## 10. Batterie et percussion
 
-`<d>` est une batterie, `<r>` une portée de percussion à une ligne. Chaque instrument correspond à une lettre ; les chiffres de 1 à 9 saisissent les mêmes lettres.
+`<d>` est une batterie, `<r>` une portée de percussion à une ligne. Sur `<d>`, chaque instrument correspond à une lettre ; les chiffres de 1 à 9 saisissent les mêmes lettres.
 
 | Touche | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Lettre | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Son | grosse caisse | caisse claire | charleston fermé | tom basse | tom médium | tom aigu | crash | ride | charleston ouvert |
 
-Une majuscule ajoute un accent (`S`). `[kx]` fait sonner les deux ensemble, `(k_s_x_)` est un triolet, `{s}s` une frappe d’ornement (fla), `{tm}s` un roulement et `0` un silence. `·` garde un temps muet sans imprimer de silence. Sur `<r>`, `t` est un tambourin. `<ly:d>` note le doigté des baguettes, par exemple `R L R L`. Autres frappes : `sb` note fantôme de caisse claire, `s#` cross-stick, `k̶` grosse caisse acoustique, `x̶` charleston au pied et `r̸` cloche de la ride.
+Une majuscule ajoute un accent (`S`). `[kx]` fait sonner les deux ensemble, `(k_s_x_)` est un triolet, `{s}s` une frappe d’ornement (fla), `{tm}s` un roulement et `0` un silence. `·` garde un temps muet sans imprimer de silence. `<ly:d>` note le doigté des baguettes, par exemple `R L R L`. Autres frappes : `sb` note fantôme de caisse claire, `s#` cross-stick, `kb` grosse caisse acoustique, `xb` charleston au pied, `r#` cloche de la ride, `c#` splash et `rb` cymbale chinoise.
+
+Sur `<r>`, les chiffres sont des instruments de percussion. `b` ou `#` après le chiffre donne un autre son :
+
+| Chiffre | seul | avec `b` | avec `#` |
+| --- | --- | --- | --- |
+| `1` | maracas | cabasa | vibraslap |
+| `2` | cloche à vache | agogô grave | agogô aigu |
+| `3` | triangle ouvert | triangle étouffé | conga grave |
+| `4` | bongo aigu | bongo grave | conga aiguë ouverte |
+| `5` | güiro court | conga aiguë étouffée | güiro long |
+| `6` | wood-block aigu | wood-block grave | timbale aiguë |
+| `7` | claquement de mains | sifflet court | sifflet long |
+| `8` | claves | cuíca étouffée | timbale grave |
+| `9` | tambourin | tambourin étouffé | cuíca ouverte |
+
+Les lettres de la batterie s’emploient aussi sur `<r>`, où `t` est un tambourin. Sur `<d>`, un instrument de percussion s’écrit par son nom entre accolades, par exemple `{claves}`, `{hi-bongo}` ou `{hand-clap}`.
+
+**Signes d’expression.** Les deux lignes acceptent `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` ainsi que les nuances, soufflets et plages de la section 9 : `{mf}c--- | {f}c--- |` ou `{st}1 2{/st} {ac}8 {fe}0 |`. Un accent rend le même son plus fort. Les liaisons d’expression et les ornements de hauteur comme `{tr}` n’ont pas leur place ici.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ Sur une portée de guitare, les numéros de doigt et de corde (section 9) guiden
 | Balise | Effet |
 | --- | --- |
 | `<voicing=full>` | Smart voicing (voicing intelligent) : les fonctions choisissent une conduite des voix fluide sur toute la phrase. Les notes supérieures et les basses écrites restent fixes. |
-| `<voicing=off>` | Par défaut : chaque fonction utilise sa disposition serrée sous sa note supérieure. |
+| `<voicing=off>` | Par défaut : chaque fonction utilise sa disposition serrée sous sa note supérieure. Si quatre voix ne peuvent pas contenir toutes les notes, la quinte juste est omise en premier, puis la fondamentale d’un accord de septième. La tierce et la septième restent, et un message signale la note manquante. |
 | `<fifth=omit>` / `<fifth=keep>` | Smart voicing peut omettre la quinte juste / la garde |
 | `<doubling=omit>` / `<doubling=allow>` | Pas de note doublée dans les voix intérieures, à aucune octave / doublures permises |
 | `<third=omit>` | Disposition en power chord |

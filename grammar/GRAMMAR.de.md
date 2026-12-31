@@ -4,7 +4,7 @@
 
 Mit TonalScript schreibst du Musik als Klartext: Melodie, Rhythmus, Harmonie, Liedtext, Akkordsymbole, Gitarrentabulatur und Schlagzeug. Eine TonalScript-Datei lässt sich in jedem Texteditor lesen und von Hand oder mit einem KI-Assistenten schreiben. Der [TonalScript-Editor](https://app.tonalscript.com/?lang=de) öffnet sie als Noten und als Klang.
 
-Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.18 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
+Dies ist die aktuelle Grammatik, Stand TonalScript 0.25.19 (Dezember 2026), und die einzige: Eine Schreibweise, die hier nicht beschrieben ist, gehört nicht zu TonalScript. Alle vollständigen Beispiele in einem `tonalscript`-Block wurden mit der TonalScript-Engine geprüft.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Ein Dokument besteht aus Zeilen. Tags stehen in spitzen Klammern: `<tempo=84>`, 
 | `<s> 1 2 3 5 \|` | Eine Musikzeile: erst das Systemtag, dann die Noten. |
 | jede andere Textzeile | Klartext. Er wird nie gespielt und erscheint nicht in den Noten. |
 
-Eine Notenzeile ohne Tag setzt das System fort, das darüber steht, auch nach einer Leerzeile. Gibt es keines, gehört sie zu System 1. Beginne jede Musikzeile mit ihrem Systemtag und setze keine Noten in einen Textabsatz.
+Eine Notenzeile ohne Tag setzt das System der Zeile direkt darüber fort. Nach einer Leerzeile oder einer Textzeile ist sie Klartext, ebenso Noten hinter einem Tag, das allein steht, etwa `<drum>`. Eine solche Zeile wird nicht gespielt, und der Editor nennt sie in einem Hinweis. Beginne jede Musikzeile mit ihrem Systemtag und setze keine Noten in einen Textabsatz.
 
 ### Einstellungen
 
@@ -327,7 +327,11 @@ Datenzeilen folgen auf das System, zu dem sie gehören. Eine Angabe nach `:` nen
 
 **Liedtext.** Trenne Silben mit Leerzeichen und übernimm die Taktstriche der Musik. Ein Bindestrich am Ende verbindet die Silben eines Wortes (`Morn- ing`), `_` verlängert die vorige Silbe über die nächste Note, und `*` überspringt eine Note. Ein `^` hinter der Strophe (`<ly^:s>`, `<ly2^:s.2>`) druckt diese Zeile über das System, etwa für ein Solo, das sich ein System mit dem Chor teilt.
 
+**Weitere Strophen.** `<ly2:s>` unter `<ly:s>` ist die zweite Strophe, `<ly3:s>` die dritte. Noten mit mehr als einer Strophe wiederholen sich von selbst (Abschnitt 7). `<lyric-repeat=off>` in der Einstellungszeile schaltet das ab: Alle Strophen werden weiterhin gedruckt, und geschriebene Wiederholungen behalten ihre Anzahl.
+
 **Akkordsymbole.** Stehen in einem Takt nur Akkorde, teilen sie ihn gleichmäßig: In 4/4 setzt `[C] [G]` das G auf Schlag 3. Steht im Takt ein Haltezeichen, eine Pause oder ein Rhythmuszeichen, gelten Notenwerte: Ein Akkord ohne Zeichen dauert eine Viertel, jedes `-` hält ihn eine Viertel länger, und `0` ist eine Viertelpause. `[C] - - [G]` setzt das G also auf Schlag 4. `·` blendet einen Akkord auf seinem Schlag aus. Eine `<ch>`-Zeile ist nur Beschriftung. Damit Akkorde klingen, schreibe sie in ein System.
+
+**Taktstriche in Zusatzzeilen.** Liedtext-, Akkord-, Funktions- und Pedalzeilen übernehmen die Taktstriche ihrer Musik. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` und `>|` zählen dort je als ein Taktstrich, im Liedtext auch direkt an einem Wort. Nur die Musikzeile legt Wiederholungen und Klammern fest. Soll der Strich im Wort gedruckt werden, setze das Wort in Anführungszeichen: `"a|b"`. Ein leerer Takt in einer Liedtextzeile überspringt keine Noten: Schreibe `*` für jede Note ohne Silbe.
 
 **Funktionen als Beschriftung.** `<fn> T | D' T |` ergibt in C die Stufen I, V⁷, I. In einer `<fn>`-Zeile bedeutet `D` die Dominante, in einer `<ch>`-Zeile ist `D` der D-Dur-Akkord. Für eine `<fn>`-Zeile gilt derselbe Rhythmus wie für eine Akkordzeile: `<fn> T - - D |` setzt I auf Schlag 1 und V auf Schlag 4, und `T_` oder `D__` verkürzt eine Funktion wie im System. Klammern in einer `<fn>`-Zeile sind wörtliche Akkordsymbole. Schreibe Funktionen ohne Klammern.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Einmal wiederholen (zwei Durchgänge) |
 | `:\|*3` | Insgesamt drei Durchgänge (2–16) |
 | `\|>` … `:\|` | Erste Klammer. Die zweite Klammer folgt auf das Wiederholungszeichen. `>\|` beendet eine längere zweite Klammer, `>\|\|` mit geschlossener Klammer. |
-| `%` | Vorigen Takt wiederholen, allein in seinem Takt |
+| `%` | Vorigen Takt wiederholen, allein in seinem Takt; auch in Schlagzeugzeilen |
 | `\|\|` | Doppelstrich |
+| `\|]` | Schlussstrich |
 | `<m8><d.c. al fine>` | Sprünge an einem Takt: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Abschnitt A ab Takt 1. `@[>ABBA]` legt die Spielreihenfolge fest. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Wiederholung für Strophen.** In jeder Stimme eines Liedes reicht die automatische Wiederholung vom ersten bis zum letzten Takt, in dem eine Note zwei oder mehr Strophen trägt, samt allen Takten dazwischen. Überlappen sich solche Abschnitte in verschiedenen Stimmen, teilen sie sich eine Wiederholung. Die größte Zahl von Strophen auf einer einzelnen Note bestimmt die Zahl der Durchgänge, höchstens 16. Eine geschriebene Wiederholung hat Vorrang, wo sie sich mit einem anderen Taktbereich überschneidet. Bei gleichem Bereich gilt die höhere Zahl, nur bei erster und zweiter Klammer bleibt die geschriebene Zahl. Hier erklingt die Musik zweimal, einmal je Strophe:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 Ein Haltebogen (`~`) auf der ersten Note der zweiten Klammer setzt die Note fort, die vor der ersten Klammer steht, nicht die letzte Note der ersten Klammer. Hier halten beide Klammern das C des zweiten Takts:
@@ -420,9 +434,11 @@ Ein Bindebogen umschließt zwei oder mehr Noten mit einfachen Sternen. Jedes and
 | `{ca}4` / `{(ca)}4` | Warnvorzeichen, ohne oder in Klammern. Der Klang bleibt unverändert. |
 | `{f0}` … `{f5}` | Fingersatzziffer (0 = leere Saite). Bei einem Akkord eine Ziffer pro Note von unten: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Saitennummer im Kreis. `{f2}{s3}5` verbindet beides. |
-| `·` `·_` `·'` | Unsichtbare Pause: hält den Zeitverlauf einer Stimme ein und druckt nichts |
+| `·` `·_` `·'` | Unsichtbare Pause: hält den Zeitverlauf einer Stimme ein und druckt nichts, auch in einer Triole oder anderen Gruppe: `(1_·_3_)` |
 
-Akzente klingen lauter, Staccato-Noten halb so lang. Eine Gabel endet auch vor der nächsten Dynamikangabe oder Gabel ihrer Stimme. Eine Dynamikangabe wirkt in ihrer eigenen Stimme. Eine Stimme ohne eigene Dynamik folgt den Angaben der anderen Stimmen in ihrem System. `<groove=swing>` oder `<groove=inegal>` ändert die Ausführung, nicht die Notation. Swing verzögert jede Note, die auf einer Offbeat-Achtel beginnt, auch nach einer punktierten Note, einem Haltebogen oder einer Pause.
+Akzente klingen lauter, Staccato-Noten halb so lang. Solostreicher, Holz- und Blechbläser gestalten beides wie echte Spieler: Eine Staccato-Note springt an und verklingt sofort, ein Akzent setzt kräftig ein und beruhigt sich. Eine Gabel endet auch vor der nächsten Dynamikangabe oder Gabel ihrer Stimme. Eine Dynamikangabe wirkt in ihrer eigenen Stimme. Eine Stimme ohne eigene Dynamik folgt den Angaben der anderen Stimmen in ihrem System. `<groove=swing>` oder `<groove=inegal>` ändert die Ausführung, nicht die Notation. Swing verzögert jede Note, die auf einer Offbeat-Achtel beginnt, auch nach einer punktierten Note, einem Haltebogen oder einer Pause.
+
+In der cde-Ansicht hat ein vollständiges Zeichenkürzel Vorrang vor einem Vorschlag: `{f}g` ist ein G im Forte. Den Vorschlag F schreibst du als `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Akzente klingen lauter, Staccato-Noten halb so lang. Eine Gabel endet auch vor d
 
 ## 10. Schlagzeug und Perkussion
 
-`<d>` ist ein Schlagzeug, `<r>` ein einzeiliges Perkussionssystem. Jedes Instrument hat einen Buchstaben. Die Zahlen 1–9 geben dieselben Buchstaben ein.
+`<d>` ist ein Schlagzeug, `<r>` ein einzeiliges Perkussionssystem. In `<d>` hat jedes Instrument einen Buchstaben. Die Zahlen 1–9 geben dieselben Buchstaben ein.
 
 | Taste | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Buchstabe | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Klang | Bassdrum | Snare | geschlossene Hi-Hat | tiefes Tom | mittleres Tom | hohes Tom | Crashbecken | Ridebecken | offene Hi-Hat |
 
-Ein Großbuchstabe setzt einen Akzent (`S`). `[kx]` schlägt beides zusammen, `(k_s_x_)` ist eine Triole, `{s}s` ein Vorschlag, `{tm}s` ein Wirbel und `0` eine Pause. `·` lässt einen Schlag still, ohne eine Pause zu zeichnen. In `<r>` ist `t` ein Tamburin. `<ly:d>` schreibt den Handsatz wie `R L R L`. Weitere Anschläge: `sb` Ghost Note auf der Snare, `s#` Cross-Stick, `k̶` akustische Bassdrum, `x̶` Hi-Hat mit dem Pedal und `r̸` Glocke des Ridebeckens.
+Ein Großbuchstabe setzt einen Akzent (`S`). `[kx]` schlägt beides zusammen, `(k_s_x_)` ist eine Triole, `{s}s` ein Vorschlag, `{tm}s` ein Wirbel und `0` eine Pause. `·` lässt einen Schlag still, ohne eine Pause zu zeichnen. `<ly:d>` schreibt den Handsatz wie `R L R L`. Weitere Anschläge: `sb` Ghost Note auf der Snare, `s#` Cross-Stick, `kb` akustische Bassdrum, `xb` Hi-Hat mit dem Pedal, `r#` Glocke des Ridebeckens, `c#` Splashbecken und `rb` Chinabecken.
+
+In `<r>` stehen die Zahlen für Perkussionsinstrumente. `b` oder `#` hinter der Zahl ergibt je einen weiteren Klang:
+
+| Zahl | allein | mit `b` | mit `#` |
+| --- | --- | --- | --- |
+| `1` | Maracas | Cabasa | Vibraslap |
+| `2` | Cowbell | Tiefe Agogô | Hohe Agogô |
+| `3` | Triangel offen | Triangel gedämpft | Tiefe Conga |
+| `4` | Hohe Bongo | Tiefe Bongo | Hohe Conga offen |
+| `5` | Güiro kurz | Hohe Conga gedämpft | Güiro lang |
+| `6` | Hoher Holzblock | Tiefer Holzblock | Hohe Timbale |
+| `7` | Händeklatschen | Kurzer Pfiff | Langer Pfiff |
+| `8` | Claves | Cuíca gedämpft | Tiefe Timbale |
+| `9` | Tamburin | Gedämpftes Tamburin | Cuíca offen |
+
+Die Buchstaben des Schlagzeugs gelten auch in `<r>`, und `t` ist dort ein Tamburin. In `<d>` schreibst du ein Perkussionsinstrument mit seinem Namen in geschweiften Klammern, etwa `{claves}`, `{hi-bongo}` oder `{hand-clap}`.
+
+**Vortragszeichen.** Beide Zeilen nehmen `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` sowie Dynamik, Gabeln und Bereiche aus Abschnitt 9 an: `{mf}c--- | {f}c--- |` oder `{st}1 2{/st} {ac}8 {fe}0 |`. Ein Akzent macht denselben Klang lauter. Bindebögen und Verzierungen mit Tonhöhe wie `{tr}` gehören nicht hierher.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ In einem Gitarrensystem steuern Fingersatz- und Saitennummern (Abschnitt 9) die 
 | Tag | Wirkung |
 | --- | --- |
 | `<voicing=full>` | Automatische Stimmführung: Funktionen erhalten über eine ganze Phrase eine fließende Stimmführung. Geschriebene oberste Töne und Basstöne bleiben fest. |
-| `<voicing=off>` | Voreinstellung: Jede Funktion steht in enger Lage unter ihrem obersten Ton. |
+| `<voicing=off>` | Voreinstellung: Jede Funktion steht in enger Lage unter ihrem obersten Ton. Passen nicht alle Töne in vier Stimmen, entfällt zuerst die reine Quinte, dann der Grundton eines Septakkords. Terz und Septime bleiben, und ein Hinweis meldet den fehlenden Ton. |
 | `<fifth=omit>` / `<fifth=keep>` | Die automatische Stimmführung darf die reine Quinte weglassen / behält sie bei |
 | `<doubling=omit>` / `<doubling=allow>` | Keine wiederholten Tonklassen in den Mittelstimmen / Verdopplungen erlaubt |
 | `<third=omit>` | Powerchord ohne Terz |

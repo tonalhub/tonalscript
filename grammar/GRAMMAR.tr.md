@@ -4,7 +4,7 @@
 
 TonalScript müziği düz metinle yazar: melodi, ritim, armoni, şarkı sözleri, akor şeması, gitar tablatürü ve davul. TonalScript dosyası her metin düzenleyicisinde okunur, elle ya da bir yapay zekâ asistanıyla yazılır ve [TonalScript düzenleyicisinde](https://app.tonalscript.com/?lang=tr) nota ve ses olarak açılır.
 
-Bu belge, TonalScript 0.25.18 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
+Bu belge, TonalScript 0.25.19 (Aralık 2026) itibarıyla güncel ve tek dil bilgisidir: Burada anlatılmayan bir yazım TonalScript değildir. `tonalscript` bloğu içindeki bütün tam örnekler TonalScript motoruyla denetlenmiştir.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Bir belge art arda gelen satırlardan oluşur. Etiketler açılı ayraç içinde
 | `<s> 1 2 3 5 \|` | Müzik satırı: önce porte etiketi, sonra notalar. |
 | sözcüklerden oluşan başka her satır | Düz metin. Hiçbir zaman çalınmaz ve partisyonda görünmez. |
 
-Etiketsiz bir nota satırı, arada boş satır olsa bile üstünde yazılı porteyi sürdürür (porte yoksa 1. porteye aittir). Her müzik satırına porte etiketiyle başlayın ve düzyazı paragraflarının içine nota yazmayın.
+Etiketsiz bir nota satırı, hemen üstündeki satırın portesini sürdürür. Boş bir satırdan veya sözcüklerden oluşan bir satırdan sonra düz metindir; `<drum>` gibi tek başına duran bir etiketten sonra yazılan notalar da öyledir. Böyle bir satır çalınmaz ve düzenleyici onu bir bildirimde gösterir. Her müzik satırına porte etiketiyle başlayın ve düzyazı paragraflarının içine nota yazmayın.
 
 ### Ayarlar
 
@@ -327,7 +327,11 @@ Veri satırları, ait oldukları portenin ardından gelir. `:` işaretinden sonr
 
 **Şarkı sözleri.** Heceleri boşlukla ayırın ve müziğin ölçü çizgilerini koruyun. Hecenin sonundaki kısa çizgi sözcüğü birleştirir (`Morn- ing`), `_` önceki heceyi sonraki nota boyunca uzatır, `*` bir notayı atlar. Kıtadan sonraki `^` (`<ly^:s>`, `<ly2^:s.2>`) o satırı portenin üstüne basar; örneğin koroyla aynı porteyi paylaşan bir solo için.
 
+**Birden çok kıta.** `<ly:s>` altındaki `<ly2:s>` ikinci kıta, `<ly3:s>` üçüncü kıtadır. Birden çok kıtası olan notalar kendiliğinden tekrarlanır (7. bölüm). Ayar satırına yazılan `<lyric-repeat=off>` bunu kapatır: Bütün kıtalar yine basılır, yazdığınız tekrarlar sayısını korur.
+
 **Akor şemaları.** Yalnızca akorlardan oluşan ölçüde akorlar ölçüyü eşit böler: 4/4’te `[C] [G]`, G akorunu 3. vuruşa koyar. Ölçüde uzatma, sus veya ritim işareti varsa akorlar nota ritmine uyar: İşaretsiz akor dörtlüktür, her `-` onu bir dörtlük uzatır, `0` dörtlük sustur. Buna göre `[C] - - [G]`, G akorunu 4. vuruşa koyar. `·`, akoru kendi vuruşunda gizler. `<ch>` satırı yalnızca yazıdır; akorları duymak için onları bir porteye yazın.
+
+**Satırlardaki ölçü çizgileri.** Söz, akor, işlev ve pedal satırları, müziklerinin ölçü çizgilerini yineler. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` ve `>|` orada birer ölçü çizgisi sayılır; sözlerde bir sözcüğe bitişik olsalar bile. Tekrarları ve dolapları yalnızca müzik satırı belirler. Sözcüğün içinde çizgi basmak için sözcüğü tırnak içine alın: `"a|b"`. Söz satırındaki boş ölçü hiçbir notayı atlamaz: Hecesi olmayan her nota için `*` yazın.
 
 **Şemada işlevler.** `<fn> T | D' T |`, C tonunda I, V⁷, I yazar. `<fn>` satırında `D` dominant demektir; `<ch>` satırında ise `D`, re majör akorudur. `<fn>` satırı akor satırıyla aynı ritme uyar: `<fn> T - - D |`, I’i 1. vuruşa, V’i 4. vuruşa koyar; `T_` veya `D__` işlevi portedeki gibi kısaltır. `<fn>` satırında köşeli ayraçlar gerçek akor simgeleridir; işlevleri ayraçsız yazın.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Bir kez tekrar (toplam iki çalış) |
 | `:\|*3` | Toplam üç çalış (2–16) |
 | `\|>` … `:\|` | Birinci dolap. İkinci dolap tekrar işaretinden sonra gelir. `>\|` daha uzun bir ikinci dolabı bitirir, `>\|\|` ise kapalı köşeyle bitirir. |
-| `%` | Önceki ölçüyü yineler, ölçüsünde tek başına durur |
+| `%` | Önceki ölçüyü yineler, ölçüsünde tek başına durur; davul satırlarında da geçerlidir |
 | `\|\|` | Çift çizgi |
+| `\|]` | Bitiş çizgisi |
 | `<m8><d.c. al fine>` | Bir ölçüdeki atlamalar: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | 1. ölçüden başlayan A bölümü. `@[>ABBA]` çalma sırasını belirler. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Kıta tekrarı.** Şarkının her sesinde otomatik tekrar, bir notada iki veya daha çok kıta bulunan ilk ölçüden bu tür son ölçüye kadar sürer; aradaki bütün ölçüler de buna dahildir. Farklı seslerdeki bu bölümler çakışırsa tek bir tekrarı paylaşır. Tek bir notadaki en yüksek kıta sayısı, kaç kez çalınacağını belirler (en çok 16). Yazılmış bir tekrar, başka bir ölçü aralığıyla çakıştığında önceliklidir. Aynı aralıkta büyük olan sayı geçerlidir; ancak birinci ve ikinci dolap varsa yazılan sayı korunur. Burada müzik, her kıta için bir kez olmak üzere iki kez çalınır:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 İkinci dolabın ilk notasındaki uzatma bağı (`~`), birinci dolabın son notasını değil, birinci dolaptan önce yazılan notayı sürdürür. Burada iki dolap da ikinci ölçüdeki C sesini uzatır:
@@ -420,9 +434,11 @@ Legato bağı, iki veya daha çok notayı tek yıldızlar arasına alır. Öteki
 | `{ca}4` / `{(ca)}4` | Hatırlatma amaçlı değiştirme işareti, ayraçsız veya ayraç içinde; ses değişmez |
 | `{f0}` … `{f5}` | Parmak numarası (0 = boş tel); akorda her notaya alttan başlayarak bir rakam: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Daire içinde tel numarası; `{f2}{s3}5` ikisini birleştirir |
-| `·` `·_` `·'` | Görünmez sus: sesin zamanını korur, hiçbir şey basmaz |
+| `·` `·_` `·'` | Görünmez sus: sesin zamanını korur, hiçbir şey basmaz, üçleme gibi grupların içinde de kullanılır: `(1_·_3_)` |
 
-Aksanlı notalar daha güçlü, staccato notalar yarı uzunlukta çalınır. Çatal, kendi partisindeki bir sonraki nüanstan veya çataldan önce de biter. Nüans kendi sesinde geçerlidir; kendine ait nüansı olmayan ses, portesindeki öbür seslerin işaretlerine uyar. `<groove=swing>` veya `<groove=inegal>` notayı değil, çalınışı değiştirir. Swing, zayıf zamandaki sekizlikte başlayan her notayı geciktirir; noktalı notadan, uzatma bağından veya sustan sonra da.
+Aksanlı notalar daha güçlü, staccato notalar yarı uzunlukta çalınır. Solo yaylılar, tahta ve bakır üflemeliler ikisini de gerçek çalıcılar gibi biçimlendirir: Staccato nota birden yükselip hemen söner, aksan güçlü başlayıp yatışır. Çatal, kendi partisindeki bir sonraki nüanstan veya çataldan önce de biter. Nüans kendi sesinde geçerlidir; kendine ait nüansı olmayan ses, portesindeki öbür seslerin işaretlerine uyar. `<groove=swing>` veya `<groove=inegal>` notayı değil, çalınışı değiştirir. Swing, zayıf zamandaki sekizlikte başlayan her notayı geciktirir; noktalı notadan, uzatma bağından veya sustan sonra da.
+
+cde görünümünde tamamlanmış bir işaret, çarpma notasından önce gelir: `{f}g` forte çalınan sol demektir. Çarpma notası fa `{f_}g` olarak yazılır.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Aksanlı notalar daha güçlü, staccato notalar yarı uzunlukta çalınır. Ça
 
 ## 10. Davul ve vurmalılar
 
-`<d>` davul seti, `<r>` tek çizgili vurmalı portesidir. Her çalgı bir harftir; 1–9 sayıları aynı harfleri yazar.
+`<d>` davul seti, `<r>` tek çizgili vurmalı portesidir. `<d>` üzerinde her çalgı bir harftir; 1–9 sayıları aynı harfleri yazar.
 
 | Tuş | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Harf | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Ses | bas davul (kick) | trampet | kapalı hi-hat | alçak tom | orta tom | yüksek tom | crash zili | ride zili | açık hi-hat |
 
-Büyük harf aksan ekler (`S`). `[kx]` birlikte vuruştur, `(k_s_x_)` üçleme, `{s}s` çarpma vuruşu, `{tm}s` trampet tremolosu (roll) ve `0` sustur. `·` bir vuruşu sus çizmeden sessiz bırakır. `<r>` portesinde `t` teftir. `<ly:d>`, `R L R L` gibi el sırasını yazar. Öbür vuruşlar: `sb` trampette hayalet nota, `s#` cross-stick, `k̶` akustik bas davul, `x̶` pedalla hi-hat ve `r̸` ride zilinin göbeği.
+Büyük harf aksan ekler (`S`). `[kx]` birlikte vuruştur, `(k_s_x_)` üçleme, `{s}s` çarpma vuruşu, `{tm}s` trampet tremolosu (roll) ve `0` sustur. `·` bir vuruşu sus çizmeden sessiz bırakır. `<ly:d>`, `R L R L` gibi el sırasını yazar. Öbür vuruşlar: `sb` trampette hayalet nota, `s#` cross-stick, `kb` akustik bas davul, `xb` pedalla hi-hat, `r#` ride zilinin göbeği, `c#` splash zili ve `rb` China zili.
+
+`<r>` üzerinde sayılar vurmalı çalgılardır. Sayıdan sonra gelen `b` veya `#` başka bir ses verir:
+
+| Sayı | tek başına | `b` ile | `#` ile |
+| --- | --- | --- | --- |
+| `1` | marakas | kabasa | vibraslap |
+| `2` | inek çanı | pes agogo | tiz agogo |
+| `3` | açık üçgen | susturulmuş üçgen | pes konga |
+| `4` | tiz bongo | pes bongo | açık tiz konga |
+| `5` | kısa güiro | susturulmuş tiz konga | uzun güiro |
+| `6` | tiz tahta blok | pes tahta blok | tiz timbal |
+| `7` | el çırpma | kısa düdük | uzun düdük |
+| `8` | klaves | susturulmuş kuika | pes timbal |
+| `9` | tef | susturulmuş tef | açık kuika |
+
+Davul setinin harfleri `<r>` üzerinde de geçerlidir ve orada `t` teftir. `<d>` üzerinde bir vurmalı çalgı, süslü ayraç içinde adıyla yazılır: `{claves}`, `{hi-bongo}` veya `{hand-clap}` gibi.
+
+**Çalış işaretleri.** İki satır da `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` ile 9. bölümdeki nüansları, çatalları ve aralıkları kabul eder: `{mf}c--- | {f}c--- |` veya `{st}1 2{/st} {ac}8 {fe}0 |`. Aksan aynı sesi güçlendirir. Deyim bağları ve `{tr}` gibi perdeli süslemeler burada kullanılmaz.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ Gitar portesinde parmak ve tel numaraları (9. bölüm) otomatik TAB’ı yönle
 | Etiket | Etkisi |
 | --- | --- |
 | `<voicing=full>` | Akıllı ses dağılımı: İşlevler bütün cümle boyunca akıcı bir ses yürüyüşü seçer. Yazılı üst ve bas notaları sabit kalır. |
-| `<voicing=off>` | Varsayılan: Her işlev, üst sesinin altında dar ses dağılımını kullanır. |
+| `<voicing=off>` | Varsayılan: Her işlev, üst sesinin altında dar ses dağılımını kullanır. Dört ses bütün notaları taşıyamazsa önce tam beşli, sonra yedili akorun kökü atılır. Üçlü ve yedili kalır, bir bildirim eksik nota olduğunu söyler. |
 | `<fifth=omit>` / `<fifth=keep>` | Akıllı ses dağılımı tam beşliyi atabilir / korur |
 | `<doubling=omit>` / `<doubling=allow>` | İç seslerde yinelenen ses sınıfı olmaz / katlamalara izin verilir |
 | `<third=omit>` | Power akor ses dağılımı |

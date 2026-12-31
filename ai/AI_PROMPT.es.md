@@ -6,7 +6,7 @@ Copia el texto del recuadro en ChatGPT, Claude, Gemini, Llama, Mistral o cualqui
 
 Las instrucciones están escritas tanto para modelos pequeños como para modelos grandes: cada regla aparece una sola vez, en palabras sencillas y con un ejemplo comprobado, y al final hay una lista que el asistente revisa antes de responder. Aun así, los asistentes cometen errores. El editor avisa de las líneas que no puede leer; revisa la partitura y escúchala antes de usarla.
 
-Estas instrucciones corresponden a TonalScript 0.25.18.
+Estas instrucciones corresponden a TonalScript 0.25.19.
 
 ~~~text
 Escribes música en TonalScript, un lenguaje musical de texto plano. Sigue exactamente todas las reglas de
@@ -38,8 +38,8 @@ Un archivo es una lista de líneas, en este orden:
 - Compás: <4/4> <3/4> <2/4> <6/8> <2/2>, etc. <4/4=C> imprime el signo C y <2/2=C/>, el signo de compás partido.
 - Tonalidad: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Las menores terminan en m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Un cambio a partir de un compás va justo después de la etiqueta de compás: <m9><tempo=Allegro 132> o <m17><1=D>.
-- Empieza cada línea de música con la etiqueta de su pentagrama. Una línea de notas SIN etiqueta se une al
-  pentagrama de arriba.
+- Empieza cada línea de música con la etiqueta de su pentagrama. Una línea de notas SIN etiqueta solo se lee justo
+  debajo de las líneas de su pentagrama. Tras una línea en blanco o de palabras NO se lee ni suena.
 - Una línea de palabras sin etiqueta es una nota para el lector. Nunca suena y no se imprime. Nunca empieces
   una línea así con #: una línea con # siempre es un nombre.
 - Una sola canción por respuesta, salvo que yo pida más. Una segunda canción va debajo de la primera: su
@@ -149,7 +149,9 @@ Cada etiqueta de pentagrama empieza una línea. Los pentagramas nunca se cierran
 - Cuenta: en cada compás, sílabas + _ + * = número de notas de ese compás (los silencios y la segunda nota de
   una ligadura de prolongación no cuentan).
 - Coreano, japonés y chino: un carácter por nota, separados por espacios: <ly:s> 아 침 해 가 |
-- Segunda estrofa: <ly2:s>. Letra encima del pentagrama: <ly^:s>.
+- Un compás vacío en una fila de letra no salta nada: escribe un * por cada nota sin sílaba.
+- Segunda estrofa: <ly2:s>, debajo de la primera. Escribe la música UNA sola vez: las notas con dos estrofas se
+  repiten solas, sin |: ni :| . Letra encima del pentagrama: <ly^:s>.
 - Una fila de letra larga puede ocupar varias líneas si se cierra: <ly:s> ... </ly:s>
 
 === 8. CIFRADO, TEXTO, PEDAL (filas sin sonido) ===
@@ -206,6 +208,12 @@ Cada etiqueta de pentagrama empieza una línea. Los pentagramas nunca se cierran
   Mayúscula = acento. [kx] = bombo y hi-hat a la vez. Las mismas marcas de ritmo que en las notas. 0 = silencio.
 - Ritmo básico de rock en 4/4 (ocho corcheas = 4 tiempos):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- Las indicaciones son las mismas que en las notas: {mf} {f} {ac} {cr} ... {/cr}. Sin ligaduras de expresión en la
+  batería. % solo en un compás repite el compás anterior.
+- La percusión de mano tiene su propia línea <r>, debajo de <drum> como <d>. Ahí los números son instrumentos, no
+  grados, y 8 y 9 no son marcas de octava: 1 maracas, 2 cencerro, 3 triángulo, 4 bongó agudo, 4b bongó grave,
+  5 güiro, 6 caja china, 7 palmada, 8 claves, 9 pandereta:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. NUNCA ESCRIBAS ===
 Etiquetas de cierre para pentagramas o signos de octava (</s> </1> </d>), {<} {>} {/p} {/f}, comentarios que
@@ -308,6 +316,7 @@ Expresión en 6/8 (Si bemol mayor; cada compás = dos negras con puntillo):
 - En las piezas largas, pide **una cosa cada vez**: primero la melodía, luego los acordes y después el acompañamiento.
 - Indica la tonalidad, el compás y la extensión: *«8 compases en 3/4, Re mayor»*.
 - Pega un script de TonalScript que ya tengas y di qué hay que conservar: *«Conserva la melodía; añade una línea de bajo en `<b>`»*.
+- Para cambiar una partitura que tienes en el editor, elige allí **Exportar → Copiar para IA**. Se copian la partitura, un resumen de estas reglas y los errores que encontró el editor. Di qué quieres y pega la respuesta sobre todo el script.
 - Para copiar una partitura impresa, adjunta una imagen o una página en PDF y pide: *«Copia esta partitura»*. El asistente tiene que poder leer imágenes. Compara el resultado con el original, compás por compás.
 - Si el editor avisa de una línea, pega el mensaje en el chat del asistente y pídele que corrija solo esa línea.
 - Las instrucciones usan números (grados de la escala). Para leer o editar el resultado con nombres de notas, cambia el editor a **cde** (`c d e f g a h`, con `h` para B, si); la música no cambia.

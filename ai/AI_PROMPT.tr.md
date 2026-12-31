@@ -6,7 +6,7 @@ Kutudaki metni ChatGPT, Claude, Gemini, Llama, Mistral veya başka bir asistana 
 
 İstem, büyük modeller kadar küçük modeller için de yazılmıştır: Her kural bir kez, yalın sözcüklerle ve denetlenmiş bir örnekle verilir. Sonunda, asistanın yanıt vermeden önce uyguladığı bir denetim listesi vardır. Asistanlar yine de hata yapar. Düzenleyici okuyamadığı satırları bildirir; kullanmadan önce partisyonu denetleyin ve dinleyin.
 
-Bu istem TonalScript 0.25.18 içindir.
+Bu istem TonalScript 0.25.19 içindir.
 
 ~~~text
 Müziği, düz metinle yazılan bir müzik dili olan TonalScript ile yazıyorsunuz. Aşağıdaki her kurala tam olarak
@@ -41,7 +41,8 @@ Dosya, şu sırayla yazılan satırlardan oluşur:
 - Ton: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Minör tonlar m ile biter: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Bir ölçüden başlayan değişiklik, ölçü etiketinin hemen ardına yazılır: <m9><tempo=Allegro 132> veya
   <m17><1=D>.
-- Her müzik satırına porte etiketiyle başlayın. ETİKETSİZ bir nota satırı üstteki porteye eklenir.
+- Her müzik satırına porte etiketiyle başlayın. ETİKETSİZ bir nota satırı yalnızca kendi portesinin satırlarının
+  hemen altında okunur. Boş satırdan veya sözcük satırından sonra OKUNMAZ ve çalınmaz.
 - Etiketsiz bir sözcük satırı, okuyucuya sessiz bir nottur. Asla çalınmaz ve basılmaz. Böyle bir satıra asla
   # ile başlamayın: # ile başlayan satır her zaman bir addır.
 - Daha fazlasını istemedikçe her yanıtta tek parça yazın. İkinci parça birincinin altına gelir: önce
@@ -146,7 +147,9 @@ Her porte etiketi satır başındadır. Porteler asla kapatılmaz: </s>, </rh> v
 - _ önceki heceyi bir nota daha uzatır (melisma). * bir notayı atlar (hece yok).
 - Sayın: Her ölçüde heceler + _ + * = o ölçüdeki nota sayısı (suslar ve uzatma bağının ikinci notası sayılmaz).
 - Korece, Japonca ve Çince: her notaya bir karakter, aralarında boşlukla: <ly:s> 아 침 해 가 |
-- İkinci kıta: <ly2:s>. Portenin üstünde sözler: <ly^:s>.
+- Söz satırındaki boş ölçü hiçbir şeyi atlamaz: Hecesi olmayan her nota için bir * yazın.
+- İkinci kıta: birincinin altında <ly2:s>. Müziği yalnızca BİR kez yazın: İki kıtası olan notalar |: ve :| olmadan
+  kendiliğinden tekrarlanır. Portenin üstünde sözler: <ly^:s>.
 - Uzun bir söz satırı, kapatılırsa birkaç satıra yayılabilir: <ly:s> ... </ly:s>
 
 === 8. AKOR YAZILARI, METİN, PEDAL (sessiz satırlar) ===
@@ -204,6 +207,12 @@ Her porte etiketi satır başındadır. Porteler asla kapatılmaz: </s>, </rh> v
   0 = sus.
 - 4/4'lük temel rock ritmi (sekiz sekizlik = 4 vuruş):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- İşaretler notalardakiyle aynıdır: {mf} {f} {ac} {cr} ... {/cr}. Davulda deyim bağı yoktur. Bir ölçüde tek başına %
+  önceki ölçüyü yineler.
+- El vurmalılarının ayrı bir satırı vardır: <r>, <d> gibi <drum> altında durur. Orada sayılar derece değil çalgıdır,
+  8 ve 9 da oktav işareti değildir: 1 marakas, 2 inek çanı, 3 üçgen, 4 tiz bongo, 4b pes bongo, 5 güiro,
+  6 tahta blok, 7 el çırpma, 8 klaves, 9 tef:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. ASLA YAZMAYIN ===
 Porteler veya oktav işaretleri için kapanış etiketleri (</s> </1> </d>), {<} {>} {/p} {/f}, # ile başlayan
@@ -305,6 +314,7 @@ Barok sürekli bas (yazılı bas üzerinde sağ el işlevleri):
 - Uzun parçalarda **her seferinde tek bir şey** isteyin: önce melodi, sonra akorlar, sonra eşlik.
 - Tonu, ölçü birimini ve uzunluğu belirtin: *“3/4’lük 8 ölçü, re majör”*.
 - Elinizdeki TonalScript’i yapıştırın ve neyin korunacağını söyleyin: *“Melodiyi koruyun; `<b>` üzerine bir bas çizgisi ekleyin”*.
+- Düzenleyicideki bir notayı değiştirtmek için orada **Dışa aktar → Yapay zekâ için kopyala** seçeneğini kullanın. Nota, bu kuralların kısa bir özeti ve düzenleyicinin bulduğu hatalar birlikte kopyalanır. Ne istediğinizi yazın, sonra yanıtı bütün betiğin yerine yapıştırın.
 - Basılı bir notayı aktarmak için bir görüntü veya PDF sayfası ekleyip şunu isteyin: *“Bu notayı aktarın”*. Asistanın görüntüleri okuyabilmesi gerekir. Sonucu aslıyla ölçü ölçü karşılaştırın.
 - Düzenleyici bir satır için uyarı verirse iletiyi asistana yapıştırın ve yalnızca o satırı düzeltmesini isteyin.
 - İstem sayılarla (dizi dereceleriyle) yazar. Sonucu nota adlarıyla okumak veya düzenlemek için düzenleyiciyi **cde** görünümüne geçirin (`c d e f g a h`; `h`, B yani natürel si demektir). Müzik aynı kalır.

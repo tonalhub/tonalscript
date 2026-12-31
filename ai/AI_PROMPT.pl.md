@@ -6,7 +6,7 @@ Skopiuj tekst z ramki do ChatGPT, Claude, Gemini, Llama, Mistral lub innego asys
 
 Polecenie jest napisane zarówno dla małych, jak i dużych modeli: każda reguła pojawia się raz, prostymi słowami, ze sprawdzonym przykładem, a na końcu jest lista kontrolna, którą asystent przechodzi przed odpowiedzią. Asystenci nadal popełniają błędy. Edytor zgłasza linie, których nie potrafi odczytać; zanim użyjesz wyniku, sprawdź nuty i posłuchaj ich.
 
-To polecenie jest przeznaczone dla TonalScript 0.25.18.
+To polecenie jest przeznaczone dla TonalScript 0.25.19.
 
 ~~~text
 Piszesz muzykę w TonalScript, języku muzycznym opartym na zwykłym tekście. Stosuj dokładnie każdą z poniższych
@@ -39,8 +39,8 @@ Plik to lista linii w tej kolejności:
 - Metrum: <4/4> <3/4> <2/4> <6/8> <2/2> itd. <4/4=C> drukuje znak C, <2/2=C/> znak alla breve.
 - Tonacja: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Tonacje molowe kończą się na m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Zmianę od danego taktu wpisz zaraz za znacznikiem taktu: <m9><tempo=Allegro 132> lub <m17><1=D>.
-- Każdą linię muzyki zaczynaj od znacznika pięciolinii. Linia nut BEZ znacznika dołącza do pięciolinii
-  powyżej.
+- Każdą linię muzyki zaczynaj od znacznika pięciolinii. Linia nut BEZ znacznika jest czytana tylko bezpośrednio pod
+  liniami swojej pięciolinii. Po pustej linii lub linii słów NIE jest czytana ani odtwarzana.
 - Linia słów bez znacznika to cicha uwaga dla czytelnika. Nigdy nie jest odtwarzana ani drukowana. Nigdy nie
   zaczynaj takiej linii od #: linia z # to zawsze tytuł lub nazwisko.
 - Jeden utwór na odpowiedź, chyba że poproszę o więcej. Drugi utwór stoi pod pierwszym: jego "# Tytuł", potem
@@ -145,7 +145,9 @@ Każdy znacznik pięciolinii zaczyna linię. Pięciolinii nigdy się nie zamyka:
 - Policz: w każdym takcie sylaby + _ + * = liczba nut w tym takcie (pauz i drugich nut pod łukiem
   przedłużającym się nie liczy).
 - Koreański, japoński i chiński: jeden znak na nutę, znaki rozdzielone spacjami: <ly:s> 아 침 해 가 |
-- Druga zwrotka: <ly2:s>. Słowa nad pięciolinią: <ly^:s>.
+- Pusty takt w wierszu słów niczego nie pomija: wpisz * dla każdej nuty bez sylaby.
+- Druga zwrotka: <ly2:s>, pod pierwszą. Zapisz muzykę tylko RAZ: nuty z dwiema zwrotkami powtarzają się same, bez
+  |: i :| . Słowa nad pięciolinią: <ly^:s>.
 - Długi wiersz słów może zająć kilka linii, jeśli jest zamknięty: <ly:s> ... </ly:s>
 
 === 8. PODPISY AKORDÓW, TEKST, PEDAŁ (wiersze, które nie brzmią) ===
@@ -201,6 +203,12 @@ Każdy znacznik pięciolinii zaczyna linię. Pięciolinii nigdy się nie zamyka:
   Wielka litera = akcent. [kx] = stopa i hi-hat razem. Te same znaki rytmiczne co przy nutach. 0 = pauza.
 - Podstawowy rytm rockowy w 4/4 (osiem ósemek = 4 miary):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- Oznaczenia są takie same jak przy nutach: {mf} {f} {ac} {cr} ... {/cr}. W perkusji nie ma łuków legato. Samo %
+  w takcie powtarza poprzedni takt.
+- Perkusja ręczna ma własny wiersz <r>, pod <drum>, tak jak <d>. Cyfry oznaczają tam instrumenty, a nie stopnie,
+  a 8 i 9 nie są znakami oktawy: 1 marakasy, 2 krowi dzwonek, 3 trójkąt, 4 wysoki bongos, 4b niski bongos, 5 güiro,
+  6 blok drewniany, 7 klaśnięcie, 8 klawesy, 9 tamburyn:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. NIGDY NIE PISZ ===
 Znaczników zamykających pięciolinie lub znaki oktawowe (</s> </1> </d>), {<} {>} {/p} {/f}, uwag zaczynających się
@@ -303,6 +311,7 @@ Ekspresja w 6/8 (Bb-dur; każdy takt = dwie ćwierćnuty z kropką):
 - Przy dłuższych utworach proś o **jedną rzecz naraz**: najpierw melodia, potem akordy, potem akompaniament.
 - Podaj tonację, metrum i długość: *„8 taktów w 3/4, D-dur”*.
 - Wklej gotowy TonalScript i napisz, co ma zostać: *„Zachowaj melodię; dodaj linię basu w `<b>`”*.
+- Aby zmienić nuty z edytora, wybierz w nim **Eksportuj → Kopiuj dla AI**. Skopiują się nuty, skrót tych reguł i błędy znalezione przez edytor. Napisz, czego chcesz, a potem wklej odpowiedź w miejsce całego skryptu.
 - Aby przepisać drukowane nuty, dołącz obraz lub stronę PDF i poproś: *„Przepisz te nuty”*. Asystent musi umieć czytać obrazy. Porównaj wynik z oryginałem takt po takcie.
 - Jeśli edytor zgłosi błąd w jakiejś linii, wklej ten komunikat asystentowi i poproś o poprawienie tylko tej linii.
 - Polecenie zapisuje muzykę cyframi (stopnie gamy). Aby czytać lub edytować wynik z nazwami dźwięków, przełącz edytor na **cde** (`c d e f g a h`, gdzie `h` to B); muzyka się nie zmienia.

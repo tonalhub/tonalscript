@@ -6,7 +6,7 @@ Copie o texto do quadro para o ChatGPT, o Claude, o Gemini, o Llama, o Mistral o
 
 O prompt foi escrito tanto para modelos pequenos quanto para modelos grandes: cada regra aparece uma única vez, em palavras simples e com um exemplo verificado, e no fim há uma lista que o assistente confere antes de responder. Mesmo assim, os assistentes cometem erros. O editor avisa quais linhas não consegue ler; confira a partitura e ouça antes de usar.
 
-Este prompt corresponde ao TonalScript 0.25.18.
+Este prompt corresponde ao TonalScript 0.25.19.
 
 ~~~text
 Você escreve música em TonalScript, uma linguagem musical de texto simples. Siga exatamente todas as regras
@@ -39,7 +39,8 @@ Um arquivo é uma lista de linhas, nesta ordem:
   alla breve (C cortado).
 - Tonalidade: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. As menores terminam em m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Uma mudança a partir de um compasso vem logo depois da tag de compasso: <m9><tempo=Allegro 132> ou <m17><1=D>.
-- Comece cada linha de música com a tag da sua pauta. Uma linha de notas SEM tag se junta à pauta acima.
+- Comece cada linha de música com a tag da sua pauta. Uma linha de notas SEM tag só é lida logo abaixo das linhas
+  da sua pauta. Depois de uma linha em branco ou de palavras ela NÃO é lida nem soa.
 - Uma linha de palavras sem tag é um recado para o leitor. Nunca soa e não é impressa. Nunca comece uma linha
   assim com #: uma linha com # é sempre um nome.
 - Uma só música por resposta, a menos que eu peça mais. Uma segunda música vem abaixo da primeira: o seu
@@ -149,7 +150,9 @@ Cada tag de pauta começa uma linha. As pautas nunca são fechadas: nunca escrev
 - Conte: em cada compasso, sílabas + _ + * = número de notas desse compasso (pausas e a segunda nota de uma
   ligadura de prolongamento não contam).
 - Coreano, japonês e chinês: um caractere por nota, separados por espaços: <ly:s> 아 침 해 가 |
-- Segunda estrofe: <ly2:s>. Letra acima da pauta: <ly^:s>.
+- Um compasso vazio em uma linha de letra não pula nada: escreva um * para cada nota sem sílaba.
+- Segunda estrofe: <ly2:s>, abaixo da primeira. Escreva a música UMA só vez: notas com duas estrofes se repetem
+  sozinhas, sem |: nem :| . Letra acima da pauta: <ly^:s>.
 - Uma letra longa pode ocupar várias linhas se for fechada: <ly:s> ... </ly:s>
 
 === 8. CIFRAS, TEXTO, PEDAL (linhas sem som) ===
@@ -207,6 +210,12 @@ Cada tag de pauta começa uma linha. As pautas nunca são fechadas: nunca escrev
   Maiúscula = acento. [kx] = bumbo e chimbal juntos. As mesmas marcas de ritmo das notas. 0 = pausa.
 - Levada básica de rock em 4/4 (oito colcheias = 4 tempos):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- As indicações são as mesmas das notas: {mf} {f} {ac} {cr} ... {/cr}. Sem ligaduras de expressão na bateria.
+  % sozinho em um compasso repete o compasso anterior.
+- A percussão de mão tem a sua própria linha <r>, abaixo de <drum> como <d>. Ali os números são instrumentos, não
+  graus, e 8 e 9 não são marcas de oitava: 1 maracas, 2 cowbell, 3 triângulo, 4 bongô agudo, 4b bongô grave,
+  5 güiro, 6 bloco de madeira, 7 palmas, 8 claves, 9 pandeirola:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. NUNCA ESCREVA ===
 Tags de fechamento para pautas ou sinais de oitava (</s> </1> </d>), {<} {>} {/p} {/f}, comentários que começam
@@ -309,6 +318,7 @@ Expressão em 6/8 (Si bemol maior; cada compasso = duas semínimas pontuadas):
 - Em peças mais longas, peça **uma coisa de cada vez**: primeiro a melodia, depois os acordes e então o acompanhamento.
 - Diga a tonalidade, a fórmula de compasso e a extensão: *“8 compassos em 3/4, Ré maior”*.
 - Cole um script do TonalScript que você já tenha e diga o que deve ser mantido: *“Mantenha a melodia; acrescente uma linha de baixo em `<b>`”*.
+- Para alterar uma partitura que está no editor, escolha ali **Exportar → Copiar para IA**. São copiados a partitura, um resumo destas regras e os erros que o editor encontrou. Diga o que você quer e cole a resposta no lugar do script inteiro.
 - Para copiar uma partitura impressa, anexe uma imagem ou uma página em PDF e peça: *“Copie esta partitura”*. O assistente precisa conseguir ler imagens. Compare o resultado com o original, compasso por compasso.
 - Se o editor avisar sobre uma linha, cole a mensagem na conversa com o assistente e peça que ele corrija só essa linha.
 - O prompt usa números (graus da escala). Para ler ou editar o resultado com nomes de notas, mude o editor para **cde** (`c d e f g a h`, com `h` para B, si); a música não muda.

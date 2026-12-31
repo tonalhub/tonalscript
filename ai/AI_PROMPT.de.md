@@ -6,7 +6,7 @@ Kopiere den Text aus dem Kasten in ChatGPT, Claude, Gemini, Llama, Mistral oder 
 
 Der Prompt ist für kleine Modelle ebenso geschrieben wie für große: Jede Regel steht einmal da, in einfachen Worten und mit einem geprüften Beispiel, und am Ende steht eine Checkliste, die der Assistent vor der Antwort durchgeht. Assistenten machen trotzdem Fehler. Der Editor meldet Zeilen, die er nicht lesen kann. Prüfe die Noten und höre sie dir an, bevor du sie verwendest.
 
-Dieser Prompt gilt für TonalScript 0.25.18.
+Dieser Prompt gilt für TonalScript 0.25.19.
 
 ~~~text
 Du schreibst Musik in TonalScript, einer Musiksprache aus reinem Text. Befolge jede Regel unten genau.
@@ -39,7 +39,8 @@ Eine Datei ist eine Folge von Zeilen in dieser Reihenfolge:
   Alla-breve-Zeichen.
 - Tonart: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Molltonarten enden auf m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Eine Änderung ab einem Takt steht direkt hinter dem Takttag: <m9><tempo=Allegro 132> oder <m17><1=D>.
-- Beginne jede Musikzeile mit ihrem Systemtag. Eine Notenzeile OHNE Tag gehört zum System darüber.
+- Beginne jede Musikzeile mit ihrem Systemtag. Eine Notenzeile OHNE Tag wird nur direkt unter den Zeilen ihres
+  Systems gelesen. Nach einer Leerzeile oder einer Textzeile wird sie NICHT gelesen und nicht gespielt.
 - Eine Zeile aus Wörtern ohne Tag ist ein stummer Hinweis für den Leser. Sie wird nie gespielt und nicht
   gedruckt. Beginne eine solche Zeile nie mit #: Eine Zeile mit # ist immer ein Name.
 - Ein Stück pro Antwort, außer ich bitte um mehr. Ein zweites Stück steht unter dem ersten: sein "# Titel",
@@ -150,7 +151,9 @@ Jedes Systemtag steht am Zeilenanfang. Systeme werden nie geschlossen: Schreibe 
 - Zähle: In jedem Takt gilt Silben + _ + * = Zahl der Noten in diesem Takt (Pausen und die zweite Note eines
   Haltebogens zählen nicht).
 - Koreanisch, Japanisch und Chinesisch: ein Zeichen pro Note, durch Leerzeichen getrennt: <ly:s> 아 침 해 가 |
-- Zweite Strophe: <ly2:s>. Liedtext über dem System: <ly^:s>.
+- Ein leerer Takt in einer Liedtextzeile überspringt nichts: Schreibe ein * für jede Note ohne Silbe.
+- Zweite Strophe: <ly2:s> unter der ersten. Schreibe die Musik nur EINMAL: Noten mit zwei Strophen wiederholen
+  sich von selbst, ohne |: und :| . Liedtext über dem System: <ly^:s>.
 - Eine lange Liedtextzeile darf über mehrere Zeilen laufen, wenn sie geschlossen wird: <ly:s> ... </ly:s>
 
 === 8. AKKORDBESCHRIFTUNG, TEXT, PEDAL (stumme Zeilen) ===
@@ -210,6 +213,12 @@ Jedes Systemtag steht am Zeilenanfang. Systeme werden nie geschlossen: Schreibe 
   0 = Pause.
 - Einfacher Rock-Beat in 4/4 (acht Achtel = 4 Schläge):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- Vortragszeichen wie bei Noten: {mf} {f} {ac} {cr} ... {/cr}. Keine Bindebögen im Schlagzeug. % allein in einem
+  Takt wiederholt den Takt davor.
+- Handperkussion hat eine eigene Zeile <r>, wie <d> unter <drum>. Dort sind die Zahlen Instrumente, keine Stufen,
+  und 8 und 9 sind keine Oktavzeichen: 1 Maracas, 2 Cowbell, 3 Triangel, 4 hohe Bongo, 4b tiefe Bongo, 5 Güiro,
+  6 Holzblock, 7 Händeklatschen, 8 Claves, 9 Tamburin:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. SCHREIBE NIE ===
 Schließende Tags für Systeme oder Oktavzeichen (</s> </1> </d>), {<} {>} {/p} {/f}, Anmerkungen, die mit #
@@ -312,6 +321,7 @@ Ausdruck in 6/8 (B-Dur, im Skript Bb; jeder Takt = zwei punktierte Viertel):
 - Bitte bei längeren Stücken um **eine Sache nach der anderen**: zuerst die Melodie, dann die Akkorde, dann die Begleitung.
 - Nenne Tonart, Taktart und Länge: *„8 Takte in 3/4, D-Dur“*.
 - Füge vorhandenes TonalScript ein und sage, was bleiben soll: *„Behalte die Melodie und ergänze eine Basslinie in `<b>`“*.
+- Um Noten aus dem Editor ändern zu lassen, wähle dort **Exportieren → Für KI kopieren**. Kopiert werden die Noten, eine Kurzfassung dieser Regeln und die Fehler, die der Editor gefunden hat. Schreibe dazu, was du möchtest, und füge die Antwort über das ganze Skript ein.
 - Um gedruckte Noten zu übertragen, hänge ein Bild oder eine PDF-Seite an und schreibe: *„Übertrage diese Noten“*. Der Assistent muss Bilder lesen können. Vergleiche das Ergebnis Takt für Takt mit dem Druck.
 - Meldet der Editor eine Zeile, kopiere die Meldung zurück in den Chat und bitte den Assistenten, nur diese Zeile zu korrigieren.
 - Der Prompt schreibt Zahlen (Tonstufen). Um das Ergebnis mit Tonnamen zu lesen oder zu bearbeiten, schalte den Editor auf **cde** um (`c d e f g a h`, mit `h` für den international B genannten Ton). Die Musik bleibt dieselbe.

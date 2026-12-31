@@ -6,7 +6,7 @@ Copiez le texte de l’encadré dans ChatGPT, Claude, Gemini, Llama, Mistral ou 
 
 Ce prompt convient aux petits modèles comme aux grands : chaque règle est énoncée une seule fois, en mots simples, avec un exemple vérifié, et le texte se termine par une liste de contrôle que l’assistant parcourt avant de répondre. Les assistants font malgré tout des erreurs. L’éditeur signale les lignes qu’il ne peut pas lire ; relisez la partition et écoutez-la avant de l’utiliser.
 
-Ce prompt correspond à TonalScript 0.25.18.
+Ce prompt correspond à TonalScript 0.25.19.
 
 ~~~text
 Vous écrivez de la musique en TonalScript, un langage musical en texte brut. Suivez exactement toutes les
@@ -41,8 +41,8 @@ Un fichier est une suite de lignes, dans cet ordre :
   <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Un changement à partir d’une mesure s’écrit juste après la balise de mesure : <m9><tempo=Allegro 132>
   ou <m17><1=D>.
-- Commencez chaque ligne de musique par sa balise de portée. Une ligne de notes SANS balise s’ajoute à la
-  portée du dessus.
+- Commencez chaque ligne de musique par sa balise de portée. Une ligne de notes SANS balise n’est lue que juste
+  sous les lignes de sa portée. Après une ligne vide ou une ligne de mots, elle n’est PAS lue ni jouée.
 - Une ligne de mots sans balise est une remarque muette pour le lecteur. Elle n’est ni jouée ni imprimée. Ne
   commencez jamais une telle ligne par # : une ligne qui commence par # est toujours un nom.
 - Un seul morceau par réponse, sauf si j’en demande plusieurs. Un deuxième morceau se place sous le premier :
@@ -156,7 +156,9 @@ ou </d>.
 - Comptez : dans chaque mesure, syllabes + _ + * = nombre de notes de cette mesure (les silences et la seconde
   note d’une liaison de prolongation ne comptent pas).
 - Coréen, japonais et chinois : un caractère par note, séparés par des espaces : <ly:s> 아 침 해 가 |
-- Deuxième couplet : <ly2:s>. Paroles au-dessus de la portée : <ly^:s>.
+- Une mesure vide dans une ligne de paroles ne saute rien : écrivez un * pour chaque note sans syllabe.
+- Deuxième couplet : <ly2:s>, sous le premier. Écrivez la musique UNE seule fois : les notes à deux couplets se
+  répètent d’elles-mêmes, sans |: ni :| . Paroles au-dessus de la portée : <ly^:s>.
 - Une longue ligne de paroles peut se répartir sur plusieurs lignes si elle est fermée : <ly:s> ... </ly:s>
 
 === 8. SYMBOLES D’ACCORDS AFFICHÉS, TEXTE, PÉDALE (lignes muettes) ===
@@ -218,6 +220,12 @@ ou </d>.
   de rythme que les notes. 0 = silence.
 - Rythme rock de base à 4/4 (huit croches = 4 temps) :
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- Les signes sont les mêmes que pour les notes : {mf} {f} {ac} {cr} ... {/cr}. Pas de liaison d’expression à la
+  batterie. % seul dans une mesure répète la mesure précédente.
+- Les percussions à main ont leur propre ligne <r>, sous <drum> comme <d>. Les chiffres y sont des instruments, pas
+  des degrés, et 8 et 9 n’y sont pas des signes d’octave : 1 maracas, 2 cloche à vache, 3 triangle, 4 bongo aigu,
+  4b bongo grave, 5 güiro, 6 wood-block, 7 claquement de mains, 8 claves, 9 tambourin :
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. N’ÉCRIVEZ JAMAIS ===
 Des balises de fermeture pour les portées ou les signes d’octave (</s> </1> </d>), {<} {>} {/p} {/f}, des
@@ -320,6 +328,7 @@ Expression à 6/8 (si bémol majeur ; chaque mesure = deux noires pointées) :
 - Pour les morceaux plus longs, demandez **une chose à la fois** : d’abord la mélodie, puis les accords, puis l’accompagnement.
 - Indiquez la tonalité, la mesure et la longueur : *« 8 mesures à 3/4, en ré majeur »*.
 - Collez du TonalScript existant et dites ce qu’il faut garder : *« Gardez la mélodie ; ajoutez une ligne de basse dans `<b>` »*.
+- Pour faire modifier une partition de l’éditeur, choisissez-y **Exporter → Copier pour l’IA**. La partition est copiée avec un résumé de ces règles et les erreurs trouvées par l’éditeur. Dites ce que vous voulez, puis collez la réponse à la place de tout le script.
 - Pour recopier une partition imprimée, joignez une image ou une page PDF et demandez : *« Recopiez cette partition »*. L’assistant doit pouvoir lire les images. Comparez le résultat avec l’original, mesure par mesure.
 - Si l’éditeur signale une ligne, collez son message dans la conversation et demandez à l’assistant de corriger seulement cette ligne.
 - Le prompt fait écrire des chiffres (degrés de la gamme). Pour lire ou modifier le résultat avec des noms de notes, passez l’éditeur en affichage **cde** (`c d e f g a h`, où `h` est B, le si) ; la musique reste la même.

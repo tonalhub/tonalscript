@@ -4,7 +4,7 @@
 
 TonalScript escribe música en texto plano: melodía, ritmo, armonía, letra, cifrado de acordes, tablatura de guitarra y batería. Un archivo de TonalScript se puede leer en cualquier editor de texto, lo puedes escribir a mano o pedírselo a un asistente de IA, y se abre en el [editor de TonalScript](https://app.tonalscript.com/?lang=es) como partitura y como sonido.
 
-Esta es la gramática actual, la de TonalScript 0.25.18 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
+Esta es la gramática actual, la de TonalScript 0.25.19 (diciembre de 2026), y la única: una forma que no está descrita aquí no es TonalScript. Todos los ejemplos completos que aparecen en un bloque `tonalscript` se han comprobado con el motor de TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Un documento es una serie de líneas. Las etiquetas se escriben entre paréntesi
 | `<s> 1 2 3 5 \|` | Una línea de música: la etiqueta del pentagrama y después las notas. |
 | cualquier otra línea de palabras | Texto normal. Nunca suena ni aparece en la partitura. |
 
-Una línea de notas sin etiqueta continúa el pentagrama escrito encima (el pentagrama 1 si no hay ninguno), incluso después de una línea en blanco. Empieza cada línea de música con la etiqueta de su pentagrama y no mezcles notas con párrafos de texto.
+Una línea de notas sin etiqueta continúa el pentagrama de la línea que tiene justo encima. Después de una línea en blanco o de una línea de palabras es texto normal, igual que las notas escritas tras una etiqueta que va sola, como `<drum>`. Esa línea no suena y el editor la señala en un aviso. Empieza cada línea de música con la etiqueta de su pentagrama y no mezcles notas con párrafos de texto.
 
 ### Ajustes
 
@@ -327,7 +327,11 @@ Las filas de datos van después del pentagrama al que pertenecen. Lo que sigue a
 
 **Letra.** Separa las sílabas con espacios y conserva las barras de compás de la música. Un guion al final une las sílabas de una palabra (`Morn- ing`), `_` prolonga la sílaba anterior sobre la nota siguiente y `*` salta una nota. Un `^` después de la estrofa (`<ly^:s>`, `<ly2^:s.2>`) escribe esa fila encima del pentagrama, como en un solo que comparte pentagrama con el coro.
 
+**Más estrofas.** `<ly2:s>` debajo de `<ly:s>` es la segunda estrofa y `<ly3:s>`, la tercera. Las notas con más de una estrofa se repiten solas (sección 7). `<lyric-repeat=off>` en la línea de ajustes lo desactiva: todas las estrofas se siguen imprimiendo y las repeticiones escritas conservan su número.
+
 **Cifrado.** En un compás que solo contiene acordes, los acordes se reparten el compás por igual: en 4/4, `[C] [G]` pone G en el tiempo 3. Si en el compás hay una prolongación, un silencio o una marca de ritmo, los acordes siguen el ritmo de las notas: un acorde sin marca es una negra, cada `-` lo alarga una negra más y `0` es un silencio de negra, así que `[C] - - [G]` pone G en el tiempo 4. `·` oculta un acorde en su tiempo. Una fila `<ch>` es solo una indicación escrita; para oír los acordes, escríbelos en un pentagrama.
+
+**Barras de compás en las filas.** Las filas de letra, acordes, funciones y pedal repiten las barras de compás de su música. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` y `>|` cuentan ahí como una sola barra cada una, en la letra incluso pegadas a una palabra. Solo la línea de música fija las repeticiones y las casillas. Para imprimir una barra dentro de una palabra, ponla entre comillas: `"a|b"`. Un compás vacío en una fila de letra no salta ninguna nota: escribe `*` por cada nota sin sílaba.
 
 **Funciones como cifrado.** `<fn> T | D' T |` muestra I, V⁷, I en Do mayor. En una fila `<fn>`, `D` es la dominante; en una fila `<ch>`, `D` es el acorde de Re mayor. Una fila `<fn>` sigue el mismo ritmo que una fila de acordes: `<fn> T - - D |` pone I en el tiempo 1 y V en el tiempo 4, y `T_` o `D__` acortan una función igual que en un pentagrama. Los corchetes en una fila `<fn>` son cifrados literales; escribe las funciones sin corchetes.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Repetir una vez (se toca dos veces) |
 | `:\|*3` | Se toca tres veces en total (2–16) |
 | `\|>` … `:\|` | Primera casilla. La segunda casilla va después del signo de repetición; `>\|` cierra una segunda casilla más larga y `>\|\|` la cierra con el corchete cerrado. |
-| `%` | Repetir el compás anterior; va solo en su compás |
+| `%` | Repetir el compás anterior; va solo en su compás, también en las filas de batería |
 | `\|\|` | Doble barra |
+| `\|]` | Barra final |
 | `<m8><d.c. al fine>` | Saltos en un compás: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Sección A desde el compás 1. `@[>ABBA]` fija el orden de reproducción. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Repetición por estrofas.** En cada voz de una canción, la repetición automática va del primer al último compás en que una nota lleva dos o más estrofas, con todos los compases intermedios. Si esos pasajes se solapan en voces distintas, comparten una sola repetición. El mayor número de estrofas en una misma nota fija cuántas veces se toca, hasta 16. Una repetición escrita tiene prioridad cuando se solapa con otro grupo de compases. Si los compases son los mismos, vale el número mayor, salvo con primera y segunda casilla, que conservan el número escrito. Aquí la música suena dos veces, una por estrofa:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 Una ligadura de prolongación (`~`) en la primera nota de la segunda casilla continúa la nota escrita antes de la primera casilla, no la última nota de la primera casilla. Aquí las dos casillas mantienen el C del segundo compás:
@@ -420,9 +434,11 @@ Una ligadura de expresión encierra dos o más notas entre asteriscos simples. T
 | `{ca}4` / `{(ca)}4` | Alteración de cortesía, sola o entre paréntesis; el sonido no cambia |
 | `{f0}` … `{f5}` | Número de dedo (0 = cuerda al aire); en un acorde, un dígito por nota desde la más grave: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Número de cuerda en un círculo; `{f2}{s3}5` combina los dos |
-| `·` `·_` `·'` | Silencio invisible: ocupa su tiempo en la capa y no imprime nada |
+| `·` `·_` `·'` | Silencio invisible: ocupa su tiempo en la capa y no imprime nada, también dentro de un grupo irregular: `(1_·_3_)` |
 
-Las notas acentuadas suenan más fuerte y las notas en staccato duran la mitad. Un regulador también termina antes del siguiente matiz o regulador de su parte. Un matiz se aplica a su propia voz; una voz sin matices propios sigue los de las otras voces de su pentagrama. `<groove=swing>` o `<groove=inegal>` cambia la interpretación, no la notación. El swing retrasa todas las notas que empiezan en la corchea débil del tiempo, también después de una nota con puntillo, una ligadura de prolongación o un silencio.
+Las notas acentuadas suenan más fuerte y las notas en staccato duran la mitad. Las cuerdas, maderas y metales solistas dan forma a ambas como un intérprete: el staccato salta y se apaga enseguida, y el acento empieza con fuerza y se asienta. Un regulador también termina antes del siguiente matiz o regulador de su parte. Un matiz se aplica a su propia voz; una voz sin matices propios sigue los de las otras voces de su pentagrama. `<groove=swing>` o `<groove=inegal>` cambia la interpretación, no la notación. El swing retrasa todas las notas que empiezan en la corchea débil del tiempo, también después de una nota con puntillo, una ligadura de prolongación o un silencio.
+
+En la vista cde, una indicación completa tiene prioridad sobre una nota de adorno: `{f}g` es un sol en forte. La nota de adorno fa se escribe `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Las **notas guía** se tocan, pero no se cantan, como una introducción escrita 
 
 ## 10. Batería y percusión
 
-`<d>` es una batería y `<r>`, un pentagrama de percusión de una sola línea. Cada instrumento es una letra; los números del 1 al 9 escriben las mismas letras.
+`<d>` es una batería y `<r>`, un pentagrama de percusión de una sola línea. En `<d>` cada instrumento es una letra; los números del 1 al 9 escriben las mismas letras.
 
 | Tecla | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Letra | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Sonido | bombo | caja | hi-hat cerrado | tom grave | tom medio | tom agudo | crash | ride | hi-hat abierto |
 
-La mayúscula añade un acento (`S`). `[kx]` suenan a la vez, `(k_s_x_)` es un tresillo, `{s}s` un golpe de adorno, `{tm}s` un redoble y `0` un silencio. `·` deja un tiempo en silencio sin dibujar el silencio. En `<r>`, `t` es una pandereta. `<ly:d>` sirve para escribir la digitación de las baquetas, como `R L R L`. Otros golpes: `sb` nota fantasma en la caja, `s#` golpe de aro (cross-stick), `k̶` bombo acústico, `x̶` hi-hat con el pedal y `r̸` campana del ride.
+La mayúscula añade un acento (`S`). `[kx]` suenan a la vez, `(k_s_x_)` es un tresillo, `{s}s` un golpe de adorno, `{tm}s` un redoble y `0` un silencio. `·` deja un tiempo en silencio sin dibujar el silencio. `<ly:d>` sirve para escribir la digitación de las baquetas, como `R L R L`. Otros golpes: `sb` nota fantasma en la caja, `s#` golpe de aro (cross-stick), `kb` bombo acústico, `xb` hi-hat con el pedal, `r#` campana del ride, `c#` splash y `rb` plato china.
+
+En `<r>` los números son instrumentos de percusión. `b` o `#` después del número da otro sonido:
+
+| Número | solo | con `b` | con `#` |
+| --- | --- | --- | --- |
+| `1` | maracas | cabasa | vibraslap |
+| `2` | cencerro | agogó grave | agogó agudo |
+| `3` | triángulo abierto | triángulo apagado | conga grave |
+| `4` | bongó agudo | bongó grave | conga aguda abierta |
+| `5` | güiro corto | conga aguda apagada | güiro largo |
+| `6` | caja china aguda | caja china grave | timbal agudo |
+| `7` | palmada | silbato corto | silbato largo |
+| `8` | claves | cuíca apagada | timbal grave |
+| `9` | pandereta | pandereta apagada | cuíca abierta |
+
+Las letras de la batería también sirven en `<r>`, donde `t` es una pandereta. En `<d>`, un instrumento de percusión se escribe con su nombre entre llaves, como `{claves}`, `{hi-bongo}` o `{hand-clap}`.
+
+**Indicaciones.** Las dos filas admiten `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` y los matices, reguladores y rangos de la sección 9: `{mf}c--- | {f}c--- |` o `{st}1 2{/st} {ac}8 {fe}0 |`. El acento hace sonar más fuerte el mismo sonido. Aquí no se usan ligaduras de expresión ni adornos de altura como `{tr}`.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ En un pentagrama de guitarra, los números de dedo y de cuerda (sección 9) guí
 | Etiqueta | Efecto |
 | --- | --- |
 | `<voicing=full>` | Voicing inteligente (Smart voicing): las funciones eligen una conducción de voces fluida a lo largo de la frase. Las notas superiores y los bajos escritos no cambian. |
-| `<voicing=off>` | Valor por defecto: cada función usa su disposición cerrada debajo de su nota superior. |
+| `<voicing=off>` | Valor por defecto: cada función usa su disposición cerrada debajo de su nota superior. Si las cuatro voces no pueden contener todas las notas, se omite primero la quinta justa y después la fundamental de un acorde de séptima. La tercera y la séptima se mantienen, y un aviso indica que falta una nota. |
 | `<fifth=omit>` / `<fifth=keep>` | El voicing inteligente puede omitir la quinta justa / la conserva |
 | `<doubling=omit>` / `<doubling=allow>` | Sin duplicar notas en las voces interiores / se permiten las duplicaciones |
 | `<third=omit>` | Acordes sin tercera (power chords) |

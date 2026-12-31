@@ -4,7 +4,7 @@
 
 TonalScript zapisuje muzykę zwykłym tekstem: melodię, rytm, harmonię, słowa piosenki, rozpiski akordów, tabulaturę gitarową i perkusję. Plik TonalScript przeczytasz w każdym edytorze tekstu. Możesz go napisać ręcznie albo poprosić o to asystenta AI, a [edytor TonalScript](https://app.tonalscript.com/?lang=pl) pokaże go jako nuty i odtworzy.
 
-To aktualna gramatyka, zgodna z TonalScript 0.25.18 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
+To aktualna gramatyka, zgodna z TonalScript 0.25.19 (grudzień 2026), i jedyna obowiązująca: zapis, którego tu nie opisano, nie jest zapisem TonalScript. Każdy kompletny przykład w bloku `tonalscript` sprawdzono w silniku TonalScript.
 
 ```tonalscript
 # Morning Light
@@ -32,7 +32,7 @@ Dokument składa się z kolejnych linii tekstu. Znaczniki zapisuje się w nawias
 | `<s> 1 2 3 5 \|` | Linia muzyki: znacznik pięciolinii, a po nim nuty. |
 | każda inna linia złożona ze słów | Zwykły tekst. Nigdy nie jest odtwarzany i nie pojawia się w nutach. |
 
-Linia nut bez znacznika jest dalszym ciągiem pięciolinii zapisanej nad nią (a jeśli takiej nie ma, pięciolinii 1), nawet po pustej linii. Każdą linię muzyki zaczynaj od znacznika pięciolinii i nie wplataj nut w akapity zwykłego tekstu.
+Linia nut bez znacznika jest dalszym ciągiem pięciolinii z linii bezpośrednio nad nią. Po pustej linii lub po linii słów jest zwykłym tekstem, podobnie jak nuty zapisane po znaczniku, który stoi sam, na przykład `<drum>`. Taka linia nie jest odtwarzana, a edytor wskazuje ją w powiadomieniu. Każdą linię muzyki zaczynaj od znacznika pięciolinii i nie wplataj nut w akapity zwykłego tekstu.
 
 ### Ustawienia
 
@@ -327,7 +327,11 @@ Wiersze danych stoją pod pięciolinią, do której należą. Nazwa po `:` wskaz
 
 **Słowa.** Sylaby rozdzielaj spacjami i zachowaj kreski taktowe muzyki. Łącznik na końcu sylaby łączy ją z następną w jedno słowo (`Morn- ing`), `_` przedłuża poprzednią sylabę na kolejną nutę, a `*` pomija nutę. `^` po numerze zwrotki (`<ly^:s>`, `<ly2^:s.2>`) drukuje ten wiersz nad pięciolinią, na przykład gdy solo dzieli pięciolinię z chórem.
 
+**Kolejne zwrotki.** `<ly2:s>` pod `<ly:s>` to druga zwrotka, `<ly3:s>` trzecia. Nuty z więcej niż jedną zwrotką powtarzają się same (część 7). `<lyric-repeat=off>` w linii ustawień wyłącza to: wszystkie zwrotki nadal są drukowane, a zapisane powtórzenia zachowują swoją liczbę.
+
 **Rozpiski akordów.** W takcie złożonym z samych akordów dzielą one takt po równo: w 4/4 `[C] [G]` umieszcza G na trzeciej mierze. Jeśli w takcie jest znak przedłużenia, pauza lub znak rytmiczny, akordy mają rytm nut: akord bez oznaczenia trwa ćwierćnutę, każdy `-` przedłuża go o ćwierćnutę, a `0` to pauza ćwierćnutowa, więc `[C] - - [G]` umieszcza G na czwartej mierze. `·` ukrywa akord na jego mierze. Wiersz `<ch>` to tylko podpis; aby akordy zabrzmiały, zapisz je na pięciolinii.
+
+**Kreski taktowe w wierszach.** Wiersze słów, akordów, funkcji i pedału powtarzają kreski taktowe swojej muzyki. `|`, `||`, `|]`, `|:`, `:|`, `:|*3`, `|>` i `>|` liczą się tam jako jedna kreska każda, w słowach także wtedy, gdy stykają się z wyrazem. Powtórzenia i volty ustala tylko linia muzyki. Aby wydrukować kreskę wewnątrz wyrazu, ujmij go w cudzysłów: `"a|b"`. Pusty takt w wierszu słów nie pomija nut: wpisz `*` dla każdej nuty bez sylaby.
 
 **Funkcje w rozpisce.** `<fn> T | D' T |` podpisuje w C-dur I, V⁷, I. W wierszu `<fn>` `D` oznacza dominantę, a w wierszu `<ch>` `D` to akord D-dur. Wiersz `<fn>` ma taki sam rytm jak wiersz akordów: `<fn> T - - D |` umieszcza I na pierwszej mierze, a V na czwartej, natomiast `T_` lub `D__` skraca funkcję tak jak na pięciolinii. Nawiasy kwadratowe w wierszu `<fn>` oznaczają dosłowne symbole akordów; funkcje pisz bez nawiasów.
 
@@ -364,14 +368,24 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Jedno powtórzenie (fragment brzmi dwa razy) |
 | `:\|*3` | Fragment brzmi łącznie trzy razy (2–16) |
 | `\|>` … `:\|` | Pierwsza volta. Druga volta następuje po znaku powtórzenia; `>\|` zamyka dłuższą drugą voltę, a `>\|\|` dodatkowo domyka jej klamrę. |
-| `%` | Powtarza poprzedni takt; stoi w takcie sam |
+| `%` | Powtarza poprzedni takt; stoi w takcie sam, także w wierszach perkusji |
 | `\|\|` | Podwójna kreska taktowa |
+| `\|]` | Kreska końcowa |
 | `<m8><d.c. al fine>` | Skoki w danym takcie: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Część A od taktu 1. `@[>ABBA]` ustala kolejność odtwarzania. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Powtórzenia zwrotek.** W każdym głosie pieśni automatyczne powtórzenie biegnie od pierwszego do ostatniego taktu, w którym jedna nuta ma co najmniej dwie zwrotki, razem ze wszystkimi taktami pomiędzy nimi. Jeśli takie fragmenty nakładają się w różnych głosach, mają wspólne powtórzenie. Największa liczba zwrotek przy jednej nucie określa, ile razy fragment zabrzmi, najwyżej 16. Zapisane powtórzenie ma pierwszeństwo, gdy nakłada się na inny zakres taktów. Przy tym samym zakresie obowiązuje większa liczba, ale przy pierwszej i drugiej volcie zostaje liczba zapisana. Tutaj muzyka brzmi dwa razy, raz na każdą zwrotkę:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 Łuk przedłużający (`~`) na pierwszej nucie drugiej volty przedłuża nutę zapisaną przed pierwszą voltą, a nie ostatnią nutę pierwszej volty. Tutaj w obu voltach trwa C z drugiego taktu:
@@ -420,9 +434,11 @@ Po `<+8>` dalsza muzyka tej pięciolinii brzmi oktawę wyżej, a w nutach pojawi
 | `{ca}4` / `{(ca)}4` | Ostrzegawczy znak chromatyczny, zwykły lub w nawiasie; brzmienie się nie zmienia |
 | `{f0}` … `{f5}` | Numer palca (0 = pusta struna); w akordzie po jednej cyfrze na dźwięk, od dołu: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Numer struny w kółku; `{f2}{s3}5` łączy oba oznaczenia |
-| `·` `·_` `·'` | Niewidoczna pauza: zachowuje czas warstwy i niczego nie drukuje |
+| `·` `·_` `·'` | Niewidoczna pauza: zachowuje czas warstwy i niczego nie drukuje, także wewnątrz grupy nieregularnej: `(1_·_3_)` |
 
-Akcenty brzmią głośniej, a nuty staccato trwają o połowę krócej. Widełki kończą się też przed następnym oznaczeniem dynamicznym lub następnymi widełkami w tej samej partii. Dynamika działa we własnym głosie; głos bez własnej dynamiki przejmuje oznaczenia innych głosów swojej pięciolinii. `<groove=swing>` i `<groove=inegal>` zmieniają wykonanie, a nie zapis. Swing opóźnia każdą nutę zaczynającą się na słabej ósemce, także po nucie z kropką, po łuku przedłużającym lub po pauzie.
+Akcenty brzmią głośniej, a nuty staccato trwają o połowę krócej. Solowe smyczki oraz instrumenty dęte drewniane i blaszane kształtują je jak żywi muzycy: staccato zrywa się i od razu gaśnie, akcent zaczyna się mocno i łagodnieje. Widełki kończą się też przed następnym oznaczeniem dynamicznym lub następnymi widełkami w tej samej partii. Dynamika działa we własnym głosie; głos bez własnej dynamiki przejmuje oznaczenia innych głosów swojej pięciolinii. `<groove=swing>` i `<groove=inegal>` zmieniają wykonanie, a nie zapis. Swing opóźnia każdą nutę zaczynającą się na słabej ósemce, także po nucie z kropką, po łuku przedłużającym lub po pauzie.
+
+W widoku cde pełne oznaczenie ma pierwszeństwo przed przednutką: `{f}g` to dźwięk g w forte. Przednutkę f zapisuje się jako `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -496,19 +512,38 @@ Akcenty brzmią głośniej, a nuty staccato trwają o połowę krócej. Widełki
 
 ## 10. Zestaw perkusyjny i instrumenty perkusyjne
 
-`<d>` to zestaw perkusyjny, a `<r>` to perkusja na jednej linii. Każdy instrument ma swoją literę; cyfry 1–9 wpisują te same litery.
+`<d>` to zestaw perkusyjny, a `<r>` to perkusja na jednej linii. Na `<d>` każdy instrument ma swoją literę; cyfry 1–9 wpisują te same litery.
 
 | Klawisz | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Litera | `k` | `s` | `x` | `l` | `m` | `h` | `c` | `r` | `o` |
 | Brzmienie | stopa | werbel | zamknięty hi-hat | niski tom | średni tom | wysoki tom | crash | ride | otwarty hi-hat |
 
-Wielka litera dodaje akcent (`S`). `[kx]` to uderzenie jednoczesne, `(k_s_x_)` to triola, `{s}s` to uderzenie z przednutką, `{tm}s` to tremolo werbla, a `0` to pauza. `·` pozostawia miarę bez dźwięku i nie rysuje pauzy. Na `<r>` litera `t` oznacza tamburyn. `<ly:d>` zapisuje układ rąk, na przykład `R L R L`. Inne uderzenia: `sb` ghost note na werblu, `s#` cross-stick, `k̶` akustyczny bęben basowy, `x̶` hi-hat nogą i `r̸` kopułka ride’a.
+Wielka litera dodaje akcent (`S`). `[kx]` to uderzenie jednoczesne, `(k_s_x_)` to triola, `{s}s` to uderzenie z przednutką, `{tm}s` to tremolo werbla, a `0` to pauza. `·` pozostawia miarę bez dźwięku i nie rysuje pauzy. `<ly:d>` zapisuje układ rąk, na przykład `R L R L`. Inne uderzenia: `sb` ghost note na werblu, `s#` cross-stick, `kb` akustyczny bęben basowy, `xb` hi-hat nogą, `r#` kopułka ride’a, `c#` splash i `rb` talerz china.
+
+Na `<r>` cyfry oznaczają instrumenty perkusyjne. `b` lub `#` po cyfrze daje inne brzmienie:
+
+| Cyfra | sama | z `b` | z `#` |
+| --- | --- | --- | --- |
+| `1` | marakasy | cabasa | vibraslap |
+| `2` | krowi dzwonek | niskie agogô | wysokie agogô |
+| `3` | trójkąt otwarty | trójkąt tłumiony | niska conga |
+| `4` | wysoki bongos | niski bongos | wysoka conga otwarta |
+| `5` | krótkie güiro | wysoka conga tłumiona | długie güiro |
+| `6` | wysoki blok drewniany | niski blok drewniany | wysoki timbal |
+| `7` | klaśnięcie | krótki gwizd | długi gwizd |
+| `8` | klawesy | cuíca tłumiona | niski timbal |
+| `9` | tamburyn | tamburyn tłumiony | cuíca otwarta |
+
+Litery zestawu perkusyjnego działają także na `<r>`, a `t` oznacza tam tamburyn. Na `<d>` instrument perkusyjny zapisuje się nazwą w nawiasie klamrowym, na przykład `{claves}`, `{hi-bongo}` lub `{hand-clap}`.
+
+**Oznaczenia wykonawcze.** Oba wiersze przyjmują `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` oraz dynamikę, widełki i zakresy z części 9: `{mf}c--- | {f}c--- |` lub `{st}1 2{/st} {ac}8 {fe}0 |`. Akcent wzmacnia to samo brzmienie. Łuków legato i ozdobników o określonej wysokości, takich jak `{tr}`, tutaj się nie używa.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 <a id="11-guitar-tab"></a>
@@ -547,7 +582,7 @@ Na pięciolinii gitary numery palców i strun (rozdział 9) sterują automatyczn
 | Znacznik | Działanie |
 | --- | --- |
 | `<voicing=full>` | Inteligentny układ akordów (Smart voicing): funkcje wybierają płynne prowadzenie głosów w całej frazie. Zapisane dźwięki górne i basowe się nie zmieniają. |
-| `<voicing=off>` | Domyślnie: każda funkcja ma układ skupiony pod swoim górnym dźwiękiem. |
+| `<voicing=off>` | Domyślnie: każda funkcja ma układ skupiony pod swoim górnym dźwiękiem. Jeśli cztery głosy nie mieszczą wszystkich dźwięków, najpierw odpada kwinta czysta, potem pryma akordu septymowego. Tercja i septyma zostają, a powiadomienie informuje o brakującym dźwięku. |
 | `<fifth=omit>` / `<fifth=keep>` | Inteligentny układ akordów może opuścić kwintę czystą / zachowuje ją |
 | `<doubling=omit>` / `<doubling=allow>` | Głosy środkowe nie dwoją składników akordu / dwojenie dozwolone |
 | `<third=omit>` | Układ jak w power chordzie (bez tercji) |

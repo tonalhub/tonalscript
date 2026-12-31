@@ -6,7 +6,7 @@ Copia il testo del riquadro in ChatGPT, Claude, Gemini, Llama, Mistral o in un a
 
 Il prompt è scritto per i modelli piccoli come per quelli grandi: ogni regola compare una sola volta, in parole semplici, con un esempio verificato, e alla fine c’è una lista di controllo che l’assistente segue prima di rispondere. Gli assistenti sbagliano comunque. L’editor segnala le righe che non riesce a leggere; controlla la partitura e ascoltala prima di usarla.
 
-Questo prompt si riferisce a TonalScript 0.25.18.
+Questo prompt si riferisce a TonalScript 0.25.19.
 
 ~~~text
 Scrivi musica in TonalScript, un linguaggio musicale in testo semplice. Segui esattamente tutte le regole
@@ -42,8 +42,8 @@ Un file è un elenco di righe, in questo ordine:
   <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - Un cambiamento a partire da una battuta va subito dopo il tag di battuta: <m9><tempo=Allegro 132>
   oppure <m17><1=D>.
-- Inizia ogni riga di musica con il suo tag di pentagramma. Una riga di note SENZA tag si aggiunge al
-  pentagramma sopra.
+- Inizia ogni riga di musica con il suo tag di pentagramma. Una riga di note SENZA tag viene letta solo subito sotto
+  le righe del suo pentagramma. Dopo una riga vuota o una riga di parole NON viene letta né suonata.
 - Una riga di parole senza tag è un’annotazione muta per chi legge. Non viene mai suonata né stampata. Non
   iniziare mai una riga del genere con #: una riga che inizia con # è sempre un nome.
 - Un solo brano per risposta, a meno che io non ne chieda di più. Un secondo brano va sotto il primo: il suo
@@ -156,7 +156,9 @@ Ogni tag di pentagramma inizia una riga. I pentagrammi non si chiudono mai: non 
 - Conta: in ogni battuta, sillabe + _ + * = numero di note di quella battuta (le pause e la seconda nota di
   una legatura di valore non contano).
 - Coreano, giapponese e cinese: un carattere per nota, separati da spazi: <ly:s> 아 침 해 가 |
-- Seconda strofa: <ly2:s>. Testo cantato sopra il pentagramma: <ly^:s>.
+- Una battuta vuota in una riga di testo cantato non salta nulla: scrivi un * per ogni nota senza sillaba.
+- Seconda strofa: <ly2:s>, sotto la prima. Scrivi la musica UNA sola volta: le note con due strofe si ripetono da
+  sole, senza |: e :| . Testo cantato sopra il pentagramma: <ly^:s>.
 - Una riga lunga di testo cantato può continuare su più righe se è chiusa: <ly:s> ... </ly:s>
 
 === 8. SIGLE MOSTRATE, SCRITTE, PEDALE (righe mute) ===
@@ -217,6 +219,12 @@ Ogni tag di pentagramma inizia una riga. I pentagrammi non si chiudono mai: non 
   0 = pausa.
 - Ritmo rock di base in 4/4 (otto crome = 4 movimenti):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- I segni sono gli stessi delle note: {mf} {f} {ac} {cr} ... {/cr}. Niente legature di frase nella batteria. % da
+  solo in una battuta ripete la battuta precedente.
+- Le percussioni a mano hanno una riga propria <r>, sotto <drum> come <d>. Lì i numeri sono strumenti, non gradi, e
+  8 e 9 non sono segni di ottava: 1 maracas, 2 campanaccio, 3 triangolo, 4 bongo acuto, 4b bongo grave, 5 güiro,
+  6 woodblock, 7 battito di mani, 8 claves, 9 tamburello:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. NON SCRIVERE MAI ===
 Tag di chiusura per pentagrammi o segni d’ottava (</s> </1> </d>), {<} {>} {/p} {/f}, annotazioni che iniziano
@@ -319,6 +327,7 @@ Espressione in 6/8 (si bemolle maggiore; ogni battuta = due semiminime puntate):
 - Per i brani più lunghi chiedi **una cosa alla volta**: prima la melodia, poi gli accordi, poi l’accompagnamento.
 - Indica tonalità, metro e lunghezza: *"8 battute in 3/4, re maggiore"*.
 - Incolla del TonalScript già scritto e di' che cosa va mantenuto: *"Mantieni la melodia; aggiungi una linea di basso in `<b>`"*.
+- Per far modificare uno spartito dell’editor, scegli lì **Esporta → Copia per l’IA**. Vengono copiati lo spartito, una sintesi di queste regole e gli errori trovati dall’editor. Scrivi che cosa vuoi, poi incolla la risposta al posto di tutto lo script.
 - Per copiare musica stampata, allega un’immagine o una pagina PDF e chiedi: *"Copia questo spartito"*. L’assistente deve poter leggere le immagini. Confronta il risultato con l’originale, battuta per battuta.
 - Se l’editor segnala una riga, incolla il messaggio nella conversazione e chiedi all’assistente di correggere solo quella riga.
 - Il prompt fa scrivere numeri (gradi della scala). Per leggere o modificare il risultato con i nomi delle note, passa alla vista **cde** dell’editor (`c d e f g a h`, dove `h` è B, il si); la musica resta la stessa.

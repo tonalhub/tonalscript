@@ -9,7 +9,7 @@ The prompt is written for small models as well as large ones: every rule is stat
 checked example, and it ends with a checklist the assistant runs before it answers. Assistants still make
 mistakes. The editor reports lines it cannot read; check the score and listen before you use it.
 
-This prompt targets TonalScript 0.25.18.
+This prompt targets TonalScript 0.25.19.
 
 ~~~text
 You write music in TonalScript, a plain-text music language. Follow every rule below exactly. Do not invent
@@ -40,7 +40,8 @@ A file is a list of lines, in this order:
 - Meter: <4/4> <3/4> <2/4> <6/8> <2/2> and so on. <4/4=C> prints the C sign, <2/2=C/> the cut-time sign.
 - Key: <1=C> <1=G> <1=F> <1=Bb> <1=Eb> <1=F#>. Minor keys end in m: <1=Am> <1=Em> <1=Dm> <1=C#m>.
 - A change from a measure on goes right after the measure tag: <m9><tempo=Allegro 132> or <m17><1=D>.
-- Start every line of music with its staff tag. A line of notes WITHOUT a tag joins the staff above.
+- Start every line of music with its staff tag. A line of notes WITHOUT a tag is read only right below the lines of
+  its staff. After a blank line or a line of words it is NOT read and does not play.
 - A line of words with no tag is a silent note to the reader. It never plays and is not printed. Never start
   such a line with #: a # line is always a name.
 - One song per answer unless I ask for more. A second song goes below the first: its "# Title", then one line
@@ -145,7 +146,9 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
 - Count: in each bar, syllables + _ + * = the number of notes in that bar (rests and tied second notes do
   not count).
 - Korean, Japanese and Chinese: one character per note, separated by spaces: <ly:s> 아 침 해 가 |
-- Second verse: <ly2:s>. Lyrics above the staff: <ly^:s>.
+- An empty bar in a lyric row skips nothing: write one * for each note without a word.
+- Second verse: <ly2:s>, below the first. Write the music ONCE: notes with two verses repeat by themselves, without
+  |: and :| . Lyrics above the staff: <ly^:s>.
 - A long lyric row may wrap over several lines if it is closed: <ly:s> ... </ly:s>
 
 === 8. CHORD LABELS, TEXT, PEDAL (silent rows) ===
@@ -201,6 +204,11 @@ Every staff tag starts a line. Staves never close: never write </s>, </rh> or </
   Uppercase = accent. [kx] = kick and hi-hat together. Same rhythm marks as notes. 0 = rest.
 - Basic rock beat in 4/4 (eight eighths = 4 beats):
     <d> [kx]_ x_ [sx]_ x_ [kx]_ [kx]_ [sx]_ x_ |
+- Marks work as on notes: {mf} {f} {ac} {cr} ... {/cr}. No slurs on drums. % alone in a bar repeats the bar before.
+- Hand percussion has its own line <r>, below <drum> like <d>. There the numbers are instruments, not degrees, and
+  8 and 9 are not octave marks: 1 maracas, 2 cowbell, 3 triangle, 4 high bongo, 4b low bongo, 5 guiro,
+  6 wood block, 7 hand clap, 8 claves, 9 tambourine:
+    <r> 9_ 9_ 8 9_ 9_ 7 |
 
 === 13. NEVER WRITE ===
 Closing tags for staves or octave signs (</s> </1> </d>), {<} {>} {/p} {/f}, remarks that start with #,
@@ -301,6 +309,8 @@ Expression in 6/8 (B-flat major; each bar = two dotted quarters):
 - Ask for **one thing at a time** for longer pieces: melody first, then chords, then accompaniment.
 - Name the key, meter and length: *"8 bars in 3/4, D major"*.
 - Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in `<b>`"*.
+- To have a score from the editor changed, choose **Export → Copy for AI** there. It copies the score with a short form of these
+  rules and the mistakes the editor found. Say what you want, then paste the answer over the whole script.
 - To copy printed music, attach a picture or a PDF page and ask: *"Copy this score"*. The assistant must be able to
   read pictures. Compare the result with the print, bar by bar.
 - If the editor reports a line, paste the message back to the assistant and ask it to fix only that line.

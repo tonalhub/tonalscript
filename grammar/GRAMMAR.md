@@ -4,7 +4,7 @@ TonalScript writes music as plain text: melody, rhythm, harmony, lyrics, chord c
 A TonalScript file is readable in any text editor, can be written by hand or by an AI assistant, and opens in
 the [TonalScript editor](https://app.tonalscript.com) as notation and sound.
 
-This is the current grammar, as of TonalScript 0.25.18 (December 2026), and the only one: a form that is not
+This is the current grammar, as of TonalScript 0.25.19 (December 2026), and the only one: a form that is not
 described here is not TonalScript. Every complete example in a `tonalscript` block was checked with the
 TonalScript engine.
 
@@ -36,8 +36,9 @@ A document is a sequence of lines. Tags are written in angle brackets: `<tempo=8
 | `<s> 1 2 3 5 \|` | A music line: a staff tag, then notes. |
 | any other line of words | Plain text. It never plays and does not appear in the score. |
 
-A line of notes without a tag continues the staff written above it (staff 1 if there is none), even after a
-blank line. Start every music line with its staff tag, and keep notes out of prose paragraphs.
+A line of notes without a tag continues the staff of the line directly above it. After a blank line or a line of
+words it is plain text, and so are notes after a tag that stands alone, such as `<drum>`. Such a line does not play,
+and the editor names it in a notice. Start every music line with its staff tag, and keep notes out of prose paragraphs.
 
 ### Settings
 
@@ -381,10 +382,19 @@ Data rows follow the staff they belong to. A target after `:` names the staff ex
 (`Morn- ing`), `_` extends the previous syllable over the next note and `*` skips a note. A `^` after the
 verse (`<ly^:s>`, `<ly2^:s.2>`) prints that row above the staff, as for a solo that shares a staff with the choir.
 
+**More verses.** `<ly2:s>` below `<ly:s>` is the second verse, `<ly3:s>` the third. Notes with more than one verse repeat
+by themselves (section 7). `<lyric-repeat=off>` in the settings line turns this off: all verses are still printed, and
+the repeats you write keep their counts.
+
 **Chord charts.** In a bar of chords only, the chords divide the bar evenly: in 4/4, `[C] [G]` puts G on beat 3.
 With a hold, rest or rhythm mark in the bar, chords use note rhythm: an unmarked chord is a quarter, each `-`
 holds it a quarter longer and `0` is a quarter rest, so `[C] - - [G]` puts G on beat 4. `·` hides a chord on its
 beat. A `<ch>` row is a label only; to hear chords, write them in a staff.
+
+**Barlines in rows.** Lyric, chord, function and pedal rows repeat the barlines of their music. `|`, `||`, `|]`, `|:`,
+`:|`, `:|*3`, `|>` and `>|` each count as one barline there, in lyrics even when they touch a word. The music row alone
+sets repeats and endings. To print a bar inside a word, put the word in quotation marks: `"a|b"`. An empty bar in a
+lyric row skips no notes: write `*` for each note without a word.
 
 **Functions in a chart.** `<fn> T | D' T |` labels I, V⁷, I in C. In a `<fn>` row `D` means the dominant;
 in a `<ch>` row `D` is the D major chord. A `<fn>` row keeps the same rhythm as a chord row: `<fn> T - - D |` puts I on
@@ -432,14 +442,28 @@ shine on | ev- er bright and | </ly:1>
 | `\|: … :\|` | Repeat once (two passes) |
 | `:\|*3` | Three passes in all (2–16) |
 | `\|>` … `:\|` | First ending. The second ending follows the repeat sign; `>\|` closes a longer second ending, `>\|\|` with a closed bracket. |
-| `%` | Repeat the previous measure, alone in its bar |
+| `%` | Repeat the previous measure, alone in its bar; also in drum rows |
 | `\|\|` | Double bar |
+| `\|]` | Final barline |
 | `<m8><d.c. al fine>` | Jumps at a measure: `<segno>`, `<coda>`, `<fine>`, `<to coda>`, `<d.c.>`, `<d.s.>`, `<d.c. al fine>`, `<d.c. al coda>`, `<d.s. al fine>`, `<d.s. al coda>` |
 | `<m1> @[A]` | Section A from measure 1. `@[>ABBA]` sets the playing order. |
 
 ```tonalscript
 <4/4> <1=C>
 <1> |: 1 2 3 4 |> 5 4 3 2 :| 1--- ||
+```
+
+**Verse repeats.** For each voice of a song, the automatic repeat runs from the first bar with two or more verses on
+one note to the last such bar, with all the bars in between. Overlapping passages in different voices share one
+repeat. The largest number of verses on a single note sets the number of passes, up to 16. A written repeat takes
+priority where it overlaps a different range of bars. Over the same range the higher count applies, but first and
+second endings keep the written count. Here the music plays twice, once for each verse:
+
+```tonalscript
+<4/4> <1=C>
+<s> 1 2 3 4 | 5 4 3 2 | 1--- |]
+<ly:s> Morn- ing light is | shin- ing on the | hill. |]
+<ly2:s> Eve- ning light is | fad- ing on the | hill. |]
 ```
 
 A tie (`~`) on the first note of the second ending continues the note written before the first ending, not the
@@ -487,12 +511,15 @@ note, chord or function it marks. Prefixes stack: `{mf}{st}1`, `{p}*1_2_ 3*`.
 | `{ca}4` / `{(ca)}4` | Courtesy accidental, plain or in parentheses; the sound is unchanged |
 | `{f0}` … `{f5}` | Finger number (0 = open string); on a chord one digit per note from the bottom: `{f1-4}[135]` |
 | `{s1}` … `{s6}` | Circled string number; `{f2}{s3}5` combines both |
-| `·` `·_` `·'` | Invisible rest: keeps a layer's time and prints nothing |
+| `·` `·_` `·'` | Invisible rest: keeps a layer's time and prints nothing, also inside a tuplet: `(1_·_3_)` |
 
-Accents play louder and staccato notes half as long. A hairpin also ends before the next dynamic or hairpin of
-its part. A dynamic sounds in its own voice; a voice with no dynamics of its own follows the marks of the other
-voices on its staff. `<groove=swing>` or `<groove=inegal>` changes the performance, not the notation. Swing delays every note that
-starts on an off-beat eighth, also after a dotted note, a tie or a rest.
+Accents play louder and staccato notes half as long. Solo strings, woodwinds and brass shape both as players do: a
+staccato note springs up and falls away, an accent starts strongly and settles. A hairpin also ends before the next
+dynamic or hairpin of its part. A dynamic sounds in its own voice; a voice with no dynamics of its own follows the
+marks of the other voices on its staff. `<groove=swing>` or `<groove=inegal>` changes the performance, not the
+notation. Swing delays every note that starts on an off-beat eighth, also after a dotted note, a tie or a rest.
+
+In the cde view, a complete mark code comes before a grace note: `{f}g` is a forte G. Write the grace note F as `{f_}g`.
 
 ```tonalscript
 <4/4> <1=C>
@@ -571,7 +598,7 @@ timing. A choir passage with tempo words, an editorial dynamic, a breath, a caes
 
 ## 10. Drums and percussion
 
-`<d>` is a drum kit, `<r>` a one-line percussion staff. Each instrument is a letter; numbers 1–9 type the same
+`<d>` is a drum kit, `<r>` a one-line percussion staff. On `<d>` each instrument is a letter; numbers 1–9 type the same
 letters.
 
 | Key | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
@@ -580,14 +607,36 @@ letters.
 | Sound | kick | snare | closed hi-hat | low tom | mid tom | high tom | crash | ride | open hi-hat |
 
 Uppercase adds an accent (`S`). `[kx]` hits together, `(k_s_x_)` is a triplet, `{s}s` a grace hit,
-`{tm}s` a roll and `0` a rest. `·` keeps a beat silent without drawing a rest. On `<r>`, `t` is a tambourine. `<ly:d>` writes sticking such as `R L R L`.
-Other strikes: `sb` ghost snare, `s#` cross-stick, `k̶` acoustic bass drum, `x̶` pedal hi-hat and `r̸`
-ride bell.
+`{tm}s` a roll and `0` a rest. `·` keeps a beat silent without drawing a rest. `<ly:d>` writes sticking such as `R L R L`.
+Other strikes: `sb` ghost snare, `s#` cross-stick, `kb` acoustic bass drum, `xb` pedal hi-hat, `r#` ride
+bell, `c#` splash and `rb` China cymbal.
+
+On `<r>` the numbers are percussion instruments. Each number has two more sounds, with `b` or `#` after it:
+
+| Number | alone | with `b` | with `#` |
+| --- | --- | --- | --- |
+| `1` | maracas | cabasa | vibraslap |
+| `2` | cowbell | low agogo | high agogo |
+| `3` | open triangle | muted triangle | low conga |
+| `4` | high bongo | low bongo | open high conga |
+| `5` | short güiro | muted high conga | long güiro |
+| `6` | high wood block | low wood block | high timbale |
+| `7` | hand clap | short whistle | long whistle |
+| `8` | claves | muted cuica | low timbale |
+| `9` | tambourine | muted tambourine | open cuica |
+
+The kit letters work on `<r>` too, and `t` is a tambourine there. On `<d>`, write a percussion instrument by its name in
+braces, such as `{claves}`, `{hi-bongo}` or `{hand-clap}`.
+
+**Marks.** Both rows take `{ac}`, `{ma}`, `{st}`, `{te}`, `{fe}` and the dynamics, hairpins and ranges of section 9:
+`{mf}c--- | {f}c--- |` or `{st}1 2{/st} {ac}8 {fe}0 |`. An accent makes the same sound louder. Slurs and pitch ornaments
+such as `{tr}` do not belong here.
 
 ```tonalscript
 <tempo=100> <4/4>
 <drum>
 <d> [kx]_ x_ [sx]_ x_ [kx]_ x_ [Sx]_ x_ | k s k s | k k s 0 |
+<r> {mf}9_ 9_ {ac}9 9_ 9_ {ac}9 | 1_ 1_ 8 1_ 1_ 8 | {st}2 2b{/st} 7 0 |
 ```
 
 ## 11. Guitar TAB
@@ -632,7 +681,7 @@ On a guitar staff, finger and string numbers (section 9) guide the automatic TAB
 | Tag | Effect |
 | --- | --- |
 | `<voicing=full>` | Smart voicing: functions choose smooth voice leading across a phrase. Written top and bass notes stay fixed. |
-| `<voicing=off>` | Default: every function uses its close voicing under its top note. |
+| `<voicing=off>` | Default: every function uses its close voicing under its top note. If four voices cannot hold every tone, the perfect fifth is left out first, then the root of a seventh chord. The third and seventh stay, and a notice says that a tone is missing. |
 | `<fifth=omit>` / `<fifth=keep>` | Smart voicing may drop the perfect fifth / keeps it |
 | `<doubling=omit>` / `<doubling=allow>` | No repeated pitch classes in the inner voices / doubles allowed |
 | `<third=omit>` | Power-chord voicing |
