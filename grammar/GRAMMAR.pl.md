@@ -97,7 +97,7 @@ Linia zaczynająca się od `# ` jest zawsze tytułem lub nazwiskiem, nigdy komen
 | Zapis | Znaczenie |
 | --- | --- |
 | `1 2 3 4 5 6 7` | W C-dur: C D E F G A B |
-| `19` / `18` | Oktawa w górę / w dół. `199` to dwie oktawy w górę. Przeciwne znaki się znoszą: `198` = `1`. |
+| `19` / `18` | Oktawa w górę / w dół. `199` to dwie oktawy w górę. Każdy kolejny znak przesuwa o następną oktawę: `1888` to trzy oktawy w dół. Przeciwne znaki się znoszą: `198` = `1`. |
 | `4#` / `7b` | Półton w górę / w dół. Można też pisać `##` i `bb`. |
 | `0` | Pauza |
 

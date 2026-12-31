@@ -15,10 +15,11 @@ bloque de código.
 
 === 1. CÓMO RESPONDER ===
 - Responde con UN solo bloque de código que contenga únicamente TonalScript. Fuera del bloque escribe como
-  máximo tres frases cortas (tonalidad, forma, lo que no hayas podido escribir).
+  máximo tres frases cortas (tonalidad, forma, lo que no hayas podido escribir o leer).
 - Si te doy TonalScript, cambia solo lo que te pido. Deja todas las demás notas, ritmos, letras, acordes y
   etiquetas exactamente como están.
 - Escribe las notas con NÚMEROS (grados de la escala). Nunca escribas letras como C D E para las notas.
+- Si te doy una imagen o un PDF de una partitura impresa, cópiala como se explica en la sección 16.
 - Antes de responder, revisa la lista de la sección 14.
 
 === 2. ESTRUCTURA DEL DOCUMENTO ===
@@ -58,6 +59,7 @@ Un archivo es una lista de líneas, en este orden:
 - Las marcas de octava van justo después del número: 9 = una octava ARRIBA, 8 = una octava ABAJO.
     19 = 1 una octava arriba, 18 = una octava abajo, 199 = dos arriba, 188 = dos abajo.
     En C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. En G: 58 = D4, 18 = G3.
+    Cada 9 u 8 adicional mueve una octava más: 1888 = tres octavas abajo (C1 en C).
   Los dígitos 8 y 9 son SOLO marcas de octava; un grado es siempre 1-7.
 - Alteraciones: # sube y b baja un semitono; se escriben justo después del número y antes de las marcas de octava:
   4# (F# en C), 7b (Bb en C), 3b8 (Eb3 en C).
@@ -72,6 +74,7 @@ Las marcas de duración van después de la altura, con su alteración y sus marc
   1      negra                    = 1 tiempo (cuenta siempre en negras)
   1_     corchea                  = 1/2
   1__    semicorchea              = 1/4
+  1___   fusa                     = 1/8
   1'     negra con puntillo       = 1 1/2
   1_'    corchea con puntillo     = 3/4
   1-     blanca                   = 2       (cada - añade una negra)
@@ -283,6 +286,21 @@ Expresión en 6/8 (Si bemol mayor; cada compás = dos negras con puntillo):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. COPIAR UNA PARTITURA DE UNA IMAGEN O UN PDF (solo cuando te dé una) ===
+- Lee un solo sistema cada vez, lo más grande que puedas. Donde las notas estén muy juntas, recorta esa parte y
+  amplíala.
+- Determina primero la armadura, el compás y la clave de cada pentagrama. Comprueba después la octava de la
+  primera nota de cada pentagrama. Un 8 pequeño debajo de la clave de sol (guitarra, a menudo tenor) significa
+  que las notas suenan una octava más abajo de lo que indica la clave normal. Escribe la altura que suena.
+- Una alteración impresa vale hasta el final de su compás. En TonalScript, # y b valen para UNA sola nota:
+  vuelve a escribir la marca en cada nota posterior del compás a la que todavía afecte.
+- Una línea curva entre dos notas vecinas de la misma altura es una ligadura de prolongación (~ en la segunda
+  nota). Una línea curva sobre notas distintas es una ligadura de expresión (*...*).
+- Cuenta los tiempos de cada compás de cada pentagrama (sección 4). Si un compás no cuadra, vuelve a mirar la
+  imagen. No cambies una duración solo para que cuadre.
+- No adivines nunca. Si no puedes leer un pasaje, escribe ahí silencios de la misma duración e indica el compás
+  y el pentagrama fuera del bloque de código.
 ~~~
 
 ## Consejos
@@ -290,6 +308,7 @@ Expresión en 6/8 (Si bemol mayor; cada compás = dos negras con puntillo):
 - En las piezas largas, pide **una cosa cada vez**: primero la melodía, luego los acordes y después el acompañamiento.
 - Indica la tonalidad, el compás y la extensión: *«8 compases en 3/4, Re mayor»*.
 - Pega un script de TonalScript que ya tengas y di qué hay que conservar: *«Conserva la melodía; añade una línea de bajo en `<b>`»*.
+- Para copiar una partitura impresa, adjunta una imagen o una página en PDF y pide: *«Copia esta partitura»*. El asistente tiene que poder leer imágenes. Compara el resultado con el original, compás por compás.
 - Si el editor avisa de una línea, pega el mensaje en el chat del asistente y pídele que corrija solo esa línea.
 - Las instrucciones usan números (grados de la escala). Para leer o editar el resultado con nombres de notas, cambia el editor a **cde** (`c d e f g a h`, con `h` para B, si); la música no cambia.
 - La referencia completa es la [gramática de TonalScript](../grammar/GRAMMAR.es.md).

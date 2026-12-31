@@ -15,10 +15,11 @@ blokiem kodu.
 
 === 1. JAK ODPOWIADAĆ ===
 - Odpowiadaj JEDNYM blokiem kodu, który zawiera wyłącznie TonalScript. Poza blokiem napisz najwyżej trzy
-  krótkie zdania (tonacja, forma, to, czego nie udało się zapisać).
+  krótkie zdania (tonacja, forma, to, czego nie udało się zapisać lub odczytać).
 - Jeśli dam ci TonalScript, zmień tylko to, o co proszę. Każdą inną nutę, rytm, słowo, akord i znacznik
   zostaw dokładnie tak, jak są zapisane.
 - Nuty zapisuj CYFRAMI (stopnie gamy). Nigdy nie zapisuj nut literami takimi jak C D E.
+- Jeśli dam ci obraz lub plik PDF z drukowanymi nutami, przepisz je tak, jak opisuje sekcja 16.
 - Zanim odpowiesz, przejdź listę kontrolną z sekcji 14.
 
 === 2. UKŁAD DOKUMENTU ===
@@ -59,6 +60,7 @@ Plik to lista linii w tej kolejności:
 - Znaki oktawy stoją zaraz po cyfrze: 9 = o oktawę W GÓRĘ, 8 = o oktawę W DÓŁ.
     19 = 1 o oktawę wyżej, 18 = o oktawę niżej, 199 = o dwie wyżej, 188 = o dwie niżej.
     W C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. W G: 58 = D4, 18 = G3.
+    Każda kolejna 9 lub 8 przesuwa o następną oktawę: 1888 = trzy oktawy niżej (C1 w C).
   Cyfry 8 i 9 to WYŁĄCZNIE znaki oktawy; stopień to zawsze 1-7.
 - Znaki chromatyczne: # podwyższa, b obniża; stoją zaraz po cyfrze, a przed znakiem oktawy:
   4# (F# w C), 7b (Bb w C), 3b8 (Eb3 w C).
@@ -73,6 +75,7 @@ Znaki czasu trwania stoją po wysokości dźwięku, po jej znaku chromatycznym i
   1      ćwierćnuta            = 1 miara (zawsze licz w ćwierćnutach)
   1_     ósemka                = 1/2
   1__    szesnastka            = 1/4
+  1___   trzydziestodwójka     = 1/8
   1'     ćwierćnuta z kropką   = 1 1/2
   1_'    ósemka z kropką       = 3/4
   1-     półnuta               = 2       (każdy - dodaje jedną ćwierćnutę)
@@ -278,6 +281,21 @@ Ekspresja w 6/8 (Bb-dur; każdy takt = dwie ćwierćnuty z kropką):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. PRZEPISYWANIE NUT Z OBRAZU LUB PLIKU PDF (tylko gdy je dostaniesz) ===
+- Czytaj po jednym systemie naraz, w jak największym powiększeniu. Tam, gdzie nuty są gęste, wytnij ten fragment
+  i powiększ go.
+- Najpierw ustal znaki przykluczowe, metrum i klucz każdej pięciolinii. Potem sprawdź oktawę pierwszej nuty każdej
+  pięciolinii. Mała ósemka pod kluczem wiolinowym (gitara, często tenor) oznacza, że nuty brzmią o oktawę niżej,
+  niż wskazuje zwykły klucz. Zapisuj wysokość brzmiącą.
+- Drukowany znak chromatyczny obowiązuje do końca taktu. W TonalScript # i b dotyczą tylko JEDNEJ nuty: zapisz znak
+  ponownie przy każdej dalszej nucie w takcie, którą nadal zmienia.
+- Łuk między dwiema sąsiednimi nutami o tej samej wysokości to łuk przedłużający (~ przy drugiej nucie). Łuk nad
+  różnymi nutami to łuk frazowy (*...*).
+- Policz w ćwierćnutach każdy takt każdej pięciolinii (sekcja 4). Jeśli suma się nie zgadza, spójrz na obraz jeszcze
+  raz. Nie zmieniaj wartości nuty tylko po to, żeby suma się zgadzała.
+- Nigdy nie zgaduj. Jeśli jakiegoś miejsca nie da się odczytać, wpisz tam pauzy o tej samej długości i podaj takt
+  oraz pięciolinię poza blokiem kodu.
 ~~~
 
 ## Wskazówki
@@ -285,6 +303,7 @@ Ekspresja w 6/8 (Bb-dur; każdy takt = dwie ćwierćnuty z kropką):
 - Przy dłuższych utworach proś o **jedną rzecz naraz**: najpierw melodia, potem akordy, potem akompaniament.
 - Podaj tonację, metrum i długość: *„8 taktów w 3/4, D-dur”*.
 - Wklej gotowy TonalScript i napisz, co ma zostać: *„Zachowaj melodię; dodaj linię basu w `<b>`”*.
+- Aby przepisać drukowane nuty, dołącz obraz lub stronę PDF i poproś: *„Przepisz te nuty”*. Asystent musi umieć czytać obrazy. Porównaj wynik z oryginałem takt po takcie.
 - Jeśli edytor zgłosi błąd w jakiejś linii, wklej ten komunikat asystentowi i poproś o poprawienie tylko tej linii.
 - Polecenie zapisuje muzykę cyframi (stopnie gamy). Aby czytać lub edytować wynik z nazwami dźwięków, przełącz edytor na **cde** (`c d e f g a h`, gdzie `h` to B); muzyka się nie zmienia.
 - Pełny opis znajdziesz w [gramatyce TonalScript](../grammar/GRAMMAR.pl.md).

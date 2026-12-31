@@ -15,10 +15,11 @@ dites-le en une phrase, hors du bloc de code.
 
 === 1. COMMENT RÉPONDRE ===
 - Répondez par UN SEUL bloc de code qui ne contient que du TonalScript. Hors du bloc, écrivez au plus trois
-  phrases courtes (tonalité, forme, ce que vous n’avez pas pu écrire).
+  phrases courtes (tonalité, forme, ce que vous n’avez pas pu écrire ou lire).
 - Si je vous donne du TonalScript, ne changez que ce que je demande. Gardez toutes les autres notes, tous les
   autres rythmes, paroles, accords et balises exactement tels qu’ils sont écrits.
 - Écrivez les notes en CHIFFRES (degrés de la gamme). N’écrivez jamais de lettres comme C D E pour les notes.
+- Si je vous donne une image ou un PDF d’une partition imprimée, recopiez-la comme l’explique la section 16.
 - Avant de répondre, parcourez la liste de contrôle de la section 14.
 
 === 2. PLAN DU DOCUMENT ===
@@ -61,6 +62,7 @@ Un fichier est une suite de lignes, dans cet ordre :
 - Les signes d’octave se placent juste après le chiffre : 9 = une octave PLUS HAUT, 8 = une octave PLUS BAS.
     19 = 1 une octave plus haut, 18 = une octave plus bas, 199 = deux plus haut, 188 = deux plus bas.
     En C : 18 = C3, 188 = C2, 19 = C5, 199 = C6. En G : 58 = D4, 18 = G3.
+    Chaque 9 ou 8 supplémentaire déplace d’une octave de plus : 1888 = trois octaves plus bas (C1 en C).
   Les chiffres 8 et 9 sont UNIQUEMENT des signes d’octave ; un degré va toujours de 1 à 7.
 - Altérations : # monte et b descend d’un demi-ton ; écrivez-les juste après le chiffre et avant tout signe
   d’octave : 4# (F# en C), 7b (Bb en C), 3b8 (Eb3 en C).
@@ -75,6 +77,7 @@ Les signes de durée viennent après la hauteur, son altération et ses signes d
   1      noire                   = 1 temps (comptez toujours en noires)
   1_     croche                  = 1/2
   1__    double croche           = 1/4
+  1___   triple croche           = 1/8
   1'     noire pointée           = 1 1/2
   1_'    croche pointée          = 3/4
   1-     blanche                 = 2       (chaque - ajoute une noire)
@@ -295,6 +298,21 @@ Expression à 6/8 (si bémol majeur ; chaque mesure = deux noires pointées) :
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. RECOPIER UNE PARTITION DEPUIS UNE IMAGE OU UN PDF (seulement si je vous en donne) ===
+- Lisez un seul système à la fois, le plus grand possible. Là où les notes sont serrées, recadrez et agrandissez
+  le passage.
+- Déterminez d’abord l’armure, la mesure et la clé de chaque portée. Vérifiez ensuite l’octave de la première
+  note de chaque portée. Un petit 8 sous la clé de sol (guitare, souvent ténor) signifie que les notes sonnent
+  une octave plus bas que ne l’indique la clé simple. Écrivez la hauteur réelle.
+- Une altération imprimée vaut jusqu’à la fin de sa mesure. En TonalScript, # et b ne valent que pour UNE note :
+  récrivez le signe à chaque note suivante de la mesure qu’il modifie encore.
+- Une courbe entre deux notes voisines de même hauteur est une liaison de prolongation (~ sur la seconde note).
+  Une courbe au-dessus de notes différentes est une liaison d’expression (*...*).
+- Comptez les temps de chaque mesure de chaque portée (section 4). Si une mesure ne tombe pas juste, regardez de
+  nouveau l’image. Ne changez pas une durée simplement pour que le compte y soit.
+- Ne devinez jamais. Si un passage est illisible, écrivez-y des silences de même durée et indiquez la mesure et
+  la portée hors du bloc de code.
 ~~~
 
 ## Conseils
@@ -302,6 +320,7 @@ Expression à 6/8 (si bémol majeur ; chaque mesure = deux noires pointées) :
 - Pour les morceaux plus longs, demandez **une chose à la fois** : d’abord la mélodie, puis les accords, puis l’accompagnement.
 - Indiquez la tonalité, la mesure et la longueur : *« 8 mesures à 3/4, en ré majeur »*.
 - Collez du TonalScript existant et dites ce qu’il faut garder : *« Gardez la mélodie ; ajoutez une ligne de basse dans `<b>` »*.
+- Pour recopier une partition imprimée, joignez une image ou une page PDF et demandez : *« Recopiez cette partition »*. L’assistant doit pouvoir lire les images. Comparez le résultat avec l’original, mesure par mesure.
 - Si l’éditeur signale une ligne, collez son message dans la conversation et demandez à l’assistant de corriger seulement cette ligne.
 - Le prompt fait écrire des chiffres (degrés de la gamme). Pour lire ou modifier le résultat avec des noms de notes, passez l’éditeur en affichage **cde** (`c d e f g a h`, où `h` est B, le si) ; la musique reste la même.
 - La référence complète est la [grammaire de TonalScript](../grammar/GRAMMAR.fr.md).

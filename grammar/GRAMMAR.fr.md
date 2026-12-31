@@ -97,7 +97,7 @@ Une ligne `# ` est toujours un titre ou un nom, jamais une remarque. Écrivez vo
 | Écrivez | Signification |
 | --- | --- |
 | `1 2 3 4 5 6 7` | En do majeur : C D E F G A B (do ré mi fa sol la si) |
-| `19` / `18` | Une octave plus haut / plus bas. `199` monte de deux octaves. Les signes contraires s’annulent : `198` = `1`. |
+| `19` / `18` | Une octave plus haut / plus bas. `199` monte de deux octaves. Chaque signe supplémentaire déplace d’une octave de plus : `1888` descend de trois octaves. Les signes contraires s’annulent : `198` = `1`. |
 | `4#` / `7b` | Un demi-ton plus haut / plus bas. `##` et `bb` sont permis. |
 | `0` | Silence |
 

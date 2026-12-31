@@ -97,7 +97,7 @@ Una riga `# ` è sempre un titolo o un nome, mai un’annotazione. Scrivi le ann
 | Scrivi | Significato |
 | --- | --- |
 | `1 2 3 4 5 6 7` | In do maggiore: C D E F G A B (do re mi fa sol la si) |
-| `19` / `18` | Un’ottava sopra / sotto. `199` è due ottave sopra. I segni opposti si annullano: `198` = `1`. |
+| `19` / `18` | Un’ottava sopra / sotto. `199` è due ottave sopra. Ogni segno in più sposta di un’altra ottava: `1888` è tre ottave sotto. I segni opposti si annullano: `198` = `1`. |
 | `4#` / `7b` | Un semitono sopra / sotto. `##` e `bb` sono ammessi. |
 | `0` | Pausa |
 

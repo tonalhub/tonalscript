@@ -15,10 +15,11 @@ bloco de código.
 
 === 1. COMO RESPONDER ===
 - Responda com UM só bloco de código que contenha apenas TonalScript. Fora do bloco, escreva no máximo três
-  frases curtas (tonalidade, forma, o que você não conseguiu escrever).
+  frases curtas (tonalidade, forma, o que você não conseguiu escrever ou ler).
 - Se eu der um TonalScript a você, mude só o que eu pedir. Mantenha todas as outras notas, ritmos, letras,
   acordes e tags exatamente como estão.
 - Escreva as notas com NÚMEROS (graus da escala). Nunca escreva letras como C D E para as notas.
+- Se eu der a você uma imagem ou um PDF de uma partitura impressa, copie-a como explica a seção 16.
 - Antes de responder, confira a lista da seção 14.
 
 === 2. ESTRUTURA DO DOCUMENTO ===
@@ -58,6 +59,7 @@ Um arquivo é uma lista de linhas, nesta ordem:
 - As marcas de oitava vêm logo depois do número: 9 = uma oitava ACIMA, 8 = uma oitava ABAIXO.
     19 = 1 uma oitava acima, 18 = uma oitava abaixo, 199 = duas acima, 188 = duas abaixo.
     Em C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. Em G: 58 = D4, 18 = G3.
+    Cada 9 ou 8 a mais move mais uma oitava: 1888 = três oitavas abaixo (C1 em C).
   Os algarismos 8 e 9 são SÓ marcas de oitava; um grau é sempre 1-7.
 - Acidentes: # sobe e b desce um semitom; são escritos logo depois do número e antes das marcas de oitava:
   4# (F# em C), 7b (Bb em C), 3b8 (Eb3 em C).
@@ -72,6 +74,7 @@ As marcas de duração vêm depois da altura, com o seu acidente e as suas marca
   1      semínima             = 1 tempo (conte sempre em semínimas)
   1_     colcheia             = 1/2
   1__    semicolcheia         = 1/4
+  1___   fusa                 = 1/8
   1'     semínima pontuada    = 1 1/2
   1_'    colcheia pontuada    = 3/4
   1-     mínima               = 2       (cada - soma uma semínima)
@@ -284,6 +287,21 @@ Expressão em 6/8 (Si bemol maior; cada compasso = duas semínimas pontuadas):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. COPIAR UMA PARTITURA DE UMA IMAGEM OU DE UM PDF (só quando eu der uma) ===
+- Leia um sistema de cada vez, o maior que puder. Onde as notas estiverem muito juntas, recorte e amplie esse
+  trecho.
+- Defina primeiro a armadura de clave, a fórmula de compasso e a clave de cada pauta. Depois confira a oitava da
+  primeira nota de cada pauta. Um 8 pequeno embaixo da clave de sol (violão, muitas vezes tenor) significa que as
+  notas soam uma oitava abaixo do que a clave comum indica. Escreva a altura que soa.
+- Um acidente impresso vale até o fim do compasso. No TonalScript, # e b valem para UMA só nota: escreva a marca de
+  novo em cada nota seguinte do compasso que ela ainda altere.
+- Uma linha curva entre duas notas vizinhas da mesma altura é uma ligadura de prolongamento (~ na segunda nota).
+  Uma linha curva sobre notas diferentes é uma ligadura de expressão (*...*).
+- Conte os tempos de cada compasso de cada pauta (seção 4). Se a soma de um compasso não fechar, olhe a imagem de
+  novo. Não mude uma duração só para a conta fechar.
+- Nunca adivinhe. Se não conseguir ler um trecho, escreva ali pausas da mesma duração e informe o compasso e a pauta
+  fora do bloco de código.
 ~~~
 
 ## Dicas
@@ -291,6 +309,7 @@ Expressão em 6/8 (Si bemol maior; cada compasso = duas semínimas pontuadas):
 - Em peças mais longas, peça **uma coisa de cada vez**: primeiro a melodia, depois os acordes e então o acompanhamento.
 - Diga a tonalidade, a fórmula de compasso e a extensão: *“8 compassos em 3/4, Ré maior”*.
 - Cole um script do TonalScript que você já tenha e diga o que deve ser mantido: *“Mantenha a melodia; acrescente uma linha de baixo em `<b>`”*.
+- Para copiar uma partitura impressa, anexe uma imagem ou uma página em PDF e peça: *“Copie esta partitura”*. O assistente precisa conseguir ler imagens. Compare o resultado com o original, compasso por compasso.
 - Se o editor avisar sobre uma linha, cole a mensagem na conversa com o assistente e peça que ele corrija só essa linha.
 - O prompt usa números (graus da escala). Para ler ou editar o resultado com nomes de notas, mude o editor para **cde** (`c d e f g a h`, com `h` para B, si); a música não muda.
 - A referência completa é a [gramática do TonalScript](../grammar/GRAMMAR.pt.md).

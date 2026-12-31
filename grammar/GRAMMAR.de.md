@@ -97,7 +97,7 @@ Eine Zeile mit `# ` ist immer ein Name und nie eine Anmerkung. Schreibe Anmerkun
 | Eingabe | Bedeutung |
 | --- | --- |
 | `1 2 3 4 5 6 7` | In C: C D E F G A H (international B) |
-| `19` / `18` | Eine Oktave höher / tiefer. `199` liegt zwei Oktaven höher. Entgegengesetzte Zeichen heben sich auf: `198` = `1`. |
+| `19` / `18` | Eine Oktave höher / tiefer. `199` liegt zwei Oktaven höher. Jedes weitere Zeichen versetzt um eine weitere Oktave: `1888` liegt drei Oktaven tiefer. Entgegengesetzte Zeichen heben sich auf: `198` = `1`. |
 | `4#` / `7b` | Einen Halbton höher / tiefer. `##` und `bb` sind zulässig. |
 | `0` | Pause |
 

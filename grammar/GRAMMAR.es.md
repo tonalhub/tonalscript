@@ -97,7 +97,7 @@ Una línea que empieza por `# ` siempre es un nombre, nunca un comentario. Escri
 | Escribe | Significado |
 | --- | --- |
 | `1 2 3 4 5 6 7` | En Do mayor: C D E F G A B (do re mi fa sol la si) |
-| `19` / `18` | Una octava arriba / abajo. `199` son dos octavas arriba. Las marcas opuestas se anulan: `198` = `1`. |
+| `19` / `18` | Una octava arriba / abajo. `199` son dos octavas arriba. Cada marca adicional mueve una octava más: `1888` son tres octavas abajo. Las marcas opuestas se anulan: `198` = `1`. |
 | `4#` / `7b` | Un semitono arriba / abajo. También valen `##` y `bb`. |
 | `0` | Silencio |
 

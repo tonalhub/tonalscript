@@ -97,7 +97,7 @@ Müziğin altına yazılan bir `# Title` satırı, müzik yeniden başlıyorsa y
 | Yazım | Anlamı |
 | --- | --- |
 | `1 2 3 4 5 6 7` | C tonunda: C D E F G A B (do re mi fa sol la si) |
-| `19` / `18` | Bir oktav yukarı / aşağı. `199` iki oktav yukarıdır. Zıt işaretler birbirini götürür: `198` = `1`. |
+| `19` / `18` | Bir oktav yukarı / aşağı. `199` iki oktav yukarıdır. Eklenen her işaret bir oktav daha kaydırır: `1888` üç oktav aşağıdır. Zıt işaretler birbirini götürür: `198` = `1`. |
 | `4#` / `7b` | Yarım ses tiz / pes. `##` ve `bb` kullanılabilir. |
 | `0` | Sus |
 

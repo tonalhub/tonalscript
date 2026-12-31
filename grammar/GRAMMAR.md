@@ -119,7 +119,7 @@ A `# ` line is always a name, never a remark. Write remarks as plain lines of wo
 | Write | Meaning |
 | --- | --- |
 | `1 2 3 4 5 6 7` | In C: C D E F G A B |
-| `19` / `18` | One octave up / down. `199` is two octaves up. Opposite marks cancel: `198` = `1`. |
+| `19` / `18` | One octave up / down. `199` is two octaves up. Each further mark moves one more octave: `1888` is three octaves down. Opposite marks cancel: `198` = `1`. |
 | `4#` / `7b` | A semitone up / down. `##` and `bb` are allowed. |
 | `0` | Rest |
 

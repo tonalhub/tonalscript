@@ -15,10 +15,11 @@ söyleyin.
 
 === 1. NASIL YANIT VERİLİR ===
 - Yalnızca TonalScript içeren TEK BİR kod bloğuyla yanıt verin. Bloğun dışına en çok üç kısa cümle yazın
-  (ton, biçim, yazamadığınız şeyler).
+  (ton, biçim, yazamadığınız veya okuyamadığınız şeyler).
 - Size TonalScript verirsem yalnızca istediğimi değiştirin. Öbür bütün notaları, ritimleri, sözleri, akorları
   ve etiketleri tam yazıldığı gibi koruyun.
 - Notaları SAYILARLA (dizi dereceleriyle) yazın. Notalar için asla C D E gibi nota harfleri yazmayın.
+- Size basılı bir notanın görüntüsünü veya PDF'sini verirsem 16. bölümde anlatıldığı gibi aktarın.
 - Yanıt vermeden önce 14. bölümdeki denetim listesini uygulayın.
 
 === 2. BELGE DÜZENİ ===
@@ -60,6 +61,7 @@ Dosya, şu sırayla yazılan satırlardan oluşur:
 - Oktav işaretleri sayının hemen ardından gelir: 9 = bir oktav YUKARI, 8 = bir oktav AŞAĞI.
     19 = 1'in bir oktav yukarısı, 18 = bir oktav aşağısı, 199 = iki oktav yukarı, 188 = iki oktav aşağı.
     C tonunda: 18 = C3, 188 = C2, 19 = C5, 199 = C6. G tonunda: 58 = D4, 18 = G3.
+    Eklenen her 9 veya 8 bir oktav daha kaydırır: 1888 = üç oktav aşağı (C tonunda C1).
   8 ve 9 rakamları YALNIZCA oktav işaretidir. Derece her zaman 1-7 arasındadır.
 - Değiştirme işaretleri: # tizleştirir, b pesleştirir. Sayının hemen ardına ve oktav işaretinden önce yazılır:
   4# (C tonunda F#), 7b (C tonunda Bb), 3b8 (C tonunda Eb3).
@@ -74,6 +76,7 @@ Süre işaretleri ses yüksekliğinden, değiştirme ve oktav işaretlerinden so
   1      dörtlük            = 1 vuruş (her zaman dörtlüklerle sayın)
   1_     sekizlik           = 1/2
   1__    onaltılık          = 1/4
+  1___   otuz ikilik        = 1/8
   1'     noktalı dörtlük    = 1 1/2
   1_'    noktalı sekizlik   = 3/4
   1-     ikilik             = 2       (her - bir dörtlük ekler)
@@ -281,6 +284,20 @@ Barok sürekli bas (yazılı bas üzerinde sağ el işlevleri):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. GÖRÜNTÜDEN VEYA PDF'DEN NOTA AKTARMA (yalnızca size verdiğimde) ===
+- Her seferinde tek bir sistemi, olabildiğince büyük okuyun. Notaların sık olduğu yeri kırpıp büyütün.
+- Önce donanımı, ölçü birimini ve her portenin anahtarını belirleyin. Sonra her portenin ilk notasının oktavını
+  denetleyin. Sol anahtarının altındaki küçük 8 (gitar, çoğu zaman tenor), notaların normal anahtarın gösterdiğinden
+  bir oktav aşağıda tınladığını belirtir. Tınlayan sesi yazın.
+- Basılı bir değiştirme işareti ölçünün sonuna kadar geçerlidir. TonalScript'te # ve b yalnızca TEK bir notayı
+  etkiler: Ölçünün devamında işaretin hâlâ etkilediği her notada işareti yeniden yazın.
+- Aynı sesteki iki komşu nota arasındaki yay uzatma bağıdır (ikinci notada ~). Farklı notaların üzerindeki yay legato
+  bağıdır (*...*).
+- Her portenin her ölçüsünün vuruşlarını sayın (4. bölüm). Toplam tutmuyorsa görüntüye yeniden bakın. Yalnızca toplam
+  tutsun diye bir süreyi değiştirmeyin.
+- Asla tahmin etmeyin. Bir yeri okuyamıyorsanız oraya aynı uzunlukta sus yazın; ölçüyü ve porteyi kod bloğunun dışında
+  belirtin.
 ~~~
 
 ## İpuçları
@@ -288,6 +305,7 @@ Barok sürekli bas (yazılı bas üzerinde sağ el işlevleri):
 - Uzun parçalarda **her seferinde tek bir şey** isteyin: önce melodi, sonra akorlar, sonra eşlik.
 - Tonu, ölçü birimini ve uzunluğu belirtin: *“3/4’lük 8 ölçü, re majör”*.
 - Elinizdeki TonalScript’i yapıştırın ve neyin korunacağını söyleyin: *“Melodiyi koruyun; `<b>` üzerine bir bas çizgisi ekleyin”*.
+- Basılı bir notayı aktarmak için bir görüntü veya PDF sayfası ekleyip şunu isteyin: *“Bu notayı aktarın”*. Asistanın görüntüleri okuyabilmesi gerekir. Sonucu aslıyla ölçü ölçü karşılaştırın.
 - Düzenleyici bir satır için uyarı verirse iletiyi asistana yapıştırın ve yalnızca o satırı düzeltmesini isteyin.
 - İstem sayılarla (dizi dereceleriyle) yazar. Sonucu nota adlarıyla okumak veya düzenlemek için düzenleyiciyi **cde** görünümüne geçirin (`c d e f g a h`; `h`, B yani natürel si demektir). Müzik aynı kalır.
 - Tam başvuru kaynağı [TonalScript dil bilgisidir](../grammar/GRAMMAR.tr.md).

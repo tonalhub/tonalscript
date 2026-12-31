@@ -17,10 +17,11 @@ syntax: if something cannot be written with these rules, say so in one sentence 
 
 === 1. HOW TO ANSWER ===
 - Answer with ONE code block that contains only TonalScript. Outside the block write at most three short
-  sentences (key, form, anything you could not write).
+  sentences (key, form, anything you could not write or read).
 - If I give you TonalScript, change only what I ask. Keep every other note, rhythm, lyric, chord and tag
   exactly as written.
 - Write notes as NUMBERS (scale degrees). Never write note letters such as C D E for notes.
+- If I give you a picture or a PDF of printed music, copy it as described in section 16.
 - Before you answer, run the checklist in section 14.
 
 === 2. DOCUMENT LAYOUT ===
@@ -58,6 +59,7 @@ A file is a list of lines, in this order:
 - Octave marks go right after the number: 9 = one octave UP, 8 = one octave DOWN.
     19 = 1 an octave up, 18 = an octave down, 199 = two up, 188 = two down.
     In C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. In G: 58 = D4, 18 = G3.
+    Each further 9 or 8 moves one more octave: 1888 = three octaves down (C1 in C).
   The digits 8 and 9 are ONLY octave marks; a degree is always 1-7.
 - Accidentals: # raises, b lowers, written right after the number and before any octave mark:
   4# (F# in C), 7b (Bb in C), 3b8 (Eb3 in C).
@@ -72,6 +74,7 @@ Duration marks come after the pitch and its accidental and octave marks: 3b8_ , 
   1      quarter          = 1 beat (always count in quarter notes)
   1_     eighth           = 1/2
   1__    sixteenth        = 1/4
+  1___   thirty-second    = 1/8
   1'     dotted quarter   = 1 1/2
   1_'    dotted eighth    = 3/4
   1-     half             = 2       (each - adds one quarter)
@@ -277,6 +280,20 @@ Expression in 6/8 (B-flat major; each bar = two dotted quarters):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. COPYING A SCORE FROM A PICTURE OR PDF (only when I give you one) ===
+- Read one system at a time, as large as you can. Where the notes are dense, crop and enlarge that place.
+- First settle the key signature, the meter and the clef of every staff. Then check the octave of the first
+  note of every staff. A small 8 under a treble clef (guitar, often tenor) means that the notes sound one
+  octave lower than the plain clef shows. Write the sounding pitch.
+- A printed accidental holds until the end of its bar. In TonalScript # and b count for ONE note only: write
+  the mark again at every later note in the bar that it still changes.
+- A curve between two neighbouring notes of the same pitch is a tie (~ on the second note). A curve over
+  different notes is a slur (*...*).
+- Count the beats of every bar of every staff (section 4). If a bar does not add up, look at the picture
+  again. Do not change a length just to make it fit.
+- Never guess. If you cannot read a place, write rests of the same length there and name the bar and the staff
+  outside the code block.
 ~~~
 
 ## Tips
@@ -284,6 +301,8 @@ Expression in 6/8 (B-flat major; each bar = two dotted quarters):
 - Ask for **one thing at a time** for longer pieces: melody first, then chords, then accompaniment.
 - Name the key, meter and length: *"8 bars in 3/4, D major"*.
 - Paste existing TonalScript and say what to keep: *"Keep the melody; add a bass line in `<b>`"*.
+- To copy printed music, attach a picture or a PDF page and ask: *"Copy this score"*. The assistant must be able to
+  read pictures. Compare the result with the print, bar by bar.
 - If the editor reports a line, paste the message back to the assistant and ask it to fix only that line.
 - The prompt writes numbers (scale degrees). To read or edit the result with note names, switch the editor to
   **cde** (`c d e f g a h`, with `h` for B); the music stays the same.

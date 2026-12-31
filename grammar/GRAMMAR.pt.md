@@ -97,7 +97,7 @@ Uma linha que começa com `# ` é sempre um nome, nunca um comentário. Escreva 
 | Escreva | Significado |
 | --- | --- |
 | `1 2 3 4 5 6 7` | Em Dó maior: C D E F G A B (dó ré mi fá sol lá si) |
-| `19` / `18` | Uma oitava acima / abaixo. `199` são duas oitavas acima. Marcas opostas se anulam: `198` = `1`. |
+| `19` / `18` | Uma oitava acima / abaixo. `199` são duas oitavas acima. Cada marca a mais move mais uma oitava: `1888` são três oitavas abaixo. Marcas opostas se anulam: `198` = `1`. |
 | `4#` / `7b` | Um semitom acima / abaixo. `##` e `bb` também são permitidos. |
 | `0` | Pausa |
 

@@ -15,10 +15,11 @@ des Codeblocks.
 
 === 1. SO ANTWORTEST DU ===
 - Antworte mit EINEM Codeblock, der nur TonalScript enthält. Schreibe außerhalb des Blocks höchstens drei
-  kurze Sätze (Tonart, Form, alles, was du nicht schreiben konntest).
+  kurze Sätze (Tonart, Form, alles, was du nicht schreiben oder lesen konntest).
 - Wenn ich dir TonalScript gebe, ändere nur, worum ich bitte. Lass alle anderen Noten, Rhythmen, Liedtexte,
   Akkorde und Tags genau so, wie sie geschrieben sind.
 - Schreibe Noten als ZAHLEN (Tonstufen). Schreibe für Noten nie Tonbuchstaben wie C D E.
+- Wenn ich dir ein Bild oder ein PDF mit gedruckten Noten gebe, übertrage sie wie in Abschnitt 16 beschrieben.
 - Gehe vor der Antwort die Checkliste in Abschnitt 14 durch.
 
 === 2. AUFBAU DER DATEI ===
@@ -58,6 +59,7 @@ Eine Datei ist eine Folge von Zeilen in dieser Reihenfolge:
 - Oktavzeichen stehen direkt hinter der Zahl: 9 = eine Oktave HÖHER, 8 = eine Oktave TIEFER.
     19 = 1 eine Oktave höher, 18 = eine Oktave tiefer, 199 = zwei höher, 188 = zwei tiefer.
     In C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. In G: 58 = D4, 18 = G3.
+    Jede weitere 9 oder 8 versetzt um eine weitere Oktave: 1888 = drei Oktaven tiefer (C1 in C).
   Die Ziffern 8 und 9 sind NUR Oktavzeichen. Eine Stufe ist immer 1-7.
 - Vorzeichen: # erhöht, b erniedrigt. Schreibe sie direkt hinter die Zahl und vor jedes Oktavzeichen:
   4# (F# in C), 7b (Bb in C), 3b8 (Eb3 in C).
@@ -72,6 +74,7 @@ Dauerzeichen stehen hinter der Tonhöhe mit ihrem Vorzeichen und Oktavzeichen: 3
   1      Viertel              = 1 Schlag (zähle immer in Vierteln)
   1_     Achtel               = 1/2
   1__    Sechzehntel          = 1/4
+  1___   Zweiunddreißigstel   = 1/8
   1'     punktierte Viertel   = 1 1/2
   1_'    punktierte Achtel    = 3/4
   1-     Halbe                = 2       (jedes - fügt eine Viertel hinzu)
@@ -287,6 +290,21 @@ Ausdruck in 6/8 (B-Dur, im Skript Bb; jeder Takt = zwei punktierte Viertel):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. NOTEN VON EINEM BILD ODER PDF ÜBERTRAGEN (nur wenn ich dir eines gebe) ===
+- Lies immer nur eine Akkolade (alle gleichzeitig klingenden Systeme) auf einmal, so groß wie möglich. Wo die
+  Noten dicht stehen, schneide die Stelle aus und vergrößere sie.
+- Bestimme zuerst die Tonart, die Taktart und den Schlüssel jedes Systems. Prüfe dann die Oktave der ersten
+  Note jedes Systems. Eine kleine 8 unter dem Violinschlüssel (Gitarre, oft Tenor) bedeutet, dass die Noten
+  eine Oktave tiefer klingen, als der einfache Schlüssel anzeigt. Schreibe die klingende Tonhöhe.
+- Ein gedrucktes Vorzeichen gilt bis zum Ende seines Takts. In TonalScript gelten # und b nur für EINE Note:
+  Schreibe das Zeichen im selben Takt bei jeder späteren Note neu, die es noch verändert.
+- Ein Bogen zwischen zwei benachbarten Noten gleicher Tonhöhe ist ein Haltebogen (~ an der zweiten Note). Ein
+  Bogen über verschiedene Noten ist ein Bindebogen (*...*).
+- Zähle die Schläge jedes Takts jedes Systems (Abschnitt 4). Geht ein Takt nicht auf, sieh dir das Bild noch
+  einmal an. Ändere keine Dauer, nur damit es passt.
+- Rate nie. Wenn du eine Stelle nicht lesen kannst, schreibe dort Pausen derselben Länge und nenne Takt und
+  System außerhalb des Codeblocks.
 ~~~
 
 ## Tipps
@@ -294,6 +312,7 @@ Ausdruck in 6/8 (B-Dur, im Skript Bb; jeder Takt = zwei punktierte Viertel):
 - Bitte bei längeren Stücken um **eine Sache nach der anderen**: zuerst die Melodie, dann die Akkorde, dann die Begleitung.
 - Nenne Tonart, Taktart und Länge: *„8 Takte in 3/4, D-Dur“*.
 - Füge vorhandenes TonalScript ein und sage, was bleiben soll: *„Behalte die Melodie und ergänze eine Basslinie in `<b>`“*.
+- Um gedruckte Noten zu übertragen, hänge ein Bild oder eine PDF-Seite an und schreibe: *„Übertrage diese Noten“*. Der Assistent muss Bilder lesen können. Vergleiche das Ergebnis Takt für Takt mit dem Druck.
 - Meldet der Editor eine Zeile, kopiere die Meldung zurück in den Chat und bitte den Assistenten, nur diese Zeile zu korrigieren.
 - Der Prompt schreibt Zahlen (Tonstufen). Um das Ergebnis mit Tonnamen zu lesen oder zu bearbeiten, schalte den Editor auf **cde** um (`c d e f g a h`, mit `h` für den international B genannten Ton). Die Musik bleibt dieselbe.
 - Die vollständige Referenz ist die [TonalScript-Grammatik](../grammar/GRAMMAR.de.md).

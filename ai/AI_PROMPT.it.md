@@ -15,10 +15,11 @@ fuori dal blocco di codice.
 
 === 1. COME RISPONDERE ===
 - Rispondi con UN SOLO blocco di codice che contiene soltanto TonalScript. Fuori dal blocco scrivi al massimo
-  tre frasi brevi (tonalità, forma, ciò che non hai potuto scrivere).
+  tre frasi brevi (tonalità, forma, ciò che non hai potuto scrivere o leggere).
 - Se ti do del TonalScript, cambia solo ciò che chiedo. Lascia ogni altra nota, ogni altro ritmo, testo
   cantato, accordo e tag esattamente come è scritto.
 - Scrivi le note in NUMERI (gradi della scala). Non scrivere mai lettere come C D E per le note.
+- Se ti do un’immagine o un PDF di musica stampata, copiala come spiega la sezione 16.
 - Prima di rispondere, segui la lista di controllo della sezione 14.
 
 === 2. STRUTTURA DEL DOCUMENTO ===
@@ -62,6 +63,7 @@ Un file è un elenco di righe, in questo ordine:
 - I segni d’ottava vanno subito dopo il numero: 9 = un’ottava SOPRA, 8 = un’ottava SOTTO.
     19 = 1 un’ottava sopra, 18 = un’ottava sotto, 199 = due sopra, 188 = due sotto.
     In C: 18 = C3, 188 = C2, 19 = C5, 199 = C6. In G: 58 = D4, 18 = G3.
+    Ogni 9 o 8 in più sposta di un’altra ottava: 1888 = tre ottave sotto (C1 in C).
   Le cifre 8 e 9 sono SOLTANTO segni d’ottava; un grado va sempre da 1 a 7.
 - Alterazioni: # alza e b abbassa di un semitono; scrivile subito dopo il numero e prima di ogni segno
   d’ottava: 4# (F# in C), 7b (Bb in C), 3b8 (Eb3 in C).
@@ -76,6 +78,7 @@ I segni di durata vengono dopo l’altezza, la sua alterazione e i suoi segni d�
   1      semiminima              = 1 movimento (conta sempre in semiminime)
   1_     croma                   = 1/2
   1__    semicroma               = 1/4
+  1___   biscroma                = 1/8
   1'     semiminima puntata      = 1 1/2
   1_'    croma puntata           = 3/4
   1-     minima                  = 2       (ogni - aggiunge una semiminima)
@@ -294,6 +297,21 @@ Espressione in 6/8 (si bemolle maggiore; ogni battuta = due semiminime puntate):
 <p>
 <rh> {p}*1_2_3_* 5' | {st}5_4_3_{/st} 2' | {mf}{cr}*3_4_5_* 6' | {/cr}{f}19-- |
 <lh> 188' 588' | 488' 188' | 688' 488' | 188-- |
+
+=== 16. COPIARE UNO SPARTITO DA UN’IMMAGINE O DA UN PDF (solo quando te ne do uno) ===
+- Leggi un solo sistema alla volta, il più grande possibile. Dove le note sono fitte, ritaglia e ingrandisci quel
+  punto.
+- Stabilisci prima l’armatura di chiave, il metro e la chiave di ogni pentagramma. Controlla poi l’ottava della
+  prima nota di ogni pentagramma. Un piccolo 8 sotto la chiave di violino (chitarra, spesso tenore) significa che
+  le note suonano un’ottava sotto rispetto alla chiave semplice. Scrivi l’altezza reale.
+- Un’alterazione stampata vale fino alla fine della sua battuta. In TonalScript # e b valgono per UNA sola nota:
+  riscrivi il segno a ogni nota successiva della battuta che ne è ancora modificata.
+- Una linea curva tra due note vicine della stessa altezza è una legatura di valore (~ sulla seconda nota). Una
+  linea curva sopra note diverse è una legatura di portamento (*...*).
+- Conta i movimenti di ogni battuta di ogni pentagramma (sezione 4). Se una battuta non torna, guarda di nuovo
+  l’immagine. Non cambiare una durata solo per far tornare il conto.
+- Non tirare mai a indovinare. Se un punto è illeggibile, scrivi lì pause della stessa durata e indica battuta e
+  pentagramma fuori dal blocco di codice.
 ~~~
 
 ## Consigli
@@ -301,6 +319,7 @@ Espressione in 6/8 (si bemolle maggiore; ogni battuta = due semiminime puntate):
 - Per i brani più lunghi chiedi **una cosa alla volta**: prima la melodia, poi gli accordi, poi l’accompagnamento.
 - Indica tonalità, metro e lunghezza: *"8 battute in 3/4, re maggiore"*.
 - Incolla del TonalScript già scritto e di' che cosa va mantenuto: *"Mantieni la melodia; aggiungi una linea di basso in `<b>`"*.
+- Per copiare musica stampata, allega un’immagine o una pagina PDF e chiedi: *"Copia questo spartito"*. L’assistente deve poter leggere le immagini. Confronta il risultato con l’originale, battuta per battuta.
 - Se l’editor segnala una riga, incolla il messaggio nella conversazione e chiedi all’assistente di correggere solo quella riga.
 - Il prompt fa scrivere numeri (gradi della scala). Per leggere o modificare il risultato con i nomi delle note, passa alla vista **cde** dell’editor (`c d e f g a h`, dove `h` è B, il si); la musica resta la stessa.
 - Il riferimento completo è la [grammatica di TonalScript](../grammar/GRAMMAR.it.md).
